@@ -50,11 +50,36 @@ for (const path of Object.keys(seo.routes)) {
     const json = head.match(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/)[1];
     const graph = JSON.parse(json)["@graph"];
     if (!graph.some((node) => node["@id"] === `${seo.site}${path}#webpage`)) fail(path, "JSON-LD has no node for this page");
+    if (path === "/swiss-vcs") {
+      const list = graph.find((node) => node["@type"] === "ItemList");
+      if (!list || !(list.numberOfItems > 0)) fail(path, "JSON-LD is missing a populated ItemList");
+      if (!graph.some((node) => node["@type"] === "Dataset")) fail(path, "JSON-LD is missing Dataset");
+    }
+    if (path === "/tech-events") {
+      if (!graph.some((node) => node["@type"] === "Event")) fail(path, "JSON-LD has no upcoming Event nodes");
+    }
   } catch (error) {
     fail(path, `JSON-LD does not parse (${error.message})`);
   }
+  if (path === "/tech-events" || path === "/swiss-vcs") {
+    if (/Showing\s*<[^>]*>0<\/[^>]*>\s*of\s*<[^>]*>0<\/[^>]*>/i.test(html) || /Showing 0 of 0/i.test(html)) {
+      fail(path, "directory rendered with 0 of 0 listings");
+    }
+    if (/Failed to load|Loading events\.\.\.|Loading VCs\.\.\./i.test(html)) {
+      fail(path, "directory rendered loading or error state instead of listings");
+    }
+    if (!html.includes('id="__INITIAL_DATA__"')) {
+      fail(path, "missing __INITIAL_DATA__ hydration payload");
+    }
+  }
   if (/gmail\.com/.test(html) && !["/privacy", "/terms"].includes(path)) fail(path, "contains the privacy email address");
   if (/lovable\.app|—/.test(head)) fail(path, "stale lovable.app URL or em dash in the head");
+}
+
+for (const llmsFile of ["llms.txt", "llms-full.txt"]) {
+  const fullPath = join(dist, llmsFile);
+  if (!existsSync(fullPath)) fail(llmsFile, "missing in dist/");
+  else if (/—/.test(readFileSync(fullPath, "utf8"))) fail(llmsFile, "contains an em dash");
 }
 
 const notFound = join(dist, "404.html");

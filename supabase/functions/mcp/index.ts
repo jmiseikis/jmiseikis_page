@@ -7,6 +7,32 @@ import { defineMcp } from "npm:@lovable.dev/mcp-js@0.20.0";
 
 // src/lib/mcp/tools/get-bio.ts
 import { defineTool } from "npm:@lovable.dev/mcp-js@0.20.0";
+
+// src/content/identity.json
+var identity_default = {
+  name: "Dr. Justinas Mi\u0161eikis",
+  asciiName: "Dr. Justinas Miseikis",
+  alternateNames: ["Justinas Mi\u0161eikis", "Justinas Miseikis", "Dr. Justinas Miseikis"],
+  role: "Strategy and Partnerships Manager",
+  company: "Sony AI",
+  companyUrl: "https://ai.sony",
+  parentCompany: "Sony",
+  parentCompanyUrl: "https://www.sony.com",
+  fullRole: "Strategy and Partnerships Manager at Sony AI",
+  podcastName: "TechDrive Z\xFCrich",
+  podcastRole: "Founder and Host of TechDrive Z\xFCrich",
+  podcastUrl: "https://techdrive.tv/",
+  sonyAiProfileUrl: "https://ai.sony/people/Justinas-Miseikis/",
+  teamsCount: 4,
+  teamsWord: "four",
+  papers: "15+",
+  citations: "700+",
+  patents: "40+",
+  city: "Zurich",
+  country: "Switzerland"
+};
+
+// src/lib/mcp/tools/get-bio.ts
 var get_bio_default = defineTool({
   name: "get_bio",
   title: "Get bio",
@@ -18,10 +44,12 @@ var get_bio_default = defineTool({
       {
         type: "text",
         text: [
-          "Dr. Justinas Mi\u0161eikis - AI strategy advisor, keynote speaker and researcher (PhD in Robotics and Computer Vision).",
-          "Strategy and Partnerships Manager at Sony AI, and Founder and Host of TechDrive Z\xFCrich (https://techdrive.tv). Based in Zurich, Switzerland.",
+          `${identity_default.name} - AI strategy advisor, keynote speaker and researcher (PhD in Robotics and Computer Vision, Executive MBA).`,
+          `${identity_default.fullRole}, and ${identity_default.podcastRole} (${identity_default.podcastUrl}). Based in ${identity_default.city}, ${identity_default.country}.`,
+          `Research record: ${identity_default.papers} peer-reviewed papers, ${identity_default.citations} citations and ${identity_default.patents} patents.`,
           "Services: Advisory, Speaking, Technical Due Diligence. Fees on request.",
           "Website: https://jmiseikis.com",
+          "Speaker kit: https://jmiseikis.com/speaking#organisers",
           "LinkedIn: https://www.linkedin.com/in/justinasmiseikis",
           "Contact via the website contact form."
         ].join("\n")

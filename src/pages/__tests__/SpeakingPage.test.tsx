@@ -86,10 +86,17 @@ describe("Speaking page", () => {
       expect(screen.getByText(topic)).toBeInTheDocument();
     }
     expect(screen.getByText("Wisdom House @ Davos 2026 - independently organised during WEF week")).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /Book via Premium Speakers/ })).toHaveAttribute(
-      "href",
-      "https://premium-speakers.com/en/speaker-presenter/justinas-miseikis/",
-    );
+    expect(screen.getByText("CAIRO Forum, Zürich")).toBeInTheDocument();
+    expect(screen.getByText("GITEX AI Europe Berlin")).toBeInTheDocument();
+    const agencyLinks = screen.getAllByRole("link", { name: /Book via Premium Speakers/ });
+    expect(agencyLinks.length).toBeGreaterThanOrEqual(2);
+    for (const link of agencyLinks) {
+      expect(link).toHaveAttribute("href", "https://premium-speakers.com/en/speaker-presenter/justinas-miseikis/");
+    }
+    expect(screen.getByText("One-line biography")).toBeInTheDocument();
+    expect(screen.getByText("Short biography")).toBeInTheDocument();
+    expect(screen.getByText("Long biography")).toBeInTheDocument();
+    expect(screen.getByText("Kurzbiografie (Deutsch)")).toBeInTheDocument();
     expect(container.textContent).toContain("As Founder and Host of TechDrive Zürich");
     expect(container.textContent).not.toMatch(/\u2014/);
     expect(container.innerHTML).not.toMatch(/mailto:|[\w.+-]+@[\w-]+\.[a-z]{2,}/i);

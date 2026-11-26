@@ -1,15 +1,16 @@
 import PageMeta from "@/components/site/PageMeta";
 import Portrait from "@/components/site/Portrait";
 import { Actions, ButtonLink, ContactCta, Eyebrow, PageHero, RuleBlock, SectionHead, TextLink } from "@/components/site/primitives";
+import identity from "@/content/identity.json";
 import { TECHDRIVE_URL, contactPath } from "@/lib/site";
 
-// Titles and dates as confirmed by the owner (handoff/OWNER_FACTS.md). No end date for the current role.
+// Titles and dates from src/content/identity.json. No end date for the current role.
 const TIMELINE = [
   {
     period: "2024 - present",
-    org: "Sony AI",
-    role: "Strategy and Partnerships Manager",
-    text: "Research commercialisation strategy, project direction, budgets and external partnerships across four R&D teams.",
+    org: identity.company,
+    role: identity.role,
+    text: `Research commercialisation strategy, project direction, budgets and external partnerships across ${identity.teamsWord} R&D teams.`,
   },
   {
     period: "2021 - 2024",
@@ -78,17 +79,17 @@ const AboutPage = () => (
         </h2>
         <div className="mt-5 space-y-4 text-muted-foreground">
           <p>
-            I am Strategy and Partnerships Manager at Sony AI. My background combines technology scouting at Sony,
-            strategy and partnerships at Sony AI, and AI leadership at F&P Robotics, alongside a PhD in robotics and
-            computer vision and an Executive MBA.
+            I am {identity.fullRole}. My background combines technology scouting at {identity.parentCompany},
+            strategy and partnerships at {identity.company}, and AI leadership at F&P Robotics, alongside a PhD in
+            robotics and computer vision and an Executive MBA.
           </p>
           <p>
             That combination shapes how I approach a technical claim, a partnership opportunity or a research-to-market
             decision: understand the evidence, connect it to the business context and define a practical next step.
           </p>
           <p>
-            Based in Switzerland, I work with international teams in English. I am also the Founder and Host of TechDrive
-            Zürich, speaking with founders, researchers and operators across the Swiss technology ecosystem.
+            Based in Switzerland, I work with international teams in English. I am also the {identity.podcastRole},
+            speaking with founders, researchers and operators across the Swiss technology ecosystem.
           </p>
         </div>
         <div className="mt-6">

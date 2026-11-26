@@ -13,6 +13,7 @@ import { useIsMobile } from "@/hooks/use-mobile";
 import { useTechEvents } from "@/hooks/use-tech-events";
 import { SheetFormatError, isPastEvent, zurichToday } from "@/lib/sheets";
 import PageMeta from "@/components/site/PageMeta";
+import FaqSection from "@/components/site/FaqSection";
 
 // Only allow http(s) links so a compromised sheet can't inject `javascript:` URLs.
 const isSafeUrl = (url: string | undefined | null): url is string =>
@@ -185,8 +186,8 @@ const TechEvents = () => {
               Tech Events <span className="text-primary">Switzerland 2026</span>
             </h1>
             <p className="text-xl text-muted-foreground max-w-2xl">
-              Your comprehensive guide to technology conferences, summits, and meetups 
-              across Switzerland. Updated regularly from our curated database.
+              Curated guide to AI, robotics, startup and venture capital conferences, summits and meetups in Zurich
+              and across Switzerland. Filter by canton, topic, scope or date and export directly to your calendar.
             </p>
           </div>
         </div>
@@ -625,6 +626,8 @@ const TechEvents = () => {
           </div>
         )}
       </section>
+
+      <FaqSection path="/tech-events" title="Using the events calendar." />
 
       {/* Footer */}
     </div>

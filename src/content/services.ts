@@ -137,6 +137,8 @@ export const WIDER_TOPICS = [
 /** Owner-confirmed past engagements. Davos is kept distinct from an official WEF speaking role. */
 export const PAST_ENGAGEMENTS = [
   "Wisdom House @ Davos 2026 - independently organised during WEF week",
+  "CAIRO Forum, Zürich",
+  "GITEX AI Europe Berlin",
   "GenAI Zürich",
   "LOGIN Conference, Lithuania",
   "Innovation Roundtable",

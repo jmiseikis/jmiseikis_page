@@ -1,18 +1,27 @@
 import { useState } from "react";
 import headshot from "@/assets/profile.jpg";
-import { ButtonLink, SectionHead } from "@/components/site/primitives";
-import { contactPath } from "@/lib/site";
+import { Actions, ButtonLink, SectionHead, TextLink } from "@/components/site/primitives";
+import { FEATURED_TALK } from "@/content/media";
+import identity from "@/content/identity.json";
+import { PREMIUM_SPEAKERS_URL, contactPath } from "@/lib/site";
 
 // Biographies for event organisers, built only from facts already published on /about and /publications.
+export const ONE_LINE_BIO = `${identity.name} is ${identity.fullRole} and ${identity.podcastRole}, speaking on physical AI, robotics and research commercialisation.`;
+
 export const SHORT_BIO =
-  "Dr. Justinas Mišeikis is Strategy and Partnerships Manager at Sony AI and Founder and Host of TechDrive Zürich. With a PhD in robotics and computer vision, he speaks about physical AI, research commercialisation and technology partnerships. He is based in Zurich and speaks in English.";
+  `${identity.name} is ${identity.fullRole} and ${identity.podcastRole}. With a PhD in robotics and computer vision, he speaks about physical AI, research commercialisation and technology partnerships. He is based in ${identity.city} and speaks in English.`;
 
 export const LONG_BIO =
-  "Dr. Justinas Mišeikis works where AI and robotics research meets product direction and partnerships. As Strategy and Partnerships Manager at Sony AI, he leads research commercialisation strategy, project direction and external partnerships across four R&D teams, after earlier technology scouting work for Sony. Before that, he led AI work at F&P Robotics on human-robot interaction, perception and manipulation. He is the Founder and Host of TechDrive Zürich, an interview and podcast series on Switzerland's AI, robotics and deep tech ecosystem. He holds a PhD in robotics and computer vision from the University of Oslo and an Executive MBA, and has 15+ peer-reviewed papers, 700+ citations and 40+ patents. He is based in Zurich and speaks in English.";
+  `${identity.name} works where AI and robotics research meets product direction and partnerships. As ${identity.fullRole}, he leads research commercialisation strategy, project direction and external partnerships across ${identity.teamsWord} R&D teams, after earlier technology scouting work for ${identity.parentCompany}. Before that, he led AI work at F&P Robotics on human-robot interaction, perception and manipulation. He is the ${identity.podcastRole}, an interview and podcast series on Switzerland's AI, robotics and deep tech ecosystem. He holds a PhD in robotics and computer vision from the University of Oslo and an Executive MBA, and has ${identity.papers} peer-reviewed papers, ${identity.citations} citations and ${identity.patents} patents. He is based in ${identity.city} and speaks in English.`;
+
+export const GERMAN_BIO =
+  `${identity.name} ist ${identity.role} bei ${identity.company} sowie Gründer und Host von ${identity.podcastName}. Mit einem Doktorat in Robotik und Computer Vision sowie einem Executive MBA spricht er über Physical AI, KI-Kommerzialisierung und Technologiepartnerschaften. Standort Zürich; Vorträge und Workshops werden auf Englisch gehalten.`;
 
 const BIOS = [
+  { id: "one-line", title: "One-line biography", text: ONE_LINE_BIO },
   { id: "short", title: "Short biography", text: SHORT_BIO },
   { id: "long", title: "Long biography", text: LONG_BIO },
+  { id: "de", title: "Kurzbiografie (Deutsch)", text: GERMAN_BIO },
 ];
 
 const CopyButton = ({ text, label }: { text: string; label: string }) => {
@@ -79,14 +88,34 @@ const OrganiserKit = () => (
           <h3 className="text-[21px] leading-tight">Practical details</h3>
           <ul className="mt-3 list-disc space-y-1.5 pl-5 text-[15px] text-muted-foreground">
             <li>Keynotes, panels and moderation, or executive workshops; format and location agreed for each event.</li>
-            <li>All talks are in English. Based in Zurich.</li>
+            <li>Speaking fee: on request, depending on format, location and preparation.</li>
+            <li>All talks are delivered in English (German overview available on <TextLink href="/de" className="text-[15px]">/de</TextLink>). Based in Zurich.</li>
             <li>
               Please do not describe a talk as given on behalf of, or endorsed by, Sony or Sony AI unless that has been
               agreed for your event.
             </li>
           </ul>
         </div>
-        <ButtonLink href={contactPath("speaking")}>Enquire with date, audience and format</ButtonLink>
+        <div className="space-y-2 border-t border-border pt-5">
+          <h3 className="text-[17px] leading-tight">Quick links for organisers</h3>
+          <div className="flex flex-col items-start gap-2 pt-1">
+            <TextLink href={FEATURED_TALK.url} className="text-xs">
+              Watch stage recording (CAIRO Forum, Zürich)
+            </TextLink>
+            <TextLink href="#topics-title" className="text-xs">
+              Review keynote topics
+            </TextLink>
+            <TextLink href="#engagements-title" className="text-xs">
+              View recent stages
+            </TextLink>
+          </div>
+        </div>
+        <Actions>
+          <ButtonLink href={contactPath("speaking")}>Enquire with date, audience and format</ButtonLink>
+          <ButtonLink href={PREMIUM_SPEAKERS_URL} variant="secondary">
+            Book via Premium Speakers
+          </ButtonLink>
+        </Actions>
       </aside>
     </div>
   </section>

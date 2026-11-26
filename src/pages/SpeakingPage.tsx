@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import PageMeta from "@/components/site/PageMeta";
 import OrganiserKit from "@/components/site/OrganiserKit";
+import FaqSection from "@/components/site/FaqSection";
 import {
   Actions,
   ButtonLink,
@@ -122,6 +123,9 @@ const SpeakingPage = () => {
           <ButtonLink href={contactPath("speaking")}>Enquire about speaking</ButtonLink>
           <ButtonLink href="#recordings" variant="secondary">
             Watch a talk
+          </ButtonLink>
+          <ButtonLink href="#organisers" variant="secondary">
+            Speaker kit
           </ButtonLink>
         </Actions>
       </PageHero>
@@ -298,6 +302,8 @@ const SpeakingPage = () => {
       </section>
 
       <OrganiserKit />
+
+      <FaqSection path="/speaking" title="Speaking & TechDrive Zürich." muted />
 
       <ContactCta
         title="What should your audience take away?"

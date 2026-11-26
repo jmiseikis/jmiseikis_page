@@ -1,4 +1,5 @@
 import Contact from "@/components/Contact";
+import FaqSection from "@/components/site/FaqSection";
 import PageMeta from "@/components/site/PageMeta";
 import Portrait from "@/components/site/Portrait";
 import { Actions, ButtonLink, Eyebrow, SectionHead, ServiceRow, TextLink } from "@/components/site/primitives";
@@ -185,6 +186,9 @@ const Index = () => (
         </p>
         <Actions>
           <ButtonLink href="/speaking">Explore speaking</ButtonLink>
+          <ButtonLink href="/speaking#organisers" variant="secondary">
+            Speaker kit
+          </ButtonLink>
         </Actions>
       </div>
       <ol className="list-none p-0" aria-label="Signature topics">
@@ -236,6 +240,8 @@ const Index = () => (
         </div>
       </div>
     </section>
+
+    <FaqSection path="/" title="Quick answers." />
 
     <Contact />
   </>

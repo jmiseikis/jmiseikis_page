@@ -1,0 +1,58 @@
+{
+  "/": [
+    {
+      "question": "Who is Dr. Justinas Mišeikis?",
+      "answer": "Dr. Justinas Mišeikis is an AI and robotics strategy advisor, keynote speaker and researcher based in Zurich, Switzerland. He is Strategy and Partnerships Manager at Sony AI, where he leads research commercialisation strategy and partnerships across four R&D teams, and Founder and Host of TechDrive Zürich. He holds a PhD in robotics and computer vision from the University of Oslo and an Executive MBA, with 15+ peer-reviewed papers, 700+ citations and 40+ patents."
+    },
+    {
+      "question": "What is TechDrive Zürich?",
+      "answer": "TechDrive Zürich (https://techdrive.tv/) is an interview and podcast series founded and hosted by Dr. Justinas Mišeikis. Recorded in and around Zurich, it features founders, researchers and operators shaping Switzerland's AI, robotics and deep tech ecosystem."
+    },
+    {
+      "question": "How can organisations work with Dr. Justinas Mišeikis?",
+      "answer": "Organisations engage Dr. Mišeikis for Swiss market entry and partnerships, startup scouting and technical due diligence in AI and robotics, internal AI workflow assessments, Swiss presence and event representation, and English-language keynotes, panels or executive workshops."
+    }
+  ],
+  "/speaking": [
+    {
+      "question": "What is TechDrive Zürich?",
+      "answer": "TechDrive Zürich (https://techdrive.tv/) is an interview and podcast series founded and hosted by Dr. Justinas Mišeikis, featuring conversations with founders, researchers and operators across Switzerland's AI, robotics and deep tech ecosystem."
+    },
+    {
+      "question": "What topics does Dr. Justinas Mišeikis speak about?",
+      "answer": "Signature keynote topics cover physical AI from demonstration to deployment, corporate-startup collaboration, evaluating AI and robotics beyond the pitch, AI commercialisation and ethics, and the future of human-robot interaction. All talks are delivered in English."
+    },
+    {
+      "question": "How do event organisers book Dr. Justinas Mišeikis?",
+      "answer": "Event organisers can enquire directly via the contact form on jmiseikis.com with the event date, audience and format, or book through Premium Speakers. Speaking fees are provided on request depending on format, location and preparation."
+    }
+  ],
+  "/tech-events": [
+    {
+      "question": "Where can I find AI events in Zurich this month?",
+      "answer": "Use the Canton filter set to ZH and the Date Range picker on this page to view upcoming AI, robotics and startup conferences, summits and meetups in Zurich this month. Each listing includes dates, location, official registration links and one-click calendar export."
+    },
+    {
+      "question": "How often is the Swiss tech events calendar updated?",
+      "answer": "The directory loads live from a curated public spreadsheet and is also baked into the page at build time, so newly added Swiss AI, robotics, startup and VC events appear automatically."
+    },
+    {
+      "question": "How do I filter Swiss tech events by canton, topic or date?",
+      "answer": "You can search by keyword or filter by category (Industry, Startup, Research), event size, Swiss canton, local or international scope, and custom start and end dates, as well as toggle past events on or off."
+    }
+  ],
+  "/swiss-vcs": [
+    {
+      "question": "How can founders find Swiss seed VCs?",
+      "answer": "Filter the Swiss VCs and Funds directory by Stage (Pre-seed or Seed) and Sector (such as AI, DeepTech, Robotics, SaaS or Health/Bio) to build a targeted shortlist. Each firm includes its investment focus, target geography and direct links to its website, Crunchbase, PitchBook and LinkedIn."
+    },
+    {
+      "question": "Are the Swiss VCs in this directory sector-focused?",
+      "answer": "Yes. Each firm is tagged with its active sectors (including DeepTech, AI, Robotics, FinTech, Health/Bio, Climate and SaaS), investment stages and B2B/B2C focus so founders and co-investors can filter directly by thesis."
+    },
+    {
+      "question": "How often is the Swiss VCs directory updated?",
+      "answer": "The directory is maintained in a live public spreadsheet and refreshed in the browser on every visit, with the latest snapshot pre-rendered into the page for fast loading and search visibility."
+    }
+  ]
+}

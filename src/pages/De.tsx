@@ -1,5 +1,6 @@
 import PageMeta from "@/components/site/PageMeta";
 import { Actions, ButtonLink, Eyebrow, Note, PageHero, RuleBlock, SectionHead, SmartLink, TextLink } from "@/components/site/primitives";
+import identity from "@/content/identity.json";
 import { PATENTS_URL, SCHOLAR_URL, TECHDRIVE_URL, contactPath } from "@/lib/site";
 
 // German summary of the same offering as /advisory. Delivery is in English, as stated on the page.
@@ -80,11 +81,11 @@ const De = () => (
         </div>
         <div className="space-y-4 text-muted-foreground">
           <p>
-            Ich bin Strategy and Partnerships Manager bei Sony AI. Mein Hintergrund umfasst Technologie-Scouting bei Sony,
-            Strategie und Partnerschaften bei Sony AI sowie die Leitung von KI-Aktivitäten bei F&P Robotics. Ausserdem bin
+            Ich bin {identity.role} bei {identity.company}. Mein Hintergrund umfasst Technologie-Scouting bei {identity.parentCompany},
+            Strategie und Partnerschaften bei {identity.company} sowie die Leitung von KI-Aktivitäten bei F&P Robotics. Ausserdem bin
             ich Gründer und Host von{" "}
             <SmartLink href={TECHDRIVE_URL} className={inlineLink}>
-              TechDrive Zürich
+              {identity.podcastName}
             </SmartLink>
             , einer Interview- und Podcastreihe über das Schweizer KI-, Robotik- und Deep-Tech-Ökosystem.
           </p>
@@ -92,7 +93,7 @@ const De = () => (
             PhD in Robotik und Computer Vision, Universität Oslo. Executive MBA, Quantic School of Business and Technology.
           </p>
           <p>
-            15+ begutachtete Publikationen, 700+ Zitierungen und 40+ Patente im Bereich KI und Robotik. Nachweise:{" "}
+            {identity.papers} begutachtete Publikationen, {identity.citations} Zitierungen und {identity.patents} Patente im Bereich KI und Robotik. Nachweise:{" "}
             <SmartLink href={SCHOLAR_URL} className={inlineLink}>
               Google Scholar
             </SmartLink>{" "}

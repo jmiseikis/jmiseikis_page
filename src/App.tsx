@@ -67,7 +67,7 @@ export const SiteApplication = () => (
   </SiteShell>
 );
 
-const queryClient = new QueryClient();
+export const queryClient = new QueryClient();
 
 const App = () => (
   <HelmetProvider>

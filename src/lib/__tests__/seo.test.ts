@@ -3,6 +3,8 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import seo from "@/content/seo.json";
 import { SERVICES } from "@/content/services";
+import faqs from "@/content/faqs.json";
+import identity from "@/content/identity.json";
 import { GZA_URL, LINKEDIN_URL, PATENTS_URL, SCHOLAR_URL, TECHDRIVE_URL } from "@/lib/site";
 // @ts-expect-error plain ES module shared with the build scripts
 import { renderRoute, routeHead } from "../../../scripts/seo-head.mjs";
@@ -18,9 +20,11 @@ const robotsFor = (path: string) => (seo.routes[path as keyof typeof seo.routes]
 const INDEXED = PATHS.filter((p) => !/noindex/.test(robotsFor(p)));
 const PROJECT_ID = "uwdastthzqjbiyrxucci";
 const ALTERNATES = ["/", "/de"];
+const FAQ_ROUTES = Object.keys(faqs);
 
 type Node = Record<string, unknown> & { "@type"?: string; "@id"?: string };
-const graphOf = (path: string) => (structuredData(seo, path)["@graph"] as Node[]);
+const graphOf = (path: string, directories?: { events?: unknown; vcs?: unknown }) =>
+  structuredData(seo, path, directories)["@graph"] as Node[];
 const byType = (graph: Node[], type: string) => graph.filter((n) => n["@type"] === type);
 
 const parse = (html: string) => new DOMParser().parseFromString(html, "text/html");
@@ -114,7 +118,7 @@ describe.each(PATHS)("Prerendered head for %s", (path) => {
     expect(byType(graph, "WebSite")).toHaveLength(1);
     expect(byType(graph, "Person")).toHaveLength(1);
     expect(graph.find((n) => n["@id"] === `${url}#webpage`)).toMatchObject({ "@type": route.type, url, name: route.title });
-    expect(byType(graph, "FAQPage")).toHaveLength(0);
+    expect(byType(graph, "FAQPage")).toHaveLength(FAQ_ROUTES.includes(path) ? 1 : 0);
   });
 
   it("keeps the structured data to confirmed facts: no email, prices, partners or affiliations", () => {
@@ -133,7 +137,7 @@ describe("Structured data", () => {
       jobTitle: ["Strategy and Partnerships Manager at Sony AI", "Founder and Host of TechDrive Zürich"],
       worksFor: { name: "Sony AI", parentOrganization: { name: "Sony" } },
     });
-    expect(person.sameAs).toEqual(expect.arrayContaining([LINKEDIN_URL, SCHOLAR_URL, PATENTS_URL]));
+    expect(person.sameAs).toEqual(expect.arrayContaining([LINKEDIN_URL, SCHOLAR_URL, PATENTS_URL, identity.sonyAiProfileUrl]));
     // TechDrive Zürich is a show he hosts, not another profile of the same person.
     expect(person.sameAs).not.toContain(TECHDRIVE_URL);
     expect(byType(graphOf("/"), "PodcastSeries")[0]).toMatchObject({ url: TECHDRIVE_URL, author: { "@id": person["@id"] } });
@@ -173,8 +177,37 @@ describe("Structured data", () => {
     expect(byType(graphOf("/advisory"), "Article")).toHaveLength(0);
     const speakingPerson = byType(graphOf("/speaking"), "Person")[0] as Node & { performerIn: Node[] };
     expect(speakingPerson.performerIn.map((e) => e.name)).toContain("Wisdom House @ Davos 2026");
+    expect(speakingPerson.performerIn.map((e) => e.name)).toContain("CAIRO Forum");
+    expect(speakingPerson.performerIn.map((e) => e.name)).toContain("GITEX AI Europe Berlin");
     expect(speakingPerson.performerIn[0].description).toBe("Independently organised during WEF week");
     expect(person).not.toHaveProperty("performerIn");
+
+    const eventsGraph = graphOf("/tech-events", {
+      events: {
+        events: [
+          {
+            name: "Future AI Summit Zurich",
+            startDate: "2099-05-01",
+            finishDate: "2099-05-02",
+            location: "Zurich, ZH",
+            officialUrl: "https://example.com/ai-summit",
+            description: "Annual AI summit.",
+          },
+        ],
+      },
+    });
+    expect(byType(eventsGraph, "Event")[0]).toMatchObject({
+      name: "Future AI Summit Zurich",
+      startDate: "2099-05-01",
+      endDate: "2099-05-02",
+      url: "https://example.com/ai-summit",
+    });
+
+    const vcsGraph = graphOf("/swiss-vcs", {
+      vcs: [{ name: "Example Ventures", officialUrl: "https://example.vc", description: "Seed fund." }],
+    });
+    expect(byType(vcsGraph, "Dataset")).toHaveLength(1);
+    expect(byType(vcsGraph, "ItemList")[0]).toMatchObject({ numberOfItems: 1 });
   });
 });
 

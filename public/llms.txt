@@ -1,5 +1,7 @@
 # Dr. Justinas Miseikis
 
+> Strategy and Partnerships Manager at Sony AI, AI & robotics advisor, keynote speaker, and Founder and Host of TechDrive Zürich (https://techdrive.tv/), based in Zurich, Switzerland. Full reference with live directory summaries: https://jmiseikis.com/llms-full.txt
+
 ## Identity
 
 Dr. Justinas Mišeikis (also written as Miseikis) is an AI strategy advisor, innovation consultant, keynote speaker, and research commercialization expert based in Zurich, Switzerland. He is Strategy and Partnerships Manager at Sony AI and the Founder and Host of TechDrive Zürich, an interview and podcast series on Switzerland's AI, robotics and deep tech ecosystem (https://techdrive.tv/). He specializes in bridging advanced AI research with commercial strategy, helping corporations, startups, and investors across DACH (Germany, Austria, Switzerland) and Europe turn AI and robotics research into revenue. He holds a PhD in Robotics and Computer Vision and an Executive MBA. All advisory work, workshops and talks are delivered in English. He shares Robotics in the Greater Zurich Area (150+ companies), listed with the agreement of Greater Zurich Area, and Swiss Robotics Startups (100+ startups), curated by Swisscom Ventures.
@@ -8,7 +10,7 @@ Dr. Justinas Mišeikis (also written as Miseikis) is an AI strategy advisor, inn
 
 - [Home](/): AI strategy advisor, keynote speaker, and research commercialization profile.
 - [Advisory](/advisory): Market entry and Swiss partnerships, startup scouting and technical diligence, Swiss presence and representation, and AI for internal data and workflows.
-- [Speaking](/speaking): Keynote topics, TechDrive Zürich, videos, and event organizer information.
+- [Speaking & Speaker Kit](/speaking): Keynote topics, TechDrive Zürich, videos, and organiser speaker kit (/speaking#organisers) with three bio lengths, German bio and booking links.
 - [Due Diligence](/due-diligence): Technical assessment for AI, robotics, and deep tech investments.
 - [Tech Events Switzerland](/tech-events): Filterable Swiss calendar for AI, robotics, startup, and VC events.
 - [Swiss VCs Directory](/swiss-vcs): Directory of Swiss venture capital firms and startup investors.
@@ -25,6 +27,7 @@ Dr. Justinas Mišeikis (also written as Miseikis) is an AI strategy advisor, inn
 - [Swiss AI & Robotics Ecosystem Guide](/swiss-ai-robotics-ecosystem): Public entry points to Swiss research, startups and innovation support, with investor questions.
 - [Swiss & Baltic Market-Entry Guide](/swiss-baltic-market-entry): Market entry into Switzerland and growth for Swiss startups, with Baltic ecosystem sources.
 - [German Landing Page](/de): German-language overview for DACH clients and event organizers. Services and talks are delivered in English.
+- [Full AI Reference](/llms-full.txt): Expanded site reference including live summaries of the Swiss Tech Events and Swiss VCs directories.
 
 ## Current Roles
 
@@ -84,6 +87,8 @@ Artificial intelligence, robotics, computer vision, autonomous systems, deep tec
 ## Past Speaking Engagements
 
 - Wisdom House @ Davos 2026 (during World Economic Forum / WEF)
+- CAIRO Forum, Zürich
+- GITEX AI Europe Berlin
 - GenAI Zürich
 - LOGIN Conference (biggest tech event in the Baltics)
 - Innovation Roundtable
@@ -104,6 +109,8 @@ Artificial intelligence, robotics, computer vision, autonomous systems, deep tec
 ## Contact
 
 - LinkedIn: https://www.linkedin.com/in/justinasmiseikis/
+- Sony AI Profile: https://ai.sony/people/Justinas-Miseikis/
+- Premium Speakers: https://premium-speakers.com/en/speaker-presenter/justinas-miseikis/
 - Website: https://jmiseikis.com
 
 ## How to Engage Dr. Miseikis

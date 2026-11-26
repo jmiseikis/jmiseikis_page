@@ -18,6 +18,7 @@ interface RouteMeta {
 }
 
 const ALTERNATE_PATHS: string[] = Object.values(seo.alternates);
+const CANONICAL_HOSTS = new Set(["jmiseikis.com", "www.jmiseikis.com", "localhost", "127.0.0.1"]);
 
 /**
  * Title, description, robots, canonical, Open Graph, Twitter, language tags and JSON-LD for a public page, from
@@ -28,6 +29,8 @@ const PageMeta = ({ path }: { path: RoutePath }) => {
   const route: RouteMeta = seo.routes[path];
   const url = `${seo.site}${path}`;
   const language = route.language ?? "en";
+  const isAlternateHost = typeof window !== "undefined" && !CANONICAL_HOSTS.has(window.location.hostname);
+  const robotsContent = isAlternateHost ? "noindex, nofollow" : (route.robots ?? seo.robots);
   const image = buildOgImageUrl({ title: route.ogTitle, subtitle: route.ogSubtitle, image: route.ogImage });
   const alternates = ALTERNATE_PATHS.includes(path);
   const otherLocales = Object.entries(seo.locales)
@@ -39,7 +42,7 @@ const PageMeta = ({ path }: { path: RoutePath }) => {
       <html lang={language} />
       <title>{route.title}</title>
       <meta name="description" content={route.description} />
-      <meta name="robots" content={route.robots ?? seo.robots} />
+      <meta name="robots" content={robotsContent} />
       <link rel="canonical" href={url} />
       {alternates &&
         Object.entries(seo.alternates).map(([hreflang, href]) => (

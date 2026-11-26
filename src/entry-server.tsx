@@ -9,9 +9,18 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { SiteApplication } from "./App";
 
+export interface InitialDirectoryData {
+  events?: unknown;
+  vcs?: unknown;
+}
+
 /** Render one route to HTML, waiting until its lazily loaded page is ready. */
-export function render(path: string): Promise<string> {
+export function render(path: string, initialData?: InitialDirectoryData): Promise<string> {
   return new Promise((resolve, reject) => {
+    const queryClient = new QueryClient();
+    if (initialData?.events) queryClient.setQueryData(["sheet", "events"], initialData.events);
+    if (initialData?.vcs) queryClient.setQueryData(["sheet", "vcs"], initialData.vcs);
+
     const stream = new PassThrough();
     const chunks: Buffer[] = [];
     stream.on("data", (chunk) => chunks.push(Buffer.from(chunk)));
@@ -22,7 +31,7 @@ export function render(path: string): Promise<string> {
     stream.on("error", reject);
     const output = renderToPipeableStream(
       <HelmetProvider context={{}}>
-        <QueryClientProvider client={new QueryClient()}>
+        <QueryClientProvider client={queryClient}>
           <TooltipProvider>
             <StaticRouter location={path}>
               <SiteApplication />

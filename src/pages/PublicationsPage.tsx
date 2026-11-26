@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import PageMeta from "@/components/site/PageMeta";
 import { Actions, ButtonLink, ContactCta, Eyebrow, PageHero, SectionHead, TextLink } from "@/components/site/primitives";
+import identity from "@/content/identity.json";
 import { PATENTS_URL, SCHOLAR_URL } from "@/lib/site";
 
 // The three papers featured on the website, with their exact Scholar records.
@@ -35,11 +36,11 @@ const PAPERS = [
   },
 ];
 
-// Owner-confirmed counts (handoff/OWNER_FACTS.md), each shown next to the record that evidences it.
+// Owner-confirmed counts from src/content/identity.json, each shown next to the record that evidences it.
 const COUNTS = [
-  { value: "15+", label: "Peer-reviewed papers", record: "Google Scholar", href: SCHOLAR_URL },
-  { value: "700+", label: "Citations", record: "Google Scholar", href: SCHOLAR_URL },
-  { value: "40+", label: "Patents", record: "Google Patents", href: PATENTS_URL },
+  { value: identity.papers, label: "Peer-reviewed papers", record: "Google Scholar", href: SCHOLAR_URL },
+  { value: identity.citations, label: "Citations", record: "Google Scholar", href: SCHOLAR_URL },
+  { value: identity.patents, label: "Patents", record: "Google Patents", href: PATENTS_URL },
 ];
 
 const TYPES = [...new Set(PAPERS.map((p) => p.type))];

@@ -1,31 +1,17 @@
-import { useState, useEffect, useMemo } from "react";
+import { useState, useMemo } from "react";
 import { Link } from "react-router-dom";
-import { ArrowLeft, ExternalLink, Filter, List, LayoutGrid, Loader2, AlertCircle, ChevronDown, Globe, Linkedin, Building2, Target, DollarSign, Users, Search, Banknote } from "lucide-react";
+import { ArrowLeft, ExternalLink, Filter, List, LayoutGrid, Loader2, AlertCircle, ChevronDown, Globe, Linkedin, Building2, Target, DollarSign, Users, Banknote } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
+import { Collapsible, CollapsibleContent } from "@/components/ui/collapsible";
 import { useIsMobile } from "@/hooks/use-mobile";
+import { useSwissVcs } from "@/hooks/use-swiss-vcs";
+import { SheetFormatError, type InvestorRecord } from "@/lib/sheets";
 import PageMeta from "@/components/site/PageMeta";
-
-interface VC {
-  name: string;
-  sector: string;
-  investmentRounds: string;
-  targetGeography: string;
-  targetAudience: string;
-  officialUrl: string;
-  crunchbaseUrl: string;
-  pitchbookUrl: string;
-  linkedinUrl: string;
-  estimatedFundSize: string;
-  description: string;
-}
-
-const SHEET_ID = "1FqX_G9qw9srGHumCWfQH1L4RCDlW4EtJ8-iXTfzsblI";
-const SHEET_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json`;
+import FaqSection from "@/components/site/FaqSection";
 
 const sectorColors: Record<string, string> = {
   "DeepTech": "bg-blue-500/10 text-blue-700 border-blue-200 dark:text-blue-300 dark:border-blue-500/40",
@@ -52,9 +38,19 @@ const getSectorColor = (sector: string) => {
 };
 
 const SwissVCs = () => {
-  const [vcs, setVcs] = useState<VC[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const { data, isPending, fetchStatus, error: loadError, refetch, isFetching } = useSwissVcs();
+  const vcs = useMemo(() => data ?? [], [data]);
+  const offline = isPending && fetchStatus === "paused";
+  const loading = isPending && !offline;
+  const error = data
+    ? null
+    : loadError instanceof SheetFormatError
+      ? "The VC directory has changed format and cannot be shown right now."
+      : loadError
+        ? "Failed to load VC data. Please try again later."
+        : offline
+          ? "You appear to be offline. The directory will load when your connection is back."
+          : null;
   const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
   const [filtersOpen, setFiltersOpen] = useState(false);
   const isMobile = useIsMobile();
@@ -65,49 +61,6 @@ const SwissVCs = () => {
   const [roundFilter, setRoundFilter] = useState<string>("all");
   const [geoFilter, setGeoFilter] = useState<string>("all");
   const [audienceFilter, setAudienceFilter] = useState<string>("all");
-
-  useEffect(() => {
-    const fetchVCs = async () => {
-      try {
-        setLoading(true);
-        const response = await fetch(SHEET_URL);
-        const text = await response.text();
-
-        const jsonMatch = text.match(/google\.visualization\.Query\.setResponse\(([\s\S]*)\);?$/);
-        if (!jsonMatch) throw new Error("Failed to parse Google Sheets response");
-
-        const data = JSON.parse(jsonMatch[1]);
-        const rows = data.table.rows;
-
-        // Row 0 is headers, data starts at row 1
-        const parsed: VC[] = rows.slice(1).map((row: { c: Array<{ v: string | null } | null> }) => {
-          const cells = row.c;
-          return {
-            name: cells[0]?.v || "",
-            sector: cells[1]?.v || "",
-            investmentRounds: cells[2]?.v || "",
-            targetGeography: cells[3]?.v || "",
-            targetAudience: cells[4]?.v || "",
-            estimatedFundSize: cells[5]?.v || "",
-            officialUrl: cells[6]?.v || "",
-            crunchbaseUrl: cells[7]?.v || "",
-            pitchbookUrl: cells[8]?.v || "",
-            linkedinUrl: cells[9]?.v || "",
-            description: cells[10]?.v || "",
-          };
-        }).filter((vc: VC) => vc.name);
-
-        setVcs(parsed);
-        setError(null);
-      } catch (err) {
-        console.error("Error fetching VCs:", err);
-        setError("Failed to load VC data. Please try again later.");
-      } finally {
-        setLoading(false);
-      }
-    };
-    fetchVCs();
-  }, []);
 
   // Extract unique sectors (split by comma)
   const filterOptions = useMemo(() => {
@@ -220,7 +173,7 @@ const SwissVCs = () => {
     </div>
   );
 
-  const LinkButtons = ({ vc }: { vc: VC }) => (
+  const LinkButtons = ({ vc }: { vc: InvestorRecord }) => (
     <div className="flex flex-wrap items-center gap-2">
       {isValidUrl(vc.officialUrl) && (
         <a href={vc.officialUrl} target="_blank" rel="noopener noreferrer"
@@ -274,7 +227,8 @@ const SwissVCs = () => {
               Swiss <span className="text-primary">VCs and Funds</span>
             </h1>
             <p className="text-xl text-muted-foreground max-w-2xl">
-              A comprehensive directory of venture capital firms investing in Swiss startups.
+              A filterable directory of venture capital firms and funds investing in Swiss startups across pre-seed,
+              seed, Series A and growth stages. Filter by sector, stage, geography and B2B/B2C focus.
             </p>
           </div>
         </div>
@@ -352,7 +306,9 @@ const SwissVCs = () => {
           <div className="flex flex-col items-center justify-center py-24 text-center">
             <AlertCircle className="w-12 h-12 text-destructive mb-4" />
             <p className="text-destructive font-medium mb-2">{error}</p>
-            <Button variant="outline" onClick={() => window.location.reload()}>Try Again</Button>
+            <Button variant="outline" onClick={() => refetch()} disabled={isFetching}>
+              {isFetching ? "Retrying..." : "Try Again"}
+            </Button>
           </div>
         ) : filteredVCs.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-24 text-center">
@@ -462,6 +418,8 @@ const SwissVCs = () => {
           </div>
         )}
       </section>
+
+      <FaqSection path="/swiss-vcs" title="Finding Swiss VCs." />
 
       {/* Footer */}
     </div>

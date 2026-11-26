@@ -2,14 +2,27 @@
 // Every page gets one @graph: the shared WebSite and Person nodes, the page itself and anything specific to it.
 // Owner-confirmed facts only: no email address, no fees or prices, no partner or affiliation claims.
 // Keep the offers, URLs and names in step with src/content/services.ts and src/lib/site.ts (a test checks them).
+import identity from "../src/content/identity.json" with { type: "json" };
+import faqs from "../src/content/faqs.json" with { type: "json" };
 
 const LINKEDIN_URL = "https://www.linkedin.com/in/justinasmiseikis/";
 const SCHOLAR_URL = "https://scholar.google.com/citations?user=KeZ1-AwAAAAJ";
 const PATENTS_URL = "https://patents.google.com/?inventor=justinas+miseikis,justinas+mi%C5%A1eikis";
-const TECHDRIVE_URL = "https://techdrive.tv/";
+const TECHDRIVE_URL = identity.podcastUrl;
 const YOUTUBE_CHANNEL_URL = "https://www.youtube.com/@JustinasMiseikis";
 const PREMIUM_SPEAKERS_URL = "https://premium-speakers.com/en/speaker-presenter/justinas-miseikis/";
+const SONY_AI_PROFILE_URL = identity.sonyAiProfileUrl;
 const GZA_URL = "https://www.greaterzuricharea.com/en";
+
+const isHttpUrl = (value) => typeof value === "string" && /^https?:\/\//i.test(value.trim());
+
+const zurichToday = (now = new Date()) =>
+  new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Europe/Zurich",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(now);
 
 /** The four offers on /advisory, by anchor. */
 export const ADVISORY_SERVICES = [
@@ -42,6 +55,8 @@ export const ADVISORY_SERVICES = [
 /** Stage engagements listed on /speaking. Wisdom House was independently organised during WEF week. */
 const SPEAKING_EVENTS = [
   { name: "Wisdom House @ Davos 2026", location: "Davos, Switzerland", description: "Independently organised during WEF week" },
+  { name: "CAIRO Forum", location: "Zurich, Switzerland" },
+  { name: "GITEX AI Europe Berlin", location: "Berlin, Germany" },
   { name: "GenAI Zürich", location: "Zurich, Switzerland" },
   { name: "LOGIN Conference", location: "Vilnius, Lithuania" },
   { name: "ETH Zürich & ETH Entrepreneurship Club", location: "Zurich, Switzerland" },
@@ -51,16 +66,16 @@ const SPEAKING_EVENTS = [
 const person = (site, ids, path) => ({
   "@type": "Person",
   "@id": ids.person,
-  name: "Dr. Justinas Mišeikis",
-  alternateName: ["Justinas Mišeikis", "Justinas Miseikis", "Dr. Justinas Miseikis"],
+  name: identity.name,
+  alternateName: identity.alternateNames,
   url: `${site}/`,
   image: `${site}/og-image.png`,
-  jobTitle: ["Strategy and Partnerships Manager at Sony AI", "Founder and Host of TechDrive Zürich"],
+  jobTitle: [identity.fullRole, identity.podcastRole],
   worksFor: {
     "@type": "Organization",
-    name: "Sony AI",
-    url: "https://ai.sony",
-    parentOrganization: { "@type": "Organization", name: "Sony", url: "https://www.sony.com" },
+    name: identity.company,
+    url: identity.companyUrl,
+    parentOrganization: { "@type": "Organization", name: identity.parentCompany, url: identity.parentCompanyUrl },
   },
   alumniOf: [
     { "@type": "CollegeOrUniversity", name: "University of Oslo", url: "https://www.uio.no" },
@@ -88,7 +103,7 @@ const person = (site, ids, path) => ({
   ],
   address: { "@type": "PostalAddress", addressLocality: "Zurich", addressRegion: "Zurich", addressCountry: "CH" },
   nationality: { "@type": "Country", name: "Lithuania" },
-  sameAs: [LINKEDIN_URL, SCHOLAR_URL, PATENTS_URL, YOUTUBE_CHANNEL_URL, PREMIUM_SPEAKERS_URL],
+  sameAs: [LINKEDIN_URL, SCHOLAR_URL, PATENTS_URL, YOUTUBE_CHANNEL_URL, PREMIUM_SPEAKERS_URL, SONY_AI_PROFILE_URL],
   ...(path === "/speaking" && {
     performerIn: SPEAKING_EVENTS.map((event) => ({ "@type": "Event", ...event })),
   }),
@@ -150,19 +165,61 @@ const EXTRAS = {
       isAccessibleForFree: true,
     },
   ],
-  "/swiss-vcs": ({ ids, url }) => [
-    {
-      "@type": "Dataset",
-      "@id": `${url}#dataset`,
-      name: "Swiss VCs and funds",
-      description:
-        "Directory of Swiss venture capital firms and funds by sector, investment round, target geography and audience, with links to each firm's own information.",
-      url,
-      creator: { "@id": ids.person },
-      spatialCoverage: { "@type": "Country", name: "Switzerland" },
-      isAccessibleForFree: true,
-    },
-  ],
+  "/swiss-vcs": ({ ids, url, directories }) => {
+    const nodes = [
+      {
+        "@type": "Dataset",
+        "@id": `${url}#dataset`,
+        name: "Swiss VCs and funds",
+        description:
+          "Directory of Swiss venture capital firms and funds by sector, investment round, target geography and audience, with links to each firm's own information.",
+        url,
+        creator: { "@id": ids.person },
+        spatialCoverage: { "@type": "Country", name: "Switzerland" },
+        isAccessibleForFree: true,
+      },
+    ];
+    const vcs = Array.isArray(directories?.vcs) ? directories.vcs : [];
+    if (vcs.length > 0) {
+      nodes.push({
+        "@type": "ItemList",
+        "@id": `${url}#list`,
+        name: "Swiss VCs and funds",
+        numberOfItems: vcs.length,
+        itemListElement: vcs.map((vc, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          item: {
+            "@type": "Organization",
+            name: vc.name,
+            ...(vc.description && { description: vc.description }),
+            ...(isHttpUrl(vc.officialUrl) && { url: vc.officialUrl.trim() }),
+          },
+        })),
+      });
+    }
+    return nodes;
+  },
+  "/tech-events": ({ url, directories }) => {
+    const allEvents = Array.isArray(directories?.events?.events) ? directories.events.events : [];
+    if (!allEvents.length) return [];
+    const today = zurichToday();
+    const upcoming = allEvents.filter((event) => {
+      const end = event.finishDate || event.startDate;
+      return !end || end >= today;
+    });
+    if (!upcoming.length) return [];
+    return upcoming.map((event, index) => ({
+      "@type": "Event",
+      "@id": `${url}#event-${index + 1}`,
+      name: event.name,
+      ...(event.startDate && { startDate: event.startDate }),
+      ...(event.finishDate && { endDate: event.finishDate }),
+      ...(event.location && { location: { "@type": "Place", name: event.location } }),
+      ...(event.description && { description: event.description }),
+      ...(isHttpUrl(event.officialUrl) && { url: event.officialUrl.trim() }),
+    }));
+  },
 };
 
 /** Where each page sits in the site, for its breadcrumb trail. Pages not listed sit directly under the home page. */
@@ -198,7 +255,7 @@ const breadcrumbs = (seo, path) => {
 };
 
 /** The JSON-LD object for one route of src/content/seo.json. */
-export function structuredData(seo, path) {
+export function structuredData(seo, path, directories = {}) {
   const route = seo.routes[path];
   if (!route) throw new Error(`No SEO entry for ${path}`);
   const site = seo.site;
@@ -245,6 +302,18 @@ export function structuredData(seo, path) {
     });
   }
   if (path !== "/") graph.push(breadcrumbs(seo, path));
-  graph.push(...(EXTRAS[path]?.({ ids, url, route }) ?? []));
+  const routeFaqs = faqs[path];
+  if (Array.isArray(routeFaqs) && routeFaqs.length > 0) {
+    graph.push({
+      "@type": "FAQPage",
+      "@id": `${url}#faq`,
+      mainEntity: routeFaqs.map((item) => ({
+        "@type": "Question",
+        name: item.question,
+        acceptedAnswer: { "@type": "Answer", text: item.answer },
+      })),
+    });
+  }
+  graph.push(...(EXTRAS[path]?.({ ids, url, route, directories }) ?? []));
   return { "@context": "https://schema.org", "@graph": graph };
 }
