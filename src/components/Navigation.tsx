@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState, type FocusEvent } from "react
 import { Link, useLocation } from "react-router-dom";
 import { cn } from "@/lib/utils";
 import { CONTACT_PATH, NAV_LINKS, type NavLinkConfig } from "@/lib/site";
+import Logo from "@/components/site/Logo";
 import ThemeToggle from "@/components/site/ThemeToggle";
 
 const Navigation = () => {
@@ -70,9 +71,12 @@ const Navigation = () => {
       <div className="site-wrap flex h-[calc(var(--header-h)-1px)] items-center justify-between gap-3 nav:gap-6">
         <Link
           to="/"
-          className="whitespace-nowrap text-[14px] tracking-[-0.04em] text-foreground xs:text-[15px] md:text-base"
+          className="flex items-center gap-2.5 whitespace-nowrap text-[14px] tracking-[-0.04em] text-foreground xs:text-[15px] md:text-base nav:gap-2 lg:gap-3.5"
         >
-          Dr. Justinas <strong className="font-extrabold">Mišeikis</strong>
+          <Logo className="hidden h-6 w-auto shrink-0 min-[360px]:block nav:h-5 lg:h-8" />
+          <span>
+            Dr. Justinas <strong className="font-extrabold">Mišeikis</strong>
+          </span>
         </Link>
 
         <nav aria-label="Main navigation" className="hidden items-center gap-4 nav:flex xl:gap-6">
