@@ -14,6 +14,8 @@ type LinkTarget = {
   className?: string;
   /** For same-origin files such as worksheets: renders a plain <a download>. */
   download?: boolean;
+  /** Language of the linked page when it differs from this one. */
+  hrefLang?: string;
   "aria-label"?: string;
 };
 
@@ -30,7 +32,10 @@ export const SmartLink = ({ href, children, className, download, ...rest }: Link
     return (
       <a href={href} target="_blank" rel="noopener noreferrer" className={className} {...rest}>
         {children}
-        <span className="sr-only"> (opens in a new tab)</span>
+        <span className="sr-only" lang="en">
+          {" "}
+          (opens in a new tab)
+        </span>
       </a>
     );
   }
@@ -115,13 +120,15 @@ export const PageHero = ({
 }) => (
   <section className="site-wrap border-b border-border pb-9 pt-10 md:pb-14 md:pt-[70px]">
     {breadcrumb && (
-      <Link
-        to={breadcrumb.to}
-        className="mb-7 inline-flex min-h-6 items-center text-xs text-muted-foreground no-underline hover:text-primary"
-      >
-        <span aria-hidden="true">←&nbsp;</span>
-        {breadcrumb.label}
-      </Link>
+      <nav aria-label="Breadcrumb" className="mb-7">
+        <Link
+          to={breadcrumb.to}
+          className="inline-flex min-h-6 items-center text-xs text-muted-foreground no-underline hover:text-primary"
+        >
+          <span aria-hidden="true">←&nbsp;</span>
+          {breadcrumb.label}
+        </Link>
+      </nav>
     )}
     <Eyebrow>{eyebrow}</Eyebrow>
     <h1 className="max-w-[20ch] text-[34px] leading-[1.08] tracking-[-0.035em] [overflow-wrap:break-word] xs:text-[38px] md:text-[clamp(2.6rem,4.6vw,4rem)]">
@@ -194,12 +201,72 @@ export const ServiceRow = ({
 };
 
 /** Column with a red top rule, used for formats, outputs and compact explainer blocks. */
-export const RuleBlock = ({ title, children, eyebrow }: { title: ReactNode; children: ReactNode; eyebrow?: ReactNode }) => (
-  <article className="min-w-0 border-t-2 border-primary pt-5">
+export const RuleBlock = ({
+  id,
+  title,
+  children,
+  eyebrow,
+}: {
+  id?: string;
+  title: ReactNode;
+  children: ReactNode;
+  eyebrow?: ReactNode;
+}) => (
+  <article id={id} className="min-w-0 border-t-2 border-primary pt-5">
     {eyebrow && <Eyebrow className="mb-3">{eyebrow}</Eyebrow>}
     <h3 className="text-[21px] leading-tight">{title}</h3>
     <div className="mt-3 text-[15px] text-muted-foreground [&>p+p]:mt-3">{children}</div>
   </article>
+);
+
+/**
+ * Comparison table. The first cell of each row is its heading. On phones each row becomes a stacked block with the
+ * column names as labels; the explicit roles keep it a table for screen readers when the layout changes.
+ */
+export const CompareTable = ({
+  caption,
+  columns,
+  rows,
+}: {
+  caption: string;
+  columns: string[];
+  rows: { key: string; cells: ReactNode[] }[];
+}) => (
+  <table role="table" className="w-full table-fixed border-collapse text-left text-[15px] max-md:block">
+    <caption className="sr-only">{caption}</caption>
+    <thead role="rowgroup" className="max-md:sr-only">
+      <tr role="row" className="border-b-2 border-primary">
+        {columns.map((column) => (
+          <th key={column} role="columnheader" scope="col" className="eyebrow py-3 pr-6 align-bottom">
+            {column}
+          </th>
+        ))}
+      </tr>
+    </thead>
+    <tbody role="rowgroup" className="max-md:block max-md:border-t-2 max-md:border-primary">
+      {rows.map(({ key, cells: [head, ...cells] }) => (
+        <tr key={key} role="row" className="border-b border-border align-top max-md:block max-md:py-5">
+          <th
+            role="rowheader"
+            scope="row"
+            className="font-semibold leading-snug text-foreground max-md:block max-md:text-[19px] md:py-5 md:pr-6"
+          >
+            {head}
+          </th>
+          {cells.map((cell, index) => (
+            <td
+              key={columns[index + 1]}
+              role="cell"
+              data-label={columns[index + 1]}
+              className="text-muted-foreground max-md:block max-md:pt-3 max-md:before:mb-0.5 max-md:before:block max-md:before:text-xs max-md:before:font-semibold max-md:before:text-foreground max-md:before:content-[attr(data-label)] md:py-5 md:pr-6"
+            >
+              {cell}
+            </td>
+          ))}
+        </tr>
+      ))}
+    </tbody>
+  </table>
 );
 
 /** Highlighted aside with a red side rule, for qualifications and important context. */
@@ -216,7 +283,7 @@ export const ContactCta = ({
   lead,
   intent,
   label,
-  eyebrow = "Put the context to work",
+  eyebrow = "Next step",
 }: {
   title: ReactNode;
   lead: ReactNode;
@@ -224,7 +291,7 @@ export const ContactCta = ({
   label: string;
   eyebrow?: ReactNode;
 }) => (
-  <section className="section-y border-t-[3px] border-primary bg-muted">
+  <section className="section-y border-t-[3px] border-primary bg-muted" data-cta="">
     <div className="site-wrap grid gap-8 md:grid-cols-2 md:gap-20">
       <div>
         <Eyebrow>{eyebrow}</Eyebrow>

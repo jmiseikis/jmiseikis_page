@@ -47,7 +47,8 @@ const EXAMPLES = [
 
 /** Three illustrative outputs, so visitors can see what the work produces before they get in touch. */
 const WorkExamples = () => (
-  <section id="examples" className="site-wrap section-y" aria-labelledby="examples-title">
+  // data-example keeps these invented figures out of llms-full.txt, where they could be quoted without this heading.
+  <section id="examples" className="site-wrap section-y" aria-labelledby="examples-title" data-example="">
     <SectionHead
       id="examples-title"
       eyebrow="What the work produces"
@@ -62,18 +63,20 @@ const WorkExamples = () => (
             {example.title}
           </h3>
           <p className="mt-2 text-sm text-muted-foreground">{example.intro}</p>
-          <dl className="mt-4 space-y-3">
+          <ul className="mt-4 list-none space-y-3 p-0">
             {example.rows.map((row) => (
-              <div key={row[0]} className="border border-border bg-muted px-3 py-2.5 text-[13px]">
-                {row.map((cell, index) => (
-                  <div key={example.columns[index]} className={index ? "mt-1" : ""}>
-                    <dt className="inline font-semibold text-foreground">{example.columns[index]}: </dt>
-                    <dd className="inline text-muted-foreground">{cell}</dd>
-                  </div>
-                ))}
-              </div>
+              <li key={row[0]}>
+                <dl className="border border-border bg-muted px-3 py-2.5 text-[13px]">
+                  {row.map((cell, index) => (
+                    <div key={example.columns[index]} className={index ? "mt-1" : ""}>
+                      <dt className="inline font-semibold text-foreground">{example.columns[index]}: </dt>
+                      <dd className="inline text-muted-foreground">{cell}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </li>
             ))}
-          </dl>
+          </ul>
           <div className="mt-4">
             <TextLink href={example.link.href}>{example.link.label}</TextLink>
           </div>

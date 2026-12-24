@@ -18,6 +18,7 @@ import { MOVED_PAGES } from "@/lib/moved";
 const De = lazy(() => import("./pages/De"));
 const AdvisoryPage = lazy(() => import("./pages/AdvisoryPage"));
 const SpeakingPage = lazy(() => import("./pages/SpeakingPage"));
+const TechnologyScoutingPage = lazy(() => import("./pages/TechnologyScoutingPage"));
 const DueDiligencePage = lazy(() => import("./pages/DueDiligencePage"));
 const AiAgentsStrategy = lazy(() => import("./pages/AiAgentsStrategy"));
 const AboutPage = lazy(() => import("./pages/AboutPage"));
@@ -44,6 +45,7 @@ export const SiteApplication = () => (
       {MOVED_PAGES.map((page) => (
         <Route key={page.from} path={page.from} element={<MovedPage page={page} />} />
       ))}
+      <Route path="/technology-scouting" element={lazyRoute("/technology-scouting", <TechnologyScoutingPage />)} />
       <Route path="/due-diligence" element={lazyRoute("/due-diligence", <DueDiligencePage />)} />
       <Route path="/ai-agents-strategy" element={lazyRoute("/ai-agents-strategy", <AiAgentsStrategy />)} />
       <Route path="/about" element={lazyRoute("/about", <AboutPage />)} />

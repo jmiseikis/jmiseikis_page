@@ -34,6 +34,17 @@ describe("Site header", () => {
     ]);
   });
 
+  it.each([
+    ["/speaking", "Invite me to speak", "/?enquiry=speaking#contact"],
+    ["/technology-scouting", "Discuss a project", "/?enquiry=scouting#contact"],
+    ["/due-diligence/", "Discuss a project", "/?enquiry=diligence#contact"],
+    ["/about", "Discuss a project", "/#contact"],
+  ])("opens the contact form from %s with the matching purpose", (path, label, href) => {
+    renderShell(path);
+    const nav = screen.getByRole("navigation", { name: "Main navigation" });
+    expect(within(nav).getByRole("link", { name: new RegExp(label) })).toHaveAttribute("href", href);
+  });
+
   it("marks the section of the current page", () => {
     renderShell("/due-diligence");
     const nav = screen.getByRole("navigation", { name: "Main navigation" });

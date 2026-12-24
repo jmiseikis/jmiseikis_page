@@ -8,6 +8,8 @@ export interface MovedPage {
   /** New absolute address on techdrive.tv. */
   to: string;
   title: string;
+  /** One sentence for llms.txt. */
+  description: string;
 }
 
 export const MOVED_PAGES: readonly MovedPage[] = moved;

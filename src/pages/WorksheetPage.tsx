@@ -257,13 +257,19 @@ const WorksheetPage = ({ slug }: { slug: WorksheetSlug }) => {
     <>
       <PageMeta path={worksheetPath(slug) as RoutePath} />
       <p className="site-wrap hidden pt-2 text-[10px] text-muted-foreground print:block">
-        Dr. Justinas Mišeikis | jmiseikis.com{worksheetPath(slug)} | Working template, October 2026
+        Dr. Justinas Mišeikis | <a href={worksheetPath(slug)}>jmiseikis.com{worksheetPath(slug)}</a> | Working template,
+        December 2026
       </p>
       <PageHero
         breadcrumb={{ to: sheet.guide.href, label: sheet.guide.label }}
         eyebrow="Working template"
         title={`${sheet.title}.`}
-        lead={sheet.lead}
+        lead={
+          <>
+            {sheet.summary}
+            <span className="print:hidden"> Fill it in online or download the blank PDF.</span>
+          </>
+        }
       >
         <div className="print:hidden">
           <Actions>
@@ -314,7 +320,13 @@ const WorksheetPage = ({ slug }: { slug: WorksheetSlug }) => {
 
         {sheet.fields.map(renderField)}
 
-        <p className="fine max-w-[70ch] border-l-[3px] border-primary pl-4">{sheet.note}</p>
+        <p className="fine max-w-[70ch] border-l-[3px] border-primary pl-4 print:max-w-none">
+          {sheet.note}
+          <span className="hidden print:inline">
+            {" "}
+            To discuss this brief with me, use the contact form at <a href={contactPath(sheet.intent)}>jmiseikis.com/#contact</a>.
+          </span>
+        </p>
 
         <div className="flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-border pt-6 print:hidden">
           <button
@@ -340,9 +352,11 @@ const WorksheetPage = ({ slug }: { slug: WorksheetSlug }) => {
             In the contact form, describe the decision, your main uncertainty and your timing. Your answers on this page
             are not copied into the form or sent anywhere.
           </p>
-          <ButtonLink href={contactPath(sheet.intent)} className="mt-4">
-            Discuss this brief
-          </ButtonLink>
+          <Actions className="mt-4">
+            <ButtonLink href={contactPath(sheet.intent)}>Discuss this brief</ButtonLink>
+            <TextLink href={sheet.service.href}>{sheet.service.label}</TextLink>
+            <TextLink href="/resources#templates">All templates</TextLink>
+          </Actions>
         </div>
       </form>
     </>

@@ -1,6 +1,6 @@
 // Checks the built site in dist/ after `npm run build`: every public route has its own static HTML with the page
 // content, one of each head tag, valid JSON-LD and the right language; plus the 404 page, the retired alias and
-// the forwarding pages for the pages that moved to techdrive.tv.
+// the forwarding pages for the pages that moved to techdrive.tv. scripts/audit-seo.mjs goes deeper.
 // Usage: npm run build && npm run verify:static
 import { readFileSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
@@ -42,7 +42,8 @@ for (const path of Object.keys(seo.routes)) {
   if (!head.includes(`<meta name="robots" content="${route.robots ?? seo.robots}"`)) fail(path, "robots is not this page's value");
   if (!head.includes(`<link rel="canonical" href="${seo.site}${path}"`)) fail(path, "canonical is not this page");
   const hreflang = count(head, /hreflang=/g);
-  if (hreflang !== (Object.values(seo.alternates).includes(path) ? 3 : 0)) fail(path, `unexpected hreflang count ${hreflang}`);
+  const alternates = Object.values(seo.alternates).includes(path) ? Object.keys(seo.alternates).length : 0;
+  if (hreflang !== alternates) fail(path, `unexpected hreflang count ${hreflang}`);
   if (!html.includes(`<html lang="${route.language ?? "en"}"`)) fail(path, "wrong html lang");
   if (!html.includes(`data-route="${path}"`)) fail(path, "page content not rendered");
   if (!/<h1[\s>]/.test(html.slice(html.indexOf('<div id="root"')))) fail(path, "no H1 in the page content");

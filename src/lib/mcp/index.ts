@@ -9,6 +9,6 @@ export default defineMcp({
   title: "Justinas Mišeikis Portfolio MCP",
   version: "0.1.0",
   instructions:
-    "Tools for the Dr. Justinas Mišeikis portfolio site. Use `get_bio` for a short bio and links, `list_services` for advisory/speaking/due-diligence offerings, `list_tech_events` for the curated European tech/AI/robotics events directory, and `list_swiss_vcs` for the Swiss VC directory. All tools are read-only and safe to call.",
+    "Tools for the Dr. Justinas Mišeikis portfolio site. Use `get_bio` for a short bio, speaking topics and links, `list_services` for the advisory, technology scouting, due diligence and speaking services, `list_tech_events` for the curated European tech/AI/robotics events directory, and `list_swiss_vcs` for the Swiss VC directory. All tools are read-only and safe to call.",
   tools: [getBio, listServices, listTechEvents, listSwissVcs],
 });

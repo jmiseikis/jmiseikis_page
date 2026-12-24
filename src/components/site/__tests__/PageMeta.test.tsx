@@ -5,14 +5,14 @@ import { HelmetProvider } from "react-helmet-async";
 import PageMeta, { type RoutePath } from "@/components/site/PageMeta";
 import NotFound from "@/pages/NotFound";
 import seo from "@/content/seo.json";
-// @ts-expect-error plain ES module shared with the build scripts
-import { routeHead } from "../../../../scripts/seo-head.mjs";
+import { routeHead } from "@/lib/seo/head";
 
 // The tags react-helmet-async manages on every public page.
 const MANAGED = [
   'meta[name="description"]',
   'meta[name="robots"]',
   'link[rel="canonical"]',
+  'meta[property="og:site_name"]',
   'meta[property="og:type"]',
   'meta[property="og:locale"]',
   'meta[property="og:title"]',
@@ -21,16 +21,18 @@ const MANAGED = [
   'meta[property="og:image"]',
   'meta[property="og:image:width"]',
   'meta[property="og:image:height"]',
+  'meta[property="og:image:alt"]',
   'meta[name="twitter:card"]',
   'meta[name="twitter:title"]',
   'meta[name="twitter:description"]',
   'meta[name="twitter:image"]',
+  'meta[name="twitter:image:alt"]',
   'script[type="application/ld+json"]',
 ];
 
 /** Put a route's prerendered tags into <head>, as the static HTML would on first load. */
 const loadStaticHead = (path: RoutePath) => {
-  document.head.innerHTML = routeHead(seo, path, {
+  document.head.innerHTML = routeHead(path, {
     projectId: import.meta.env.VITE_SUPABASE_PROJECT_ID,
   }).replace(/<!--[^>]*-->/g, "");
   document.documentElement.lang = seo.routes[path]["language" as never] ?? "en";
@@ -68,7 +70,7 @@ describe("PageMeta", () => {
 
   it("drops the language alternates when moving from /de to another page", async () => {
     loadStaticHead("/de");
-    expect(document.head.querySelectorAll('link[hreflang]')).toHaveLength(3);
+    expect(document.head.querySelectorAll('link[hreflang]')).toHaveLength(4);
     const { rerender } = renderMeta(<PageMeta path="/de" />);
     await waitFor(() => expect(document.documentElement.lang).toBe("de"));
 
@@ -95,7 +97,7 @@ describe("PageMeta", () => {
       expect(scripts).toHaveLength(1);
       return JSON.parse(scripts[0].textContent ?? "")["@graph"] as { "@type": string; "@id"?: string }[];
     };
-    expect(graph().map((n) => n["@type"])).toContain("PodcastSeries");
+    expect(graph().map((n) => n["@type"])).toContain("FAQPage");
     const { rerender } = renderMeta(<PageMeta path="/" />);
     await waitFor(() => expect(document.title).toBe(seo.routes["/"].title));
 
@@ -109,8 +111,9 @@ describe("PageMeta", () => {
     await waitFor(() => expect(document.title).toBe(seo.routes["/advisory"].title));
     await settle();
     const types = graph().map((n) => n["@type"]);
-    expect(types).not.toContain("PodcastSeries");
+    expect(types).not.toContain("FAQPage");
     expect(types).toContain("Service");
+    expect(graph().find((n) => n["@id"] === "https://jmiseikis.com/#webpage")).toBeUndefined();
     expect(graph().find((n) => n["@id"] === "https://jmiseikis.com/advisory#webpage")).toBeTruthy();
   });
 

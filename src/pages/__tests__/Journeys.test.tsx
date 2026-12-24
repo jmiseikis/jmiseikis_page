@@ -30,8 +30,8 @@ describe("Visitor journeys", () => {
     renderPage(Index);
     const tasks = screen.getByRole("navigation", { name: "Start with your task" });
     expect(within(tasks).getAllByRole("link").map((a) => a.getAttribute("href"))).toEqual([
+      "/technology-scouting",
       "/due-diligence",
-      "/swiss-ai-robotics-ecosystem",
       "/ai-agents-strategy",
       "/speaking",
     ]);

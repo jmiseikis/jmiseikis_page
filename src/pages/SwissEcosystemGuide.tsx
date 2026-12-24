@@ -39,7 +39,7 @@ const NODES = [
 const SHORTLIST = [
   {
     title: "Companies & labs",
-    text: "Filter the existing GZA directory by technology, organisation type and size. Recheck operating status, product and fit before outreach.",
+    text: "Filter the Greater Zurich Area directory by technology, organisation type and size. Recheck operating status, product and fit before outreach.",
     link: { label: "Explore robotics organisations", href: movedUrl("/gza-robotics") },
   },
   {
@@ -81,8 +81,8 @@ const SwissEcosystemGuide = () => (
     <PageHero
       breadcrumb={{ to: "/resources", label: "Resources" }}
       eyebrow="Field guide | Investors & corporate teams"
-      title="Navigate the Swiss AI & robotics ecosystem."
-      lead="Start with the capability you need, then distinguish research, emerging companies and deployment partners. This guide connects useful public entry points with the questions to ask next."
+      title="Swiss AI & robotics ecosystem guide."
+      lead="A field guide by Dr. Justinas Mišeikis for investors, corporate teams and technology companies looking for Swiss AI and robotics research, startups and partners. It lists public entry points, from ETH Zurich and EPFL to Innosuisse, with the question each one answers and the evidence to ask for next."
     >
       <Actions>
         <ButtonLink href="#ecosystem-map">Explore the ecosystem</ButtonLink>
@@ -91,7 +91,7 @@ const SwissEcosystemGuide = () => (
         </ButtonLink>
       </Actions>
     </PageHero>
-    <EditorialMeta topic="Sources linked throughout" />
+    <EditorialMeta path="/swiss-ai-robotics-ecosystem" topic="Sources linked throughout" />
     <GuideContents
       sections={[
         { id: "map-title", label: "Who helps with what" },
@@ -105,7 +105,7 @@ const SwissEcosystemGuide = () => (
       <SectionHead
         id="map-title"
         eyebrow="A map by purpose"
-        title="Who helps with which question?"
+        title="Who helps with which question in Switzerland?"
         intro="This is a selective navigation guide, not a ranking or a complete company database. Zurich is one entry point; EPFL and the national innovation network broaden the view beyond one region."
       />
       <div id="ecosystem-map" className="mt-8">
@@ -136,7 +136,7 @@ const SwissEcosystemGuide = () => (
 
     <section className="section-y bg-muted" aria-labelledby="shortlist-title">
       <div className="site-wrap">
-        <SectionHead id="shortlist-title" eyebrow="Move from the map to a shortlist" title="Companies, capital and conversations." />
+        <SectionHead id="shortlist-title" eyebrow="Move from the map to a shortlist" title="How do you get from the map to a shortlist?" />
         <div className="grid grid-cols-1 gap-8 md:grid-cols-3 md:gap-10">
           {SHORTLIST.map((item) => (
             <article key={item.title} className="min-w-0">
@@ -146,11 +146,17 @@ const SwissEcosystemGuide = () => (
             </article>
           ))}
         </div>
+        <Actions>
+          <ButtonLink href="/technology-scouting" variant="secondary">
+            Let me run the search
+          </ButtonLink>
+          <TextLink href="/swiss-baltic-market-entry">Entering the Swiss market instead?</TextLink>
+        </Actions>
       </div>
     </section>
 
     <section className="site-wrap section-y" aria-labelledby="evidence-title">
-      <SectionHead id="evidence-title" eyebrow="For venture investors" title="Early stage and scale-up need different evidence." />
+      <SectionHead id="evidence-title" eyebrow="For venture investors" title="What evidence should you ask for at each stage?" />
       <div className="grid grid-cols-1 gap-8 md:grid-cols-2 md:gap-10">
         {EVIDENCE.map((group) => (
           <article key={group.title} className="min-w-0 border-t-2 border-primary pt-6">
@@ -164,13 +170,13 @@ const SwissEcosystemGuide = () => (
         ))}
       </div>
       <Actions>
-        <TextLink href="/due-diligence">Explore technical due diligence</TextLink>
+        <TextLink href="/due-diligence#stage">Compare the checks at early stage and scale-up</TextLink>
       </Actions>
     </section>
 
     <Worksheet
       id="scouting-brief"
-      title="Start with your investment or partnership thesis."
+      title="Write your scouting brief first."
       intro="Define the application, stage, evidence threshold and exclusions before collecting names. A smaller, relevant shortlist is easier to act on."
       items={[
         "Technical capability and customer problem",

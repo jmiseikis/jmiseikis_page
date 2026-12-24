@@ -40,6 +40,41 @@ type FormValues = z.input<typeof contactSchema>;
 type FieldErrors = Partial<Record<keyof FormValues | "captcha", string>>;
 type Status = { type: "idle" } | { type: "sending" } | { type: "sent" } | { type: "error" };
 
+// The introduction and the hint under the message follow the enquiry type, so an event organiser is asked about the
+// event and an investor about the opportunity.
+const INTRO: Record<EnquiryIntent, { title: string; lead: string; help: string }> = {
+  advisory: {
+    title: "What decision are you working towards?",
+    lead: "Tell me about your objectives and timing. We can define a focused project, recurring support or a workshop.",
+    help: "What would you like to achieve, and when?",
+  },
+  scouting: {
+    title: "What are you looking for?",
+    lead: "Tell me which technology, startups or partners you want to find, why, and when you need to decide.",
+    help: "Useful to include: the problem to solve, the markets that matter, the company stage and your timing.",
+  },
+  diligence: {
+    title: "Which opportunity do you want to assess?",
+    lead: "Tell me the kind of company and technology, its stage and your decision date. The details can follow later.",
+    help: "Useful to include: the technology, the stage, your main technical question and your decision date.",
+  },
+  representation: {
+    title: "What do you need in Switzerland?",
+    lead: "Tell me about your company, the event or activity, the dates and what a good result would look like.",
+    help: "Useful to include: the event or activity, the dates and the people you want to reach.",
+  },
+  speaking: {
+    title: "Tell me about your event.",
+    lead: "Share the date, location, audience and format, and what your audience should take away. I reply by email with my availability and next steps.",
+    help: "Useful to include: the event name, date, location, audience, format and length, and the topic you have in mind.",
+  },
+  other: {
+    title: "How can I help?",
+    lead: "Tell me briefly what it is about and when you need a reply.",
+    help: "A few sentences are enough.",
+  },
+};
+
 const emptyForm: FormValues = { name: "", email: "", organization: "", intent: "advisory", message: "" };
 
 const fieldClass =
@@ -150,19 +185,22 @@ const Contact = () => {
     ) : null;
 
   const label = "block text-[13px] font-semibold text-foreground";
+  const intro = INTRO[values.intent];
 
   return (
-    <section id="contact" className="section-y border-t-[3px] border-primary bg-muted" aria-labelledby="contact-title">
+    <section
+      id="contact"
+      className="section-y border-t-[3px] border-primary bg-muted"
+      aria-labelledby="contact-title"
+      data-cta=""
+    >
       <div className="site-wrap grid gap-10 md:grid-cols-2 md:gap-16 lg:gap-20">
         <div>
-          <Eyebrow>Start with your priorities</Eyebrow>
+          <Eyebrow>Contact</Eyebrow>
           <h2 id="contact-title" className="h2 max-w-[19ch]">
-            What decision are you working towards?
+            {intro.title}
           </h2>
-          <p className="lead mt-5">
-            Tell me about your objectives and timing. We can define a focused project, recurring support or a speaking
-            engagement.
-          </p>
+          <p className="lead mt-5">{intro.lead}</p>
           <p className="mt-5 text-muted-foreground">Based in Switzerland. Working internationally in English.</p>
           <div className="mt-5">
             <TextLink href={LINKEDIN_URL}>Connect on LinkedIn</TextLink>
@@ -272,8 +310,7 @@ const Contact = () => {
               className={cn(fieldClass, "resize-y")}
             />
             <p id={`${formId}-message-help`} className="fine mt-2">
-              What would you like to achieve, and when? For speaking, include your event date, location or format, and
-              audience. Please do not include confidential data in a first message.
+              {intro.help} Please do not include confidential data in a first message.
             </p>
             <ErrorText field="message" />
           </div>

@@ -52,7 +52,7 @@ describe("Pages moved to TechDrive", () => {
       expect(sitemap).not.toContain(`https://jmiseikis.com${path}<`);
       expect(sections).not.toContain(path);
       expect(read("scripts/prerender-meta.mjs")).not.toContain(`"${path}"`);
-      expect(read("scripts/structured-data.mjs")).not.toContain(`"${path}"`);
+      expect(read("src/lib/seo/graph.ts")).not.toContain(`"${path}"`);
     }
   });
 

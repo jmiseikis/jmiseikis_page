@@ -64,6 +64,15 @@ describe("Contact form", () => {
     expect((screen.getByLabelText(/^Message/) as HTMLTextAreaElement).value).toBe("We are planning a summit in March.");
   });
 
+  it("asks an event organiser about the event and an investor about the opportunity", () => {
+    renderAt("/?enquiry=speaking#contact");
+    expect(screen.getByRole("heading", { level: 2 })).toHaveTextContent("Tell me about your event.");
+    expect(screen.getByLabelText(/^Message/)).toHaveAccessibleDescription(/event name, date, location, audience/);
+
+    fireEvent.change(screen.getByLabelText("Enquiry type"), { target: { value: "diligence" } });
+    expect(screen.getByRole("heading", { level: 2 })).toHaveTextContent("Which opportunity do you want to assess?");
+  });
+
   it("falls back to advisory for an unknown purpose", () => {
     renderAt("/?enquiry=free-money#contact");
     expect((screen.getByLabelText("Enquiry type") as HTMLSelectElement).value).toBe("advisory");

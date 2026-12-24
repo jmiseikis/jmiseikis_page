@@ -1,23 +1,26 @@
 import Contact from "@/components/Contact";
+import EpisodeList from "@/components/site/EpisodeList";
 import FaqSection from "@/components/site/FaqSection";
 import PageMeta from "@/components/site/PageMeta";
 import Portrait from "@/components/site/Portrait";
-import { Actions, ButtonLink, Eyebrow, SectionHead, ServiceRow, TextLink } from "@/components/site/primitives";
+import { Actions, ButtonLink, Eyebrow, SectionHead, ServiceRow, SmartLink, TextLink } from "@/components/site/primitives";
+import identity from "@/content/identity.json";
 import { SERVICES, SIGNATURE_TOPICS } from "@/content/services";
 import { movedUrl } from "@/lib/moved";
-import { contactPath } from "@/lib/site";
+import { TECHDRIVE_URL, contactPath } from "@/lib/site";
 
 // Professional experience labels, not client logos or endorsements.
 const PROOF = [
   { org: "Sony", label: "Technology scouting" },
   { org: "Sony AI", label: "Strategy & partnerships" },
+  { org: "TechDrive Zürich", label: "Founder and Host" },
   { org: "PhD + EMBA", label: "Technical and business perspective" },
 ];
 
 // Shortcuts for the most common reasons to visit, each to the page that already answers it.
 const TASKS = [
-  { label: "Assess an AI or robotics opportunity", href: "/due-diligence" },
-  { label: "Find Swiss partners or startups", href: "/swiss-ai-robotics-ecosystem" },
+  { label: "Find Swiss startups or partners", href: "/technology-scouting" },
+  { label: "Assess an AI or robotics company", href: "/due-diligence" },
   { label: "Plan an internal AI pilot", href: "/ai-agents-strategy" },
   { label: "Book a speaker", href: "/speaking" },
 ];
@@ -40,22 +43,10 @@ const EXPERIENCE = [
   },
 ];
 
-const RESOURCE_TEASERS = [
-  {
-    title: "Robotics in the Greater Zurich Area",
-    text: "Explore robotics companies, research groups and autonomous systems activity.",
-    href: movedUrl("/gza-robotics"),
-  },
-  {
-    title: "Swiss technology events",
-    text: "Find conferences and ecosystem events relevant to your interests.",
-    href: movedUrl("/tech-events"),
-  },
-  {
-    title: "Swiss VCs and funds",
-    text: "Explore investors and the areas they focus on.",
-    href: movedUrl("/swiss-vcs"),
-  },
+const DIRECTORIES = [
+  { label: "Robotics in the Greater Zurich Area", href: movedUrl("/gza-robotics") },
+  { label: "Swiss technology events", href: movedUrl("/tech-events") },
+  { label: "Swiss VCs and funds", href: movedUrl("/swiss-vcs") },
 ];
 
 const Index = () => (
@@ -72,8 +63,9 @@ const Index = () => (
           <span className="text-primary">Swiss ecosystem expertise.</span>
         </h1>
         <p className="lead mt-5 max-w-[46ch]">
-          I help technology companies enter markets and build Swiss partnerships, and investors scout and assess Swiss AI
-          and robotics startups from early stage to scale-up.
+          I'm Dr. Justinas Mišeikis, an AI and robotics advisor, technology scout and keynote speaker based in Zurich,
+          Switzerland. I help technology companies enter markets and build Swiss partnerships, and investors scout and
+          assess Swiss AI and robotics startups.
         </p>
         <Actions>
           <ButtonLink href={contactPath("advisory")}>Discuss a project</ButtonLink>
@@ -96,7 +88,7 @@ const Index = () => (
       </figure>
     </section>
 
-    <div className="site-wrap grid grid-cols-3 gap-3 border-y border-border py-4 md:gap-8 md:py-6">
+    <div className="site-wrap grid grid-cols-2 gap-x-3 gap-y-4 border-y border-border py-4 md:grid-cols-4 md:gap-8 md:py-6">
       {PROOF.map((item) => (
         <div key={item.org} className="flex min-w-0 flex-col gap-1">
           <b className="text-[13px] text-foreground md:text-[15px]">{item.org}</b>
@@ -126,8 +118,8 @@ const Index = () => (
       <SectionHead
         id="home-advisory-title"
         eyebrow="01 / Advisory"
-        title="A clear brief. Useful answers."
-        intro="Focused support for the decisions, partnerships and local activities ahead."
+        title="How I help companies and investors."
+        intro="AI and robotics advisory from Zurich: focused support for one decision, a partnership or your activities in Switzerland, with agreed scope and outputs."
       />
       {SERVICES.slice(0, 3).map((service) => (
         <ServiceRow key={service.id} number={service.number} title={service.title} fine={service.audience}>
@@ -152,7 +144,7 @@ const Index = () => (
         <SectionHead
           id="home-experience-title"
           eyebrow="02 / Relevant experience"
-          title="Technical depth. Commercial perspective."
+          title="Experience in research, scouting and partnerships."
         />
         <div className="grid grid-cols-1 gap-7 md:grid-cols-3 md:gap-10">
           {EXPERIENCE.map((item) => (
@@ -164,7 +156,7 @@ const Index = () => (
           ))}
         </div>
         <Actions>
-          <TextLink href="/about">Explore my background</TextLink>
+          <TextLink href="/about">More about Dr. Justinas Mišeikis</TextLink>
         </Actions>
         <p className="mt-8 border-t border-border pt-6 text-[11px] leading-loose text-muted-foreground md:text-xs">
           PhD in robotics and computer vision | Executive MBA | Founder and Host of TechDrive Zürich
@@ -180,46 +172,68 @@ const Index = () => (
       <div>
         <Eyebrow>03 / Speaking</Eyebrow>
         <h2 id="home-speaking-title" className="h2">
-          Ideas your audience can put to work.
+          Keynotes on physical AI, robotics and innovation.
         </h2>
         <p className="mt-4 max-w-[50ch] text-muted-foreground">
-          Keynotes, panels and workshops on physical AI, commercialisation and technology partnerships.
+          Keynotes, panels and executive workshops for conferences, corporate events and leadership teams. Selected stages:
+          CAIRO Forum in Zürich, GITEX AI Europe Berlin, GenAI Zürich, LOGIN Conference and ETH Zürich.
         </p>
         <Actions>
-          <ButtonLink href="/speaking">Explore speaking</ButtonLink>
-          <ButtonLink href="/speaking#organisers" variant="secondary">
-            Speaker kit
+          <ButtonLink href={contactPath("speaking")}>Invite me to speak</ButtonLink>
+          <ButtonLink href="/speaking" variant="secondary">
+            See topics and talks
           </ButtonLink>
         </Actions>
       </div>
       <ol className="list-none p-0" aria-label="Signature topics">
         {SIGNATURE_TOPICS.map((topic, index) => (
-          <li key={topic.title} className="grid grid-cols-[28px_minmax(0,1fr)] gap-4 border-b border-border py-5 first:pt-0">
+          <li key={topic.id} className="grid grid-cols-[28px_minmax(0,1fr)] gap-4 border-b border-border py-5 first:pt-0">
             <span className="pt-1 text-xs font-semibold text-primary" aria-hidden="true">
               0{index + 1}
             </span>
-            <h3 className="text-[19px] leading-tight md:text-xl">{topic.title}</h3>
+            <div className="min-w-0">
+              <h3 className="text-[19px] leading-tight md:text-xl">
+                <SmartLink href={`/speaking#${topic.id}`} className="text-foreground no-underline hover:text-primary">
+                  {topic.title}
+                </SmartLink>
+              </h3>
+              <p className="fine mt-1.5">{topic.audience}</p>
+            </div>
           </li>
         ))}
       </ol>
     </section>
 
-    <section id="resources" className="site-wrap section-y border-t border-border" aria-labelledby="home-resources-title">
-      <SectionHead id="home-resources-title" eyebrow="04 / Resources" title="Explore the Swiss ecosystem." />
-      <div className="grid grid-cols-1 gap-7 md:grid-cols-3 md:gap-10">
-        {RESOURCE_TEASERS.map((item) => (
-          <article key={item.href} className="min-w-0">
-            <h3 className="text-[21px] leading-tight">{item.title}</h3>
-            <p className="mb-4 mt-3 text-[15px] text-muted-foreground">{item.text}</p>
-            <TextLink href={item.href}>
-              Explore resource<span className="sr-only">: {item.title}</span>
-            </TextLink>
-          </article>
-        ))}
+    {/* Keeps the id of the former resources section, which other sites and old bookmarks link to. */}
+    <section
+      id="resources"
+      className="site-wrap section-y grid grid-cols-1 gap-8 border-t border-border md:grid-cols-2 md:gap-20"
+      aria-labelledby="home-techdrive-title"
+    >
+      <div>
+        <Eyebrow>04 / TechDrive Zürich & resources</Eyebrow>
+        <h2 id="home-techdrive-title" className="h2">
+          Interviews from the Swiss tech scene.
+        </h2>
+        <p className="mt-4 max-w-[50ch] text-muted-foreground">
+          TechDrive Zürich is the interview and podcast series I founded and host, with founders, researchers, investors and
+          operators in Swiss AI, robotics and deep tech. TechDrive also publishes directories of the Swiss ecosystem.
+        </p>
+        <ul className="mt-5 list-none space-y-1 p-0">
+          {DIRECTORIES.map((item) => (
+            <li key={item.href} className="py-1.5">
+              <TextLink href={item.href}>{item.label}</TextLink>
+            </li>
+          ))}
+        </ul>
+        <Actions>
+          <ButtonLink href={TECHDRIVE_URL} variant="secondary">
+            Watch TechDrive Zürich
+          </ButtonLink>
+          <TextLink href="/resources">All guides and templates</TextLink>
+        </Actions>
       </div>
-      <Actions>
-        <TextLink href="/resources">View all resources</TextLink>
-      </Actions>
+      <EpisodeList numbers={[13, 11, 10, 7]} className="self-start" />
     </section>
 
     <section id="publications" className="site-wrap section-y border-t border-border" aria-labelledby="home-research-title">
@@ -227,13 +241,13 @@ const Index = () => (
         <div>
           <Eyebrow>05 / Research & innovation</Eyebrow>
           <h2 id="home-research-title" className="h2">
-            Ideas grounded in research.
+            Research in robotics and computer vision.
           </h2>
         </div>
         <div>
           <p className="max-w-[50ch] text-muted-foreground">
-            Published work in robotics, computer vision and human-robot interaction supports my technical perspective.
-            Explore selected papers and the full publication and patent records.
+            {identity.papers} peer-reviewed papers, {identity.citations} citations and {identity.patents} patents in robotics,
+            computer vision and AI stand behind the technical side of my advice and talks.
           </p>
           <div className="mt-5">
             <TextLink href="/publications">Explore publications & patents</TextLink>

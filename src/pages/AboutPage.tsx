@@ -2,7 +2,7 @@ import PageMeta from "@/components/site/PageMeta";
 import Portrait from "@/components/site/Portrait";
 import { Actions, ButtonLink, ContactCta, Eyebrow, PageHero, RuleBlock, SectionHead, TextLink } from "@/components/site/primitives";
 import identity from "@/content/identity.json";
-import { TECHDRIVE_URL, contactPath } from "@/lib/site";
+import { TECHDRIVE_EPISODES_URL, TECHDRIVE_URL, contactPath } from "@/lib/site";
 
 // Titles and dates from src/content/identity.json. No end date for the current role.
 const TIMELINE = [
@@ -52,13 +52,13 @@ const AboutPage = () => (
 
     <PageHero
       eyebrow="About | Research, strategy & commercialisation"
-      title="Technical depth. Commercial perspective."
-      lead="My work connects AI and robotics research with product direction, commercial opportunities and partnerships."
+      title="About Dr. Justinas Mišeikis."
+      lead={`${identity.name} is an ${identity.summary}. He is ${identity.fullRole} and ${identity.podcastRole}, with a PhD in robotics and computer vision and an Executive MBA.`}
     >
       <Actions>
         <ButtonLink href={contactPath("advisory")}>Discuss a project</ButtonLink>
-        <ButtonLink href="/publications" variant="secondary">
-          Explore research
+        <ButtonLink href={contactPath("speaking")} variant="secondary">
+          Invite me to speak
         </ButtonLink>
       </Actions>
     </PageHero>
@@ -89,7 +89,7 @@ const AboutPage = () => (
           </p>
           <p>
             Based in Switzerland, I work with international teams in English. I am also the {identity.podcastRole},
-            speaking with founders, researchers and operators across the Swiss technology ecosystem.
+            speaking with founders, researchers, investors and operators across the Swiss technology ecosystem.
           </p>
         </div>
         <div className="mt-6">
@@ -159,18 +159,31 @@ const AboutPage = () => (
       <SectionHead
         id="international-title"
         eyebrow="International perspective"
-        title="Global experience. A Swiss base."
+        title="International experience, based in Zurich."
         intro={`Professional and academic experience across ${COUNTRIES.slice(0, -1).join(", ")} and ${COUNTRIES[COUNTRIES.length - 1]}.`}
       />
       <div className="grid grid-cols-1 gap-8 md:grid-cols-3 md:gap-10">
         <RuleBlock title="Advisory">
-          <p>Technology scouting, diligence, strategy and local support.</p>
+          <p>Technology scouting, due diligence, market entry and local support for companies and investors.</p>
+          <div className="mt-4 flex flex-col items-start gap-2.5">
+            <TextLink href="/advisory">Advisory services</TextLink>
+            <TextLink href="/technology-scouting">Technology scouting</TextLink>
+            <TextLink href="/due-diligence">Technical due diligence</TextLink>
+          </div>
         </RuleBlock>
         <RuleBlock title="Speaking">
-          <p>Keynotes, panels and workshops connecting technical depth with business context.</p>
+          <p>Keynotes, panels and workshops on physical AI, robotics and corporate-startup collaboration.</p>
+          <div className="mt-4 flex flex-col items-start gap-2.5">
+            <TextLink href="/speaking">Topics, talks and booking</TextLink>
+            <TextLink href="/speaking#organisers">Speaker kit</TextLink>
+          </div>
         </RuleBlock>
         <RuleBlock title="Research & media">
-          <p>Published research, patented work and conversations through TechDrive Zürich.</p>
+          <p>Published research, patented work and interviews on TechDrive Zürich.</p>
+          <div className="mt-4 flex flex-col items-start gap-2.5">
+            <TextLink href="/publications">Publications & patents</TextLink>
+            <TextLink href={TECHDRIVE_EPISODES_URL}>TechDrive Zürich episodes</TextLink>
+          </div>
         </RuleBlock>
       </div>
     </section>

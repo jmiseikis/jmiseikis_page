@@ -61,8 +61,8 @@ const MarketEntryGuide = () => (
     <PageHero
       breadcrumb={{ to: "/resources", label: "Resources" }}
       eyebrow="Field guide | Switzerland, the Baltics & beyond"
-      title="Build your route into a new market."
-      lead="For technology companies exploring Switzerland, and Swiss startups assessing international growth. Turn a broad expansion idea into a focused customer, partner and validation plan."
+      title="Technology market entry: Switzerland and the Baltics."
+      lead="A field guide by Dr. Justinas Mišeikis for technology companies planning Swiss market entry and for Swiss startups going international, with Lithuania, Latvia and Estonia as starting points. It turns a broad expansion idea into a first market, a partner shortlist and a 90-day validation plan."
     >
       <Actions>
         <ButtonLink href={contactPath("scouting")}>Discuss market entry</ButtonLink>
@@ -71,7 +71,7 @@ const MarketEntryGuide = () => (
         </ButtonLink>
       </Actions>
     </PageHero>
-    <EditorialMeta topic="Sources linked throughout" />
+    <EditorialMeta path="/swiss-baltic-market-entry" topic="Sources linked throughout" />
     <GuideContents
       sections={[
         { id: "directions-title", label: "First market and use case" },
@@ -86,7 +86,7 @@ const MarketEntryGuide = () => (
       <SectionHead
         id="directions-title"
         eyebrow="Two directions. One disciplined approach."
-        title="Choose the first market and the first use case."
+        title="Which market and use case come first?"
       />
       <div className="grid grid-cols-1 gap-8 md:grid-cols-2 md:gap-10">
         <article className="min-w-0 border-t-2 border-primary pt-6">
@@ -95,7 +95,7 @@ const MarketEntryGuide = () => (
             Define the customer segment, buying problem and partner role. Identify a shortlist of potential buyers, research
             collaborators, integrators or channel partners, then test the assumptions in focused conversations.
           </p>
-          <TextLink href="/swiss-ai-robotics-ecosystem">Use the Swiss ecosystem guide</TextLink>
+          <TextLink href="/swiss-ai-robotics-ecosystem">Swiss AI & robotics ecosystem guide</TextLink>
         </article>
         <article className="min-w-0 border-t-2 border-primary pt-6">
           <h3 className="text-[23px] leading-tight md:text-2xl">From Switzerland to other markets</h3>
@@ -103,7 +103,7 @@ const MarketEntryGuide = () => (
             Help founders compare candidate markets, refine positioning and choose a direct-sales or partner-led route. Assess
             the delivery, support and proof a local customer would need before committing resources.
           </p>
-          <TextLink href="/advisory">Explore advisory support</TextLink>
+          <TextLink href="/advisory#market-entry">Market entry advisory</TextLink>
         </article>
       </div>
     </section>
@@ -113,7 +113,7 @@ const MarketEntryGuide = () => (
         <SectionHead
           id="baltic-title"
           eyebrow="Baltic starting points"
-          title="Three countries. Three research starting points."
+          title="Where do you start in Lithuania, Latvia and Estonia?"
           intro="Treat Lithuania, Latvia and Estonia as separate markets. These public ecosystem organisations can help you begin researching the local landscape; their presence here does not imply a personal relationship or an agreed introduction."
         />
         <div className="grid grid-cols-1 gap-8 md:grid-cols-3 md:gap-10">
@@ -149,7 +149,7 @@ const MarketEntryGuide = () => (
         <div>
           <Eyebrow>How I can help</Eyebrow>
           <h2 id="help-title" className="h2">
-            Technical context and practical market work.
+            What can an engagement include?
           </h2>
           <p className="mt-4 max-w-[50ch] text-muted-foreground">
             My background combines technology scouting at Sony, strategy and partnerships at Sony AI, and AI leadership at F&P
@@ -158,7 +158,7 @@ const MarketEntryGuide = () => (
           </p>
         </div>
         <div className="text-muted-foreground">
-          <h3 className="text-[21px] leading-tight">A scoped engagement can include</h3>
+          <h3 className="text-[21px] leading-tight">Typical work</h3>
           <ul className="mt-4 list-disc space-y-1.5 pl-5 text-[15px]">
             {ENGAGEMENT.map((item) => (
               <li key={item}>{item}</li>
@@ -170,7 +170,10 @@ const MarketEntryGuide = () => (
             involved.
           </p>
           <div className="mt-5">
-            <TextLink href="/advisory#swiss-presence">Explore Swiss event representation</TextLink>
+            <TextLink href="/advisory#swiss-presence">Swiss presence and event representation</TextLink>
+          </div>
+          <div className="mt-3">
+            <TextLink href="/technology-scouting">Finding Swiss partners: technology scouting</TextLink>
           </div>
         </div>
       </div>
@@ -179,7 +182,7 @@ const MarketEntryGuide = () => (
     <Worksheet
       id="market-brief"
       muted={false}
-      title="Write the expansion hypothesis before the pitch."
+      title="Write your market-entry brief first."
       intro="Use this brief to align founders, commercial leaders and potential partners on the next market test."
       items={[
         "Target market, segment and buyer",

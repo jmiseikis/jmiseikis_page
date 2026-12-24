@@ -7,20 +7,20 @@ import { SWISS_HACK_EVENTS_URL, TECHDRIVE_URL } from "@/lib/site";
 const GUIDES = [
   {
     eyebrow: "01 / Swiss technology",
-    title: "Find the right part of the ecosystem",
-    text: "A guide to research, startups, scale-ups and partnership routes, with questions for investors and corporate teams.",
+    title: "Swiss AI & robotics ecosystem guide",
+    text: "Where to find research, startups and partners, with questions for investors and corporate teams.",
     href: "/swiss-ai-robotics-ecosystem",
   },
   {
     eyebrow: "02 / Market entry",
-    title: "Build a route between markets",
-    text: "A Swiss and Baltic starting point for customer discovery, partner selection and a focused go-to-market plan.",
+    title: "Swiss & Baltic market-entry guide",
+    text: "Customer discovery, partner selection and a 90-day plan for entering Switzerland or the Baltics.",
     href: "/swiss-baltic-market-entry",
   },
   {
     eyebrow: "03 / Internal AI",
-    title: "Put your data and workflows to work",
-    text: "Explore four concrete internal use cases and take away a blank pilot brief for your team.",
+    title: "AI agents, workflows or rules?",
+    text: "How to choose, four concrete internal use cases and a blank pilot brief for your team.",
     href: "/ai-agents-strategy",
   },
 ];
@@ -67,7 +67,11 @@ const TOOLS = [
 
 const ELSEWHERE = [
   { title: "Swiss Hack Events", text: "Swiss technology events curated by Rockstar Recruiting.", href: SWISS_HACK_EVENTS_URL },
-  { title: "TechDrive Zürich", text: "Conversations with founders, researchers and operators.", href: TECHDRIVE_URL },
+  {
+    title: "TechDrive Zürich",
+    text: "My interview and podcast series with founders, researchers, investors and operators in Swiss AI, robotics and deep tech.",
+    href: TECHDRIVE_URL,
+  },
 ];
 
 const ResourcesPage = () => (
@@ -75,9 +79,9 @@ const ResourcesPage = () => (
     <PageMeta path="/resources" />
 
     <PageHero
-      eyebrow="Resources | Evidence for the next decision"
-      title="Explore an ecosystem. Shape a decision."
-      lead="Practical guides, directories and working templates for AI adoption, Swiss technology scouting and international growth."
+      eyebrow="Resources | Guides, directories & templates"
+      title="Swiss AI and robotics resources."
+      lead="Free guides, directories and working templates collected by Dr. Justinas Mišeikis for investors, corporate teams and technology companies working with Swiss AI and robotics. Use them to find companies, investors and events, plan market entry, assess a startup or scope an internal AI pilot."
     />
 
     <section className="site-wrap pb-10 pt-10 md:pb-16" aria-label="Decision guides">
@@ -153,7 +157,7 @@ const ResourcesPage = () => (
     </section>
 
     <section className="site-wrap section-y" aria-labelledby="elsewhere-title">
-      <SectionHead id="elsewhere-title" eyebrow="Elsewhere in the ecosystem" title="More useful starting points." />
+      <SectionHead id="elsewhere-title" eyebrow="Elsewhere in the ecosystem" title="Events and interviews." />
       <div className="grid grid-cols-1 gap-7 md:grid-cols-2 md:gap-10">
         {ELSEWHERE.map((item) => (
           <article key={item.href} className="min-w-0">
@@ -174,7 +178,7 @@ const ResourcesPage = () => (
       <div>
         <Eyebrow>Research & innovation</Eyebrow>
         <h2 id="research-title" className="h2">
-          The research behind the perspective.
+          Research in robotics and computer vision.
         </h2>
       </div>
       <div>
@@ -182,15 +186,16 @@ const ResourcesPage = () => (
           Explore selected papers in robotics, computer vision and human-robot interaction, along with the full publication
           and patent records.
         </p>
-        <div className="mt-5">
+        <div className="mt-5 flex flex-wrap gap-x-6 gap-y-3">
           <TextLink href="/publications">Publications & patents</TextLink>
+          <TextLink href="/speaking">Talks on physical AI and robotics</TextLink>
         </div>
       </div>
     </section>
 
     <ContactCta
-      title="Need a view matched to your priorities?"
-      lead="A public guide is a starting point. A focused brief can turn it into an assessed shortlist, market-entry plan or technical decision."
+      title="Need more than a public guide?"
+      lead="A focused brief turns these resources into an assessed shortlist, a market-entry plan or a technical decision for your company."
       intent="scouting"
       label="Discuss your priorities"
     />
