@@ -68,7 +68,7 @@ const Navigation = () => {
 
   return (
     <header lang="en" onFocus={onFocus} onBlur={onBlur} className="site-header sticky top-0 z-50 border-b border-border bg-background">
-      <div className="site-wrap flex h-[calc(var(--header-h)-1px)] items-center justify-between gap-3 nav:gap-6">
+      <div className="site-wrap flex h-[calc(var(--header-h)-1px)] items-center justify-between gap-3 lg:gap-6">
         <Link
           to="/"
           className="flex items-center gap-2.5 whitespace-nowrap text-[14px] tracking-[-0.04em] text-foreground xs:text-[15px] md:text-base nav:gap-2 lg:gap-3.5"
