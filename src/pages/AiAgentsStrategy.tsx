@@ -3,6 +3,7 @@ import { EditorialMeta, GuideContents, StepList, Worksheet } from "@/components/
 import {
   Actions,
   ButtonLink,
+  CompareTable,
   ContactCta,
   Eyebrow,
   Note,
@@ -10,8 +11,38 @@ import {
   RuleBlock,
   SectionHead,
   SmartLink,
+  TextLink,
 } from "@/components/site/primitives";
+import { techdriveEpisode } from "@/content/media";
 import { contactPath } from "@/lib/site";
+
+// From the simplest approach to the most autonomous.
+const APPROACHES = [
+  {
+    name: "Search",
+    when: "People need to find a document or record that already exists.",
+    example: "Locate the current version of a policy.",
+    control: "Results follow each person's access rights.",
+  },
+  {
+    name: "Rules-based automation",
+    when: "Inputs are structured, and the same input must always give the same result.",
+    example: "Match an invoice to its purchase order.",
+    control: "Tested rules; exceptions go to a named owner.",
+  },
+  {
+    name: "AI-assisted workflow",
+    when: "The steps are known, but someone has to read or write text.",
+    example: "Draft a support reply from the ticket history and the product manual.",
+    control: "A person checks and approves before anything is sent.",
+  },
+  {
+    name: "AI agent",
+    when: "The steps differ from case to case, and the result can be checked.",
+    example: "Investigate an order exception across several systems.",
+    control: "Limited tools and permissions, logging, stop conditions and approval for every change.",
+  },
+];
 
 // Illustrative workflow designs, not claims of previous client deployments.
 const WORKFLOWS = [
@@ -81,14 +112,16 @@ const PILOT_STEPS = [
   },
 ];
 
+const RUSHING_INTO_AI = techdriveEpisode(15);
+
 const AiAgentsStrategy = () => (
   <>
     <PageMeta path="/ai-agents-strategy" />
     <PageHero
       breadcrumb={{ to: "/resources", label: "Resources" }}
       eyebrow="Practical guide | Enterprise AI"
-      title="Make AI useful inside your business."
-      lead="Turn your internal knowledge and recurring processes into a focused AI pilot. Start with the work people do, the data they need and the decisions that should stay with them."
+      title="AI agents, AI workflows or simple rules?"
+      lead="A practical guide by Dr. Justinas Mišeikis for operations, product and technology leaders who want to use AI on internal company data. It compares search, rules, AI-assisted workflows and AI agents, sets out four example workflows and ends with a blank brief for a measurable pilot."
     >
       <Actions>
         <ButtonLink href={contactPath("advisory")}>Discuss your workflow</ButtonLink>
@@ -97,10 +130,11 @@ const AiAgentsStrategy = () => (
         </ButtonLink>
       </Actions>
     </PageHero>
-    <EditorialMeta topic="Internal data & process design" />
+    <EditorialMeta path="/ai-agents-strategy" topic="Internal data & process design" />
     <GuideContents
       sections={[
         { id: "bottleneck-title", label: "Where work gets stuck" },
+        { id: "approach-title", label: "Rules, workflow or agent" },
         { id: "workflows-title", label: "Example workflows" },
         { id: "data-title", label: "Process and data" },
         { id: "pilot-title", label: "Running a pilot" },
@@ -129,12 +163,33 @@ const AiAgentsStrategy = () => (
       </div>
     </section>
 
+    <section id="approach" className="site-wrap section-y border-t border-border" aria-labelledby="approach-title">
+      <SectionHead
+        id="approach-title"
+        eyebrow="Choose the simplest approach"
+        title="When should a workflow use rules instead of AI agents?"
+        intro="Use rules when the inputs are structured and the result must be the same every time. Use an AI-assisted workflow when the steps are known but someone has to read or write text. Use an agent only when the steps differ from case to case and you can check the result. If search answers the question, stop there."
+      />
+      <CompareTable
+        caption="Search, rules, AI-assisted workflows and AI agents compared"
+        columns={["Approach", "Use it when", "Example", "What keeps it under control"]}
+        rows={APPROACHES.map((item) => ({ key: item.name, cells: [item.name, item.when, item.example, item.control] }))}
+      />
+      <p className="fine mt-6 max-w-[80ch]">
+        See also{" "}
+        <SmartLink href="https://www.anthropic.com/engineering/building-effective-agents" className="underline underline-offset-4">
+          Anthropic's guidance
+        </SmartLink>{" "}
+        on the trade-off between predictable workflows and more autonomous agents.
+      </p>
+    </section>
+
     <section id="workflows" className="section-y bg-muted" aria-labelledby="workflows-title">
       <div className="site-wrap">
         <SectionHead
           id="workflows-title"
           eyebrow="Four starting points"
-          title="Your data. A specific task. A useful result."
+          title="Which internal workflows suit AI?"
           intro="Illustrative workflow designs, not claims of previous client deployments. Select a process to see what an assessment would cover."
         />
         <div className="border-t border-border">
@@ -172,7 +227,7 @@ const AiAgentsStrategy = () => (
       <SectionHead
         id="data-title"
         eyebrow="Before selecting a platform"
-        title="Map the process and the data it depends on."
+        title="Which process and data does it depend on?"
         intro="For one workflow, follow a real case from its trigger to its final outcome. Include the time spent waiting, checking and correcting."
       />
       <ol className="my-8 grid list-none grid-cols-1 p-0 md:grid-cols-3 md:gap-6 md:border-t-2 md:border-primary lg:grid-cols-5">
@@ -222,26 +277,22 @@ const AiAgentsStrategy = () => (
         <div>
           <Eyebrow>A bounded first pilot</Eyebrow>
           <h2 id="pilot-title" className="h2">
-            One team. One process. Evidence before expansion.
+            How do you run a first AI pilot?
           </h2>
           <p className="mt-4 max-w-[50ch] text-muted-foreground">
-            Start with a representative set of completed cases that the client is authorised to use. Compare the proposed
-            workflow with the current process, including human review and correction time.
+            Take one team and one process. Start with a representative set of completed cases that the client is authorised
+            to use, and compare the proposed workflow with the current process, including review and correction time.
           </p>
-          <p className="fine mt-4 max-w-[50ch]">
-            Use the simplest approach that meets the need. Search or rules-based automation may be enough.{" "}
-            <SmartLink href="https://www.anthropic.com/engineering/building-effective-agents" className="underline underline-offset-4">
-              Anthropic's workflow guidance
-            </SmartLink>{" "}
-            explains the trade-off between predictable workflows and more autonomous agents.
-          </p>
+          <div className="mt-5">
+            <TextLink href={RUSHING_INTO_AI.url}>Interview: {RUSHING_INTO_AI.title}</TextLink>
+          </div>
         </div>
         <StepList steps={PILOT_STEPS} />
       </div>
     </section>
 
     <section id="deliverables" className="site-wrap section-y" aria-labelledby="deliverables-title">
-      <SectionHead id="deliverables-title" eyebrow="What I help you produce" title="A brief your team can act on." />
+      <SectionHead id="deliverables-title" eyebrow="What I help you produce" title="What does an assessment deliver?" />
       <div className="grid grid-cols-1 gap-8 md:grid-cols-3 md:gap-10">
         <RuleBlock title="Opportunity & process map">
           <p>A prioritised shortlist of workflows, the current steps and handoffs, and a recommendation on where to start.</p>
@@ -263,6 +314,9 @@ const AiAgentsStrategy = () => (
           separately.
         </p>
       </Note>
+      <Actions>
+        <TextLink href="/advisory#internal-ai">How this fits into the advisory</TextLink>
+      </Actions>
     </section>
 
     <Worksheet

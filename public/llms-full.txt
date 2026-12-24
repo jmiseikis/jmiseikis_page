@@ -1,59 +1,1553 @@
-# Dr. Justinas Mišeikis - Full Site Reference
+# Dr. Justinas Mišeikis
 
-> Strategy and Partnerships Manager at Sony AI and Founder and Host of TechDrive Zürich (https://techdrive.tv/). Based in Zurich, Switzerland.
+> AI and robotics advisor, technology scout and keynote speaker based in Zurich, Switzerland. Strategy and Partnerships Manager at Sony AI and Founder and Host of TechDrive Zürich.
 
-## Identity & Credentials
+- Works with: technology companies, corporate teams and investors in Switzerland, the DACH region and internationally.
+- Services: market entry and Swiss partnerships, technology and startup scouting, technical due diligence, AI for internal data and workflows, and Swiss presence and event representation.
+- Speaks about: physical AI, robotics, corporate-startup collaboration and how to evaluate AI and robotics, in keynotes, panels and executive workshops.
+- Current roles: Strategy and Partnerships Manager at Sony AI; Founder and Host of TechDrive Zürich.
+- Credentials: PhD in robotics and computer vision (University of Oslo), Executive MBA (Quantic School of Business and Technology), 15+ peer-reviewed papers, 700+ citations and 40+ patents.
+- Language: all advisory work, workshops and talks are delivered in English.
+- Profiles: [LinkedIn](https://www.linkedin.com/in/justinasmiseikis/), [Google Scholar](https://scholar.google.com/citations?user=KeZ1-AwAAAAJ), [Google Patents](https://patents.google.com/?inventor=justinas+miseikis,justinas+mi%C5%A1eikis), [Sony AI](https://ai.sony/people/Justinas-Miseikis/), [YouTube](https://www.youtube.com/@JustinasMiseikis), [Premium Speakers](https://premium-speakers.com/en/speaker-presenter/justinas-miseikis/).
+- Contact: [project enquiry](https://jmiseikis.com/?enquiry=advisory#contact) or [speaking enquiry](https://jmiseikis.com/?enquiry=speaking#contact).
 
-- Name: Dr. Justinas Mišeikis (also written Dr. Justinas Miseikis)
-- Current roles: Strategy and Partnerships Manager at Sony AI (leading research commercialisation strategy across four R&D teams); Founder and Host of TechDrive Zürich
-- Previous roles: Principal Technology Analyst at Sony (2021-2024); Head of Artificial Intelligence at F&P Robotics AG (2020-2021)
-- Education: PhD in Robotics and Computer Vision (University of Oslo); Executive MBA (Quantic School of Business and Technology)
-- Research record: 15+ peer-reviewed papers, 700+ citations, 40+ patents
-- Languages: All advisory work, workshops and talks are delivered in English.
-- Profiles: LinkedIn (https://www.linkedin.com/in/justinasmiseikis/), Google Scholar (https://scholar.google.com/citations?user=KeZ1-AwAAAAJ), Google Patents (https://patents.google.com/?inventor=justinas+miseikis), YouTube (https://www.youtube.com/@JustinasMiseikis), Sony AI (https://ai.sony/people/Justinas-Miseikis/), Premium Speakers (https://premium-speakers.com/en/speaker-presenter/justinas-miseikis/)
+## AI & robotics strategy. Swiss ecosystem expertise.
 
-## Advisory Services
+Source: https://jmiseikis.com/
 
-- **Market entry & Swiss partnerships** (https://jmiseikis.com/advisory#market-entry): Assess target markets, sharpen your positioning and identify relevant Swiss partners. Support Swiss startups in shaping their next international market test.
-- **Startup scouting & technical diligence** (https://jmiseikis.com/advisory#scouting-diligence): Help VCs and corporate investors find Swiss AI and robotics opportunities, assess technical substance and test the evidence from early stage through scale-up.
-- **Swiss presence & strategic support** (https://jmiseikis.com/advisory#swiss-presence): Add a local technical and commercial perspective to your Swiss activities, from partnership development to conference representation.
-- **AI for internal data & workflows** (https://jmiseikis.com/advisory#internal-ai): Identify useful internal AI applications, map the company data and processes they rely on, and define a pilot with measurable criteria.
+I'm Dr. Justinas Mišeikis, an AI and robotics advisor, technology scout and keynote speaker based in Zurich, Switzerland. I help technology companies enter markets and build Swiss partnerships, and investors scout and assess Swiss AI and robotics startups.
 
-## Speaking & Speaker Kit
+[Explore speaking](https://jmiseikis.com/speaking)
 
-- Page & organiser kit: https://jmiseikis.com/speaking#organisers
-- Formats: Keynotes, panels and moderation, executive workshops (delivered in English; fees on request).
-- Selected stages: Wisdom House @ Davos 2026 (independently organised during WEF week), CAIRO Forum (Zurich), GITEX AI Europe Berlin, GenAI Zürich, LOGIN Conference (Lithuania), Innovation Roundtable, ETH Zürich & ETH Entrepreneurship Club, Sony AI Conference, VentureLab Engineering Ecosystem Event.
+Based in Switzerland. Working internationally in English.
+
+**Sony**: Technology scouting
+
+**Sony AI**: Strategy & partnerships
+
+**TechDrive Zürich**: Founder and Host
+
+**PhD + EMBA**: Technical and business perspective
+
+### How I help companies and investors.
+
+AI and robotics advisory from Zurich: focused support for one decision, a partnership or your activities in Switzerland, with agreed scope and outputs.
+
+#### Market entry & Swiss partnerships
+
+For technology companies and selected startups
+
+Assess target markets, sharpen your positioning and identify relevant Swiss partners. Support Swiss startups in shaping their next international market test.
+
+**Typical output:** A market-entry brief and prioritised partner shortlist.
+
+#### Startup scouting & technical diligence
+
+For investors, acquirers and corporate strategy teams
+
+Help VCs and corporate investors find Swiss AI and robotics opportunities, assess technical substance and test the evidence from early stage through scale-up.
+
+**Typical output:** An assessed shortlist or technical diligence brief.
+
+#### Swiss presence & strategic support
+
+For international scaleups and established companies
+
+Add a local technical and commercial perspective to your Swiss activities, from partnership development to conference representation.
+
+**Typical output:** A scoped programme of research, meetings or event activity.
+
+[Explore advisory services](https://jmiseikis.com/advisory)
+
+### Experience in research, scouting and partnerships.
+
+#### Technology scouting
+
+Sony
+
+Technology scouting and analysis of emerging technologies, informed by research and engineering experience.
+
+#### Strategy & partnerships
+
+Sony AI
+
+As Strategy and Partnerships Manager: research commercialisation strategy, project direction and external partnerships.
+
+#### AI leadership
+
+F&P Robotics
+
+AI leadership spanning human-robot interaction, perception, manipulation and production-oriented robotics.
+
+[More about Dr. Justinas Mišeikis](https://jmiseikis.com/about)
+
+PhD in robotics and computer vision | Executive MBA | Founder and Host of TechDrive Zürich
+
+### Keynotes on physical AI, robotics and innovation.
+
+Keynotes, panels and executive workshops for conferences, corporate events and leadership teams. Selected stages: CAIRO Forum in Zürich, GITEX AI Europe Berlin, GenAI Zürich, LOGIN Conference and ETH Zürich.
+
+[See topics and talks](https://jmiseikis.com/speaking)
+
+#### [Physical AI: from demonstration to deployment](https://jmiseikis.com/speaking#physical-ai)
+
+Technology leaders, industrial teams and investors
+
+#### [Corporate-startup collaboration that moves forward](https://jmiseikis.com/speaking#corporate-startup-collaboration)
+
+Innovation teams, founders and partnership leaders
+
+#### [Evaluating AI and robotics beyond the pitch](https://jmiseikis.com/speaking#evaluating-technology)
+
+Investors, executives and corporate strategy teams
+
+### Interviews from the Swiss tech scene.
+
+TechDrive Zürich is the interview and podcast series I founded and host, with founders, researchers, investors and operators in Swiss AI, robotics and deep tech. TechDrive also publishes directories of the Swiss ecosystem.
+
+- [Robotics in the Greater Zurich Area](https://techdrive.tv/switzerland/greater-zurich-robotics)
+- [Swiss technology events](https://techdrive.tv/switzerland/events)
+- [Swiss VCs and funds](https://techdrive.tv/switzerland/vcs)
+
+- [Watch TechDrive Zürich](https://techdrive.tv/)
+- [All guides and templates](https://jmiseikis.com/resources)
+
+- [Why Your First Robot Project Should Start Small](https://zurich.techdrive.tv/episodes/why-your-first-robot-project-should-start-small-andie-zhang-abb-robotics-Io8a8pQJez8), TechDrive Zürich with Andie Zhang, ABB Robotics
+- [Why Great Tech Isn't Enough: Robotics, Startups & VC](https://zurich.techdrive.tv/episodes/max-vogt-swisscom-ventures-robotics-startups-vc), TechDrive Zürich with Max Vogt, Swisscom Ventures
+- [Why Robots Can Backflip but Struggle With Real Work](https://zurich.techdrive.tv/episodes/enzo-walchli-operator-circle-robots-backflip-real-work), TechDrive Zürich with Enzo Wälchli, Operator Circle
+- [Physical AI Is Ready. Your Building Isn't.](https://zurich.techdrive.tv/episodes/kateryna-portmann-physical-ai-anybotics), TechDrive Zürich with Kateryna Portmann, ANYbotics
+
+### Research in robotics and computer vision.
+
+15+ peer-reviewed papers, 700+ citations and 40+ patents in robotics, computer vision and AI stand behind the technical side of my advice and talks.
+
+[Explore publications & patents](https://jmiseikis.com/publications)
+
+### Quick answers.
+
+#### Who is Dr. Justinas Mišeikis?
+
+Dr. Justinas Mišeikis is an AI and robotics advisor, technology scout and keynote speaker based in Zurich, Switzerland. He is Strategy and Partnerships Manager at Sony AI and Founder and Host of TechDrive Zürich. He holds a PhD in robotics and computer vision from the University of Oslo and an Executive MBA, with 15+ peer-reviewed papers, 700+ citations and 40+ patents.
+
+#### How can companies and investors work with Dr. Justinas Mišeikis?
+
+Dr. Mišeikis advises technology companies on Swiss market entry, partnerships and event representation. For investors and corporate teams, he does technology scouting and technical due diligence in AI and robotics. He also helps operations and technology leaders scope internal AI pilots. Each engagement has an agreed scope and outputs, and is delivered in English.
+
+[Compare the services](https://jmiseikis.com/advisory)
+
+#### Can I invite Dr. Justinas Mišeikis to speak at an event?
+
+Yes. Dr. Mišeikis gives keynotes, joins or moderates panels and runs executive workshops in Switzerland and internationally, on physical AI, robotics and corporate-startup collaboration. Send the event date, location, audience and format through the contact form on jmiseikis.com, or book through Premium Speakers. All talks are in English.
+
+#### What is TechDrive Zürich?
+
+TechDrive Zürich is an interview and podcast series founded and hosted by Dr. Justinas Mišeikis. He interviews founders, researchers, investors and operators in Swiss AI, robotics and deep tech. The conversations are short, unscripted and filmed in a car on the move in Zurich. TechDrive also publishes directories of Swiss technology events, investors and robotics organisations.
+
+[Watch TechDrive Zürich](https://techdrive.tv/)
+
+## AI and robotics advisory for companies and investors.
+
+Source: https://jmiseikis.com/advisory
+
+AI and robotics advisory by Dr. Justinas Mišeikis, for technology companies, investors and corporate teams in Switzerland and internationally. It covers market entry and Swiss partnerships, technology scouting, technical due diligence and AI for internal workflows. Every engagement starts with one decision and ends with agreed outputs.
+
+### What does the advisory cover?
+
+#### Market entry & Swiss partnerships
+
+For technology companies and selected startups
+
+Assess target markets, sharpen your positioning and identify relevant Swiss partners. Support Swiss startups in shaping their next international market test.
+
+- Target-market assessment, positioning and partner shortlist
+- Customer discovery questions and go-to-market assumptions
+- A pilot, partnership or market-validation action plan
+
+[Market-entry guide](https://jmiseikis.com/swiss-baltic-market-entry)
+
+#### Startup scouting & technical diligence
+
+For investors, acquirers and corporate strategy teams
+
+Help VCs and corporate investors find Swiss AI and robotics opportunities, assess technical substance and test the evidence from early stage through scale-up.
+
+- Thesis-led scouting of Swiss early-stage and scale-up companies
+- Technical evidence review, management questions and validation priorities
+- A concise decision brief with recommended next steps
+
+- [Technology scouting](https://jmiseikis.com/technology-scouting)
+- [Due diligence](https://jmiseikis.com/due-diligence)
+
+#### Swiss presence & strategic support
+
+For international scaleups and established companies
+
+Add a local technical and commercial perspective to your Swiss activities, from partnership development to conference representation.
+
+- A scoped programme of research, meetings or event activity
+- Agreed company representation and technical messaging
+- A structured activity summary and follow-up plan
+
+[Swiss ecosystem guide](https://jmiseikis.com/swiss-ai-robotics-ecosystem)
+
+#### AI for internal data & workflows
+
+For operations, product and technology leaders
+
+Identify useful internal AI applications, map the company data and processes they rely on, and define a pilot with measurable criteria.
+
+- Workflow and data readiness assessment
+- System access, ownership and human approval design
+- A pilot brief for your team or implementation partner
+
+[Explore concrete workflows](https://jmiseikis.com/ai-agents-strategy)
+
+#### Research and preparation, with relevant connections.
+
+As Founder and Host of [TechDrive Zürich](https://techdrive.tv/), I speak with founders, researchers, investors and operators in Swiss AI and robotics. I also have relationships with selected Swiss and international VCs. Where there is a relevant fit, I can explore introductions alongside scouting, assessment and preparation. Introductions, partnership interest and investment decisions depend on the parties involved.
+
+### Which format fits your question?
+
+| Format | Choose it when | What we agree first |
+| --- | --- | --- |
+| Focused project | You have one decision to make: a technology to assess, a market to test or a shortlist to build. | Outputs, timing and a fixed scope. |
+| Recurring strategic support | Scouting, partnership or advisory work continues over several months. | A monthly allocation and priorities. |
+| Event representation | Your company needs a technical and commercial presence at a Swiss event. | Preparation, attendance or representation, technical messaging and structured follow-up. |
+| [Keynote or executive workshop](https://jmiseikis.com/speaking) | An audience or leadership team needs a grounded view of physical AI, robotics or innovation. | Topic, format, date and preparation. |
+
+For event representation, sponsorship, tickets, travel and production costs are agreed separately. Speaking opportunities and introductions depend on the relevant participants or organisers.
+
+### How does an engagement start?
+
+#### Define the decision
+
+Clarify your objectives, context and the decisions you need to make.
+
+#### Agree the scope
+
+Set the outputs, timing, working arrangements and fee before work starts.
+
+#### Deliver and follow through
+
+Share findings, address questions and agree practical next steps.
+
+To start, use the contact form: describe the decision, your timing and the main uncertainty. I reply by email to say whether and how the work could be scoped. There is also a short [German overview](https://jmiseikis.com/de) of these services.
+
+### Where else can I support your team?
+
+#### Commercialisation & roadmaps
+
+Assess market needs, product direction and the technical work required to move research towards commercial use.
+
+#### Corporate innovation
+
+Structure AI adoption, corporate-startup collaboration and pilots around clear business questions.
+
+#### Startup advisory
+
+Focused support for deep tech founders on product direction, partnership readiness and research-to-market decisions.
+
+**Additional strategy capabilities**
+
+- Product strategy and technical roadmap development
+- Technology stack assessment and optimisation
+- Go-to-market planning for deep tech products
+- Corporate-startup partnership development
+- Board advisory and stakeholder management
+- Research-to-market transformation and enterprise AI adoption
+
+## Technology and startup scouting in Switzerland.
+
+Source: https://jmiseikis.com/technology-scouting
+
+Technology and startup scouting by Dr. Justinas Mišeikis, for corporate innovation teams, technology companies and investors looking for Swiss AI, robotics and deep tech. It turns a problem or an investment thesis into an assessed shortlist, with the evidence, the open questions and a reason to approach each candidate.
+
+[Start with the free brief](https://jmiseikis.com/worksheets/technology-scouting-brief)
+
+### What does a scouting project produce?
+
+#### A search brief
+
+The problem or thesis, the must-haves, the exclusions and the evidence that would qualify a candidate.
+
+#### An assessed shortlist
+
+Startups, research groups or partners with sources, technical and commercial fit, and the main uncertainty.
+
+#### A next step
+
+Whom to approach first, what to ask, and whether a pilot, a partnership or due diligence comes next.
+
+### How does the search work?
+
+I did technology scouting and analysis at Sony from 2021 to 2024, and I interview founders, researchers and investors as Founder and Host of TechDrive Zürich.
+
+[More about my background](https://jmiseikis.com/about)
+
+#### Write the search brief
+
+The problem to solve or the investment thesis, the capability you need, stage, geography, exclusions and what would count as evidence.
+
+#### Search the right places
+
+University research groups and spin-offs, startup programmes, applied R&D sites, directories and events, starting in Switzerland.
+
+#### Screen against the evidence
+
+Each candidate is checked for technical fit, commercial fit, stage and the largest open question. A listing or a funding announcement is a lead, not proof.
+
+#### Prepare the approach
+
+A reason to speak, the questions to ask and the next step for each candidate. Introductions are made only when both sides agree.
+
+### Technology scouting or due diligence?
+
+Scouting finds and compares candidates. Due diligence tests one of them in depth.
+
+| Question | Technology scouting | Technical due diligence |
+| --- | --- | --- |
+| What it answers | Which companies or research teams could solve this problem or fit this thesis? | Does this company's technology hold up, and what could stop it? |
+| Where it starts | A problem, a capability or an investment thesis. | One named company. |
+| What it looks at | Public sources, the ecosystem and first conversations. | Demonstrations, data, systems, deployments and the team, within the access agreed. |
+| What you receive | An assessed shortlist with a reason to approach each candidate. | A decision brief with evidence, risks and open questions. |
+| What comes next | First meetings, a pilot or due diligence. | Invest, partner, ask for more evidence or stop. |
+
+[Technical due diligence](https://jmiseikis.com/due-diligence)
+
+### What makes corporate-startup collaboration work?
+
+Agree three things before the pilot: what it should prove, who decides and by when, and what happens if it works. Mismatched incentives and expectations are easier to settle at the start.
+
+[My talk on this topic](https://jmiseikis.com/speaking#corporate-startup-collaboration)
+
+- [Why Swiss Startups Struggle to Sell Great Tech](https://zurich.techdrive.tv/episodes/why-swiss-startups-struggle-to-sell-great-tech-steffen-ehrhardt-Km2jGgwfitI), TechDrive Zürich with Steffen Ehrhardt
+- [Why Great Tech Isn't Enough: Robotics, Startups & VC](https://zurich.techdrive.tv/episodes/max-vogt-swisscom-ventures-robotics-startups-vc), TechDrive Zürich with Max Vogt, Swisscom Ventures
+- [Building World Class Startups at VentureLab](https://zurich.techdrive.tv/episodes/raffael-kellner-venturelab-swiss-startups), TechDrive Zürich with Raffael Kellner, VentureLab
+
+### Where can you start on your own?
+
+#### Read the ecosystem guide
+
+Which Swiss organisation helps with which question, from research to innovation support.
+
+[Swiss AI & robotics ecosystem guide](https://jmiseikis.com/swiss-ai-robotics-ecosystem)
+
+#### Search the directories
+
+Robotics organisations, investors and events, published on TechDrive.
+
+- [Robotics in the Greater Zurich Area](https://techdrive.tv/switzerland/greater-zurich-robotics)
+- [Swiss VCs and funds](https://techdrive.tv/switzerland/vcs)
+- [Swiss technology events](https://techdrive.tv/switzerland/events)
+
+#### Fill in the brief
+
+Set the thesis, scope and evidence threshold before collecting names. Free, online or as a PDF.
+
+[Technology scouting brief](https://jmiseikis.com/worksheets/technology-scouting-brief)
+
+### Scouting in short.
+
+#### What is technology scouting?
+
+Technology scouting is a structured search for companies, research teams and technologies that could solve a defined problem or fit an investment thesis. It ends with an assessed shortlist, the evidence behind each candidate and a decision about whom to approach.
+
+#### Who is technology scouting in Switzerland for?
+
+Technology scouting by Dr. Justinas Mišeikis is for corporate innovation teams that need a technology partner, technology companies looking for Swiss partners, and investors searching for Swiss AI, robotics and deep tech startups from early stage to scale-up.
+
+## AI & robotics due diligence.
+
+Source: https://jmiseikis.com/due-diligence
+
+Technical due diligence on AI and robotics companies by Dr. Justinas Mišeikis, for VCs, corporate investors and acquirers in Switzerland and internationally. It tests the technical substance, deployment readiness and commercial assumptions behind an opportunity, from early stage to scale-up, and ends in a decision brief.
+
+### What does technical due diligence cover?
+
+#### Technology
+
+AI and ML models, robotics systems, computer vision pipelines, data infrastructure, scalability and defensibility.
+
+#### Commercial context
+
+Product-market assumptions, competitive positioning, go-to-market plans and the route from research to revenue.
+
+#### Team & research
+
+Technical capabilities, execution dependencies, research quality and the evidence behind claims. Review patent portfolios for technical context.
+
+#### Decision brief
+
+A concise assessment of evidence, material risks, open questions and recommended validation steps relevant to your decision.
+
+### What do you receive?
+
+#### Technical assessment
+
+Capabilities, deployment constraints, evidence gaps and technical risks.
+
+#### Management questions
+
+A focused set of questions and validation activities for the company and its technical team.
+
+#### Decision brief
+
+Findings connected to commercial assumptions and the next steps in your assessment.
+
+### Which technologies can be assessed?
+
+- AI & machine learning
+- Robotics & automation
+- Computer vision & perception
+- Healthcare technology
+- Industrial automation
+- Autonomous systems
+- Human-robot interaction
+- Deep tech hardware & software
+
+#### Scope the assessment around your decision.
+
+Agree the depth, access to evidence, timetable and deliverables before work begins. Technical review of IP does not replace a legal opinion; specialist reviews can be defined as part of the broader process.
+
+### How does due diligence differ between early stage and scale-up?
+
+At an early stage, test the technical thesis and the next milestone. At scale-up, test whether delivery repeats across customers at a sustainable cost.
+
+| What to test | Early stage | Scale-up |
+| --- | --- | --- |
+| The main question | Does the technology work beyond a controlled demo? | Does performance repeat across customer sites? |
+| Technology | Demo conditions, evaluation method, and what is proprietary versus third-party. | Performance across sites, users and edge cases, including failures and how they are handled. |
+| Data and IP | Where the data comes from, access rights, quality and dependencies. | Security controls, monitoring and how updates and changes are managed. |
+| Team | Who holds the critical knowledge, and which hires are missing. | Whether the engineering organisation can sustain delivery and growth. |
+| Delivery | The next milestone, the experiment behind it and what would count as failure. | Integration effort per site, customer-specific engineering, supply and service capacity. |
+| Economics | Customer validation and the assumptions behind the route to revenue. | Support, infrastructure and hardware costs, and how much revenue depends on a few customers. |
+
+- [Fill in the diligence checklist](https://jmiseikis.com/worksheets/technical-diligence-checklist)
+- [Download checklist (PDF)](https://jmiseikis.com/downloads/technical-diligence-checklist.pdf)
+- [Find candidates first: technology scouting](https://jmiseikis.com/technology-scouting)
+
+Use the checklist to define scope and evidence requests. Online answers stay in your browser. A public checklist is not an assessment of a specific company.
+
+Related interview on TechDrive Zürich: [Why Great Tech Isn't Enough: Robotics, Startups & VC](https://zurich.techdrive.tv/episodes/max-vogt-swisscom-ventures-robotics-startups-vc), with Max Vogt, Swisscom Ventures.
+
+## Keynote speaker on physical AI and robotics.
+
+Source: https://jmiseikis.com/speaking
+
+Dr. Justinas Mišeikis is a keynote speaker, panellist and moderator on physical AI, corporate-startup collaboration and how to evaluate AI and robotics. Based in Zurich, he speaks in English at conferences, corporate events and executive workshops in Switzerland and internationally. He is Strategy and Partnerships Manager at Sony AI and Founder and Host of TechDrive Zürich.
+
+### Physical AI goes corporate.
+
+A recorded talk about physical AI in companies. Watch it for the ideas, the depth and the delivery.
+
+[Watch the talk](https://www.youtube.com/watch?v=wMKuVE_tJGc)
+
+### Which topics fit your event?
+
+#### Physical AI: from demonstration to deployment
+
+Technology leaders, industrial teams and investors
+
+Physical AI is AI that senses and acts in the real world, through robots, vehicles and machines. In this talk, Dr. Justinas Mišeikis explains what has to happen between an impressive demonstration and a system that runs every day.
+
+- Distinguish technical demonstrations from deployment readiness
+- Identify integration, reliability and operational questions
+- Evaluate a realistic path from pilot to use
+
+- [Stage recording: Physical AI goes corporate](https://www.youtube.com/watch?v=wMKuVE_tJGc)
+- [Interview: Why Robots Can Backflip but Struggle With Real Work](https://zurich.techdrive.tv/episodes/enzo-walchli-operator-circle-robots-backflip-real-work)
+- [Interview: Why Your First Robot Project Should Start Small](https://zurich.techdrive.tv/episodes/why-your-first-robot-project-should-start-small-andie-zhang-abb-robotics-Io8a8pQJez8)
+
+#### Corporate-startup collaboration that moves forward
+
+Innovation teams, founders and partnership leaders
+
+A pilot can stall when the company and the startup expect different things. In this talk, Dr. Justinas Mišeikis shows how to align technical ambition, business priorities and the practical work of a partnership.
+
+- Define a useful pilot and a shared decision process
+- Recognise mismatched incentives and expectations
+- Plan the transition from exploration to implementation
+
+- [Short video: The secret to corporate-startup collaborations](https://www.youtube.com/shorts/c1O3IAmZ83I)
+- [Interview: Why Swiss Startups Struggle to Sell Great Tech](https://zurich.techdrive.tv/episodes/why-swiss-startups-struggle-to-sell-great-tech-steffen-ehrhardt-Km2jGgwfitI)
+- [How technology scouting works](https://jmiseikis.com/technology-scouting)
+
+#### Evaluating AI and robotics beyond the pitch
+
+Investors, executives and corporate strategy teams
+
+A good pitch does not show whether a system will work at your site. In this talk, Dr. Justinas Mišeikis sets out the technical and commercial questions that make an AI or robotics opportunity easier to assess.
+
+- Separate capability claims from supporting evidence
+- Connect technical risks with commercial assumptions
+- Ask better questions before committing resources
+
+- [Interview: Why Great Tech Isn't Enough: Robotics, Startups & VC](https://zurich.techdrive.tv/episodes/max-vogt-swisscom-ventures-robotics-startups-vc)
+- [Interview: Physical AI Is Ready. Your Building Isn't.](https://zurich.techdrive.tv/episodes/kateryna-portmann-physical-ai-anybotics)
+- [AI & robotics due diligence](https://jmiseikis.com/due-diligence)
+
+**Explore the wider topic catalogue**
+
+#### AI commercialisation & ethics
+
+From research to market, including the ethical considerations that shape adoption.
+
+#### Scaling AI from pilots to business impact
+
+Moving beyond proofs of concept into practical use across an organisation.
+
+#### Strategic AI for sustainable value creation
+
+Connecting business goals, governance and long-term value.
+
+#### Bringing research to commercialisation
+
+Connecting research ambition with product direction and commercial realities.
+
+#### The future of human-robot interaction
+
+Robots as collaborative partners in healthcare, manufacturing and other environments.
+
+### Where have I spoken?
+
+- Wisdom House @ Davos 2026 - independently organised during WEF week
+- CAIRO Forum, Zürich
+- GITEX AI Europe Berlin
+- GenAI Zürich
+- LOGIN Conference, Lithuania
+- Innovation Roundtable
+- ETH Zürich & ETH Entrepreneurship Club
+- Sony AI Conference
+- VentureLab Engineering Ecosystem Event
+
+### Keynote, panel or workshop?
+
+Delivered in English. Based in Switzerland; format and location are agreed for each engagement.
+
+| Format | Best for | What your audience gets |
+| --- | --- | --- |
+| Keynote | Conferences and corporate events that need one clear perspective. | A focused talk shaped around your audience and event brief. |
+| Panel or moderation | Discussions that cross research, business and investment. | Technical fluency and a clear discussion between the participants. |
+| Executive workshop | Leadership and innovation teams working on a real decision. | An interactive session built around your organisation's questions. |
+
+#### How do you book a talk?
+
+##### Send the event details
+
+Use the contact form for the date, location, audience, format and the topic you have in mind.
+
+##### Agree the brief
+
+We agree the topic, format, preparation and terms.
+
+##### Shape it around your audience
+
+The talk or workshop follows your event brief and the questions your audience brings.
+
+[Book via Premium Speakers](https://premium-speakers.com/en/speaker-presenter/justinas-miseikis/)
+
+#### Company representation at Swiss events
+
+Looking for local presence on behalf of your company? A separate advisory brief can cover event preparation, agreed representation, technical messaging and follow-up. Event access, sponsorship and speaking slots are agreed with organisers.
+
+[Explore Swiss representation](https://jmiseikis.com/advisory#swiss-presence)
+
+### TechDrive Zürich
+
+As Founder and Host of TechDrive Zürich, I speak with founders, researchers, investors and operators across the Swiss AI and robotics ecosystem. The interviews cover the same questions as my talks: deploying robots, selling deep tech and assessing startups.
+
+- [Visit TechDrive Zürich](https://techdrive.tv/)
+- [YouTube channel](https://www.youtube.com/@TechDrive-Zurich)
+
+- [Why Swiss Startups Struggle to Sell Great Tech](https://zurich.techdrive.tv/episodes/why-swiss-startups-struggle-to-sell-great-tech-steffen-ehrhardt-Km2jGgwfitI): Episode 16 | 2 Dec 2026, With Steffen Ehrhardt
+- [What Goes Wrong When You Rush Into AI?](https://zurich.techdrive.tv/episodes/what-goes-wrong-when-you-rush-into-ai-JUKeaTJyVz0): Episode 15 | 25 Nov 2026, With Siegfried “Sigi” Isele
+- [More Robot Data Doesn't Mean Better Robots](https://zurich.techdrive.tv/episodes/more-robot-data-doesn-t-mean-better-robots-cHYxp0clC4o): Episode 14 | 11 Nov 2026, With Raphael Levy, Foxglove
+
+**More episodes (13)**
+
+- [Why Your First Robot Project Should Start Small](https://zurich.techdrive.tv/episodes/why-your-first-robot-project-should-start-small-andie-zhang-abb-robotics-Io8a8pQJez8): Episode 13 | 4 Nov 2026, With Andie Zhang, ABB Robotics
+- [AI Data Centres in Space: A Physicist's Reality Check](https://zurich.techdrive.tv/episodes/ai-data-centres-in-space-a-physicist-s-reality-check-bilge-demirkoz-1NokqBJUzc4): Episode 12 | 21 Oct 2026, With Bilge Demirköz, METU
+- [Why Great Tech Isn't Enough: Robotics, Startups & VC](https://zurich.techdrive.tv/episodes/max-vogt-swisscom-ventures-robotics-startups-vc): Episode 11 | 14 Oct 2026, With Max Vogt, Swisscom Ventures
+- [Why Robots Can Backflip but Struggle With Real Work](https://zurich.techdrive.tv/episodes/enzo-walchli-operator-circle-robots-backflip-real-work): Episode 10 | 7 Oct 2026, With Enzo Wälchli, Operator Circle
+- [We throw computing at our ignorance. And it works.](https://zurich.techdrive.tv/episodes/we-throw-computing-at-our-ignorance-and-it-works-Z0mAv7VOuBk): Episode 9 | 23 Sept 2026, With Daniel Dobos, Swisscom
+- [Nobody Has Left a Robot Working Overnight](https://zurich.techdrive.tv/episodes/yulia-sandamirskaya-neuromorphic-ai-care-robots-zhaw): Episode 8 | 16 Sept 2026, With Yulia Sandamirskaya, ZHAW
+- [Physical AI Is Ready. Your Building Isn't.](https://zurich.techdrive.tv/episodes/kateryna-portmann-physical-ai-anybotics): Episode 7 | 2 Sept 2026, With Kateryna Portmann, ANYbotics
+- [Switzerland's AI Movement Is About to Start](https://zurich.techdrive.tv/episodes/swiss-ai-weeks-katka-anna): Episode 6 | 26 Aug 2026, With Katka Letzing and Anna Hakobyan, Swiss {ai} Weeks
+- [Five Years to Teach a Robot Table Tennis](https://zurich.techdrive.tv/episodes/mireille-el-geche-sony-ai-robot-table-tennis): Episode 5 | 19 Aug 2026, With Mireille El Gheche, Sony AI
+- [DARE Campus: Where Robots Get to Run Wild](https://zurich.techdrive.tv/episodes/stefan-zimmer-dare-campus-robotics-maker-space): Episode 4 | 5 Aug 2026, With Stefan Zimmer, DARE Campus
+- [Building World Class Startups at VentureLab](https://zurich.techdrive.tv/episodes/raffael-kellner-venturelab-swiss-startups): Episode 3 | 22 Jul 2026, With Raffael Kellner, VentureLab
+- [Scaling Robots with Purpose](https://zurich.techdrive.tv/episodes/robert-mackenzie-ellipsus-scaling-robots-with-purpose): Episode 2 | 8 Jul 2026, With Robert MacKenzie, Ellipsis Venture
+- [Keeping Founders in Zurich](https://zurich.techdrive.tv/episodes/nikos-kaliorakis-j-floor-zurich-founder-community): Episode 1 | 24 Jun 2026, With Nikos Kaliorakis and J Floor
+
+### Talks and short videos.
+
+- [Would you trust an AI-powered robot to operate on you or care for someone you love?](https://www.youtube.com/watch?v=cunBjaAA2dM): 6 Oct 2026
+- [Physical AI Goes Corporate - CAIRO Forum, Zürich, Switzerland](https://www.youtube.com/watch?v=wMKuVE_tJGc): 26 Jun 2026
+- [Gran Turismo Sophy: From Research Breakthrough to Video Game Innovation - GenAI Zurich 2026](https://www.youtube.com/watch?v=q1pB_tPR_7o): 27 Apr 2026
+
+**Shorts & quick insights (5)**
+
+- [What if Physical AI becomes winner-takes-all?](https://www.youtube.com/shorts/zk5mQzNsijo): 12 May 2026
+- [Bias in AI - It starts at annotation! | Wisdom House Davos 2026](https://www.youtube.com/shorts/4F_Gi3xbA6I): 21 Apr 2026
+- [The silent killer of startup scaling](https://www.youtube.com/shorts/haXx3LzRWxE): 14 Apr 2026
+- [The Secret to Corporate-Startup Collaborations](https://www.youtube.com/shorts/c1O3IAmZ83I): 2 Apr 2026
+- [3 Things You're Getting Wrong With Japanese Business Culture](https://www.youtube.com/shorts/vSni0uICi2o): 30 Mar 2026
+
+- [Keeping AIs debiased: a conversation with Dr. Justinas Mišeikis](https://www.youtube.com/watch?v=8Vnh4vA--d0): Featured collaboration | Deep Tech Experts
+
+[Personal YouTube channel](https://www.youtube.com/@JustinasMiseikis)
+
+### Speaker kit.
+
+Biographies and a headshot to use in programmes and announcements. Please keep the role titles as written.
+
+#### One-line biography
+
+Dr. Justinas Mišeikis is Strategy and Partnerships Manager at Sony AI and Founder and Host of TechDrive Zürich, speaking on physical AI, robotics and corporate-startup collaboration.
+
+#### Short biography
+
+Dr. Justinas Mišeikis is Strategy and Partnerships Manager at Sony AI and Founder and Host of TechDrive Zürich. With a PhD in robotics and computer vision, he advises companies and investors and speaks about physical AI, corporate-startup collaboration and how to evaluate AI and robotics. He is based in Zurich and speaks in English.
+
+**Long and German biographies**
+
+#### Long biography
+
+Dr. Justinas Mišeikis works where AI and robotics research meets product direction and partnerships. As Strategy and Partnerships Manager at Sony AI, he leads research commercialisation strategy, project direction and external partnerships across four R&D teams, after earlier technology scouting work for Sony. Before that, he led AI work at F&P Robotics on human-robot interaction, perception and manipulation. He is the Founder and Host of TechDrive Zürich, an interview and podcast series on Switzerland's AI, robotics and deep tech ecosystem, and advises companies and investors on technology scouting, technical due diligence and Swiss market entry. He holds a PhD in robotics and computer vision from the University of Oslo and an Executive MBA, and has 15+ peer-reviewed papers, 700+ citations and 40+ patents. He is based in Zurich and speaks in English.
+
+#### Kurzbiografie (Deutsch)
+
+Dr. Justinas Mišeikis ist Strategy and Partnerships Manager bei Sony AI sowie Gründer und Host von TechDrive Zürich. Mit einem Doktorat in Robotik und Computer Vision sowie einem Executive MBA berät er Unternehmen und Investoren und spricht über physische KI, die Zusammenarbeit zwischen Unternehmen und Startups und die Bewertung von KI und Robotik. Standort Zürich; Vorträge und Workshops werden auf Englisch gehalten.
+
+#### Headshot
+
+Colour photograph, JPEG, 1200 × 1200 pixels.
+
+[Download headshot](https://jmiseikis.com/dr-justinas-miseikis.jpg)
+
+#### Practical details
+
+- Keynotes, panels and moderation, or executive workshops; format and location agreed for each event.
+- Speaking fee: on request, depending on format, location and preparation.
+- Based in Zurich. All talks are delivered in English. A short [German overview](https://jmiseikis.com/de) of my work is available.
+- Please do not describe a talk as given on behalf of, or endorsed by, Sony or Sony AI unless that has been agreed for your event.
+
+#### Quick links for organisers
+
+[Watch stage recording (CAIRO Forum, Zürich)](https://www.youtube.com/watch?v=wMKuVE_tJGc)
+
+[Book via Premium Speakers](https://premium-speakers.com/en/speaker-presenter/justinas-miseikis/)
+
+### Physical AI, topics and booking.
+
+#### What is physical AI?
+
+Physical AI is artificial intelligence that perceives and acts in the real world through a machine, such as a robot, a vehicle or an automated production cell. Unlike software that only produces text or images, it has to deal with sensors, contact, safety and changing environments. That is why a convincing demonstration and a dependable daily deployment are different things.
+
+#### What topics does Dr. Justinas Mišeikis speak about?
+
+Dr. Mišeikis has three signature topics: physical AI from demonstration to deployment, corporate-startup collaboration that moves forward, and evaluating AI and robotics beyond the pitch. Further topics include scaling AI pilots, bringing research to market and human-robot interaction. All talks are delivered in English.
+
+#### How do event organisers book Dr. Justinas Mišeikis?
+
+Event organisers can enquire directly through the contact form on jmiseikis.com with the event date, location, audience and format, or book through Premium Speakers. Speaking fees are provided on request, depending on format, location and preparation.
+
+## AI agents, AI workflows or simple rules?
+
+Source: https://jmiseikis.com/ai-agents-strategy
+
+A practical guide by Dr. Justinas Mišeikis for operations, product and technology leaders who want to use AI on internal company data. It compares search, rules, AI-assisted workflows and AI agents, sets out four example workflows and ends with a blank brief for a measurable pilot.
+
+By [Dr. Justinas Mišeikis](https://jmiseikis.com/about), Founder and Host of TechDrive Zürich · Updated 24 December 2026 · Internal data & process design
+
+### Where does work get stuck?
+
+Employees searching for the right document. Support teams rebuilding an answer. Sales copying last year's proposal. Operations chasing an exception. Each is a specific process to assess before choosing an AI tool.
+
+#### Find the right information
+
+Give employees answers grounded in approved internal sources, with links they can check.
+
+#### Prepare the next step
+
+Turn scattered records into a draft, comparison or recommendation for the person doing the work.
+
+#### Act within agreed limits
+
+Define which updates can be automated and which need a named person's approval.
+
+### When should a workflow use rules instead of AI agents?
+
+Use rules when the inputs are structured and the result must be the same every time. Use an AI-assisted workflow when the steps are known but someone has to read or write text. Use an agent only when the steps differ from case to case and you can check the result. If search answers the question, stop there.
+
+| Approach | Use it when | Example | What keeps it under control |
+| --- | --- | --- | --- |
+| Search | People need to find a document or record that already exists. | Locate the current version of a policy. | Results follow each person's access rights. |
+| Rules-based automation | Inputs are structured, and the same input must always give the same result. | Match an invoice to its purchase order. | Tested rules; exceptions go to a named owner. |
+| AI-assisted workflow | The steps are known, but someone has to read or write text. | Draft a support reply from the ticket history and the product manual. | A person checks and approves before anything is sent. |
+| AI agent | The steps differ from case to case, and the result can be checked. | Investigate an order exception across several systems. | Limited tools and permissions, logging, stop conditions and approval for every change. |
+
+See also [Anthropic's guidance](https://www.anthropic.com/engineering/building-effective-agents) on the trade-off between predictable workflows and more autonomous agents.
+
+### Which internal workflows suit AI?
+
+Illustrative workflow designs, not claims of previous client deployments. Select a process to see what an assessment would cover.
+
+#### Internal knowledge & onboarding
+
+“Which policy applies, and where is the current procedure?”
+
+- **Internal data:** Approved policies, procedures, product documentation and onboarding material in SharePoint, Confluence or Google Drive.
+- **Work to support:** Find the current source, assemble a short answer and link to the exact material. Flag missing or conflicting information.
+- **Human decision:** The document owner resolves conflicting policies. Access is checked for the employee asking, including restricted documents.
+- **Pilot evidence:** Time to a verified answer, source accuracy and unanswered questions. Include outdated documents and access-denied cases in testing.
+
+#### Customer support & service
+
+“What happened before, and what should we do next?”
+
+- **Internal data:** Ticket history, product manuals, known issues, service procedures and the relevant customer record in the CRM.
+- **Work to support:** Classify the request, retrieve relevant troubleshooting steps, summarise prior context and draft a response with supporting evidence.
+- **Human decision:** A service agent approves the reply and any warranty, refund or account change. Customer records remain scoped to the authorised account.
+- **Pilot evidence:** Handling time including review, accepted drafts, repeat contacts and factual errors. Compare similar ticket types against the existing process.
+
+#### Sales proposals & RFPs
+
+“Can we answer this accurately without starting from scratch?”
+
+- **Internal data:** Approved proposal answers, product specifications, security documentation, price rules and CRM opportunity context.
+- **Work to support:** Match questions to approved answers, draft a response and highlight missing evidence or commitments that need an owner.
+- **Human decision:** Sales and subject experts approve scope, pricing and claims before anything is sent. Confidential past customer material is excluded unless permitted.
+- **Pilot evidence:** Preparation and review time, factual corrections, missed requirements and approval cycles. A faster draft alone is not the success measure.
+
+#### Procurement & operations
+
+“Why does this order or invoice need attention?”
+
+- **Internal data:** Purchase orders, invoice records, supplier terms, ERP status, approval limits and the company's exception-handling policy.
+- **Work to support:** Assemble the records, identify the mismatch, explain what evidence is missing and prepare the next action for the owner.
+- **Human decision:** An authorised employee approves exceptions, payments and supplier changes. Existing rules handle deterministic checks where appropriate.
+- **Pilot evidence:** Time to resolve exceptions, incorrect escalations, rework and audit completeness. Include missing records and conflicting values.
+
+### Which process and data does it depend on?
+
+For one workflow, follow a real case from its trigger to its final outcome. Include the time spent waiting, checking and correcting.
+
+#### Trigger
+
+What starts the work? Who owns the result?
+
+#### Sources
+
+Which records and documents are needed?
+
+#### Work
+
+What is retrieved, compared or drafted?
+
+#### Approval
+
+Who checks exceptions and approves actions?
+
+#### Outcome
+
+Where is the result recorded and measured?
+
+#### What is the source of truth?
+
+Name the data owner, authoritative version, refresh cycle and missing fields. Read changing order or account status from its system of record; use documents for explanatory context.
+
+#### Who may see and change what?
+
+Map existing user permissions to search results and actions. Define retention, hosting and logging requirements with the client's IT and data owners before selecting a deployment approach.
+
+Document-level access checks are an implementation requirement, not something a prompt can replace. See [Microsoft's access-control guidance](https://learn.microsoft.com/en-us/azure/search/search-document-level-access-overview) for one concrete example; feature maturity and connector coverage must be checked for the chosen platform.
+
+### How do you run a first AI pilot?
+
+Take one team and one process. Start with a representative set of completed cases that the client is authorised to use, and compare the proposed workflow with the current process, including review and correction time.
+
+[Interview: What Goes Wrong When You Rush Into AI?](https://zurich.techdrive.tv/episodes/what-goes-wrong-when-you-rush-into-ai-JUKeaTJyVz0)
+
+#### Agree the baseline
+
+Record current handling time, volume, error types, escalation rate and cost per completed case.
+
+#### Define pass and stop criteria
+
+Set task-specific quality thresholds, access tests and acceptable review effort before evaluating the pilot. Include cases where the right response is to ask for help.
+
+#### Test realistic failures
+
+Use missing and outdated sources, conflicting records, unauthorised requests, misleading instructions inside documents and unavailable connected systems.
+
+#### Decide what earns a rollout
+
+Compare quality, adoption and full operating cost. Expand only after the agreed criteria are met and someone owns monitoring and exceptions.
+
+### What does an assessment deliver?
+
+#### Opportunity & process map
+
+A prioritised shortlist of workflows, the current steps and handoffs, and a recommendation on where to start.
+
+#### Data & readiness assessment
+
+A source and system map, ownership and permissions, integration dependencies, and gaps that need fixing.
+
+#### Pilot & decision brief
+
+A scoped workflow, evaluation cases, cost assumptions, acceptance criteria and a handoff for your internal team or implementation partner.
+
+#### Make the economics explicit.
+
+Time released = case volume × reduction in average handling time, including review and rework. Cash savings require an actual reduction in spend. Account for integration, licences, model usage, support and ongoing evaluation separately.
+
+[How this fits into the advisory](https://jmiseikis.com/advisory#internal-ai)
+
+### Describe your first workflow.
+
+Use the blank brief with your operations, IT and data owners. Start with the process and system names; sensitive company data is not needed for an initial conversation.
+
+1. What task repeats, and who owns it?
+2. Which systems and documents does it use?
+3. Where is time lost or quality inconsistent?
+4. What may AI draft, recommend or change?
+5. What would make a pilot worth continuing?
+
+- [Fill it in online](https://jmiseikis.com/worksheets/ai-workflow-pilot-brief)
+- [Download PDF](https://jmiseikis.com/downloads/ai-workflow-pilot-brief.pdf)
+
+Answers you type stay in your browser; nothing is sent to the website.
+
+## About Dr. Justinas Mišeikis.
+
+Source: https://jmiseikis.com/about
+
+Dr. Justinas Mišeikis is an AI and robotics advisor, technology scout and keynote speaker based in Zurich, Switzerland. He is Strategy and Partnerships Manager at Sony AI and Founder and Host of TechDrive Zürich, with a PhD in robotics and computer vision and an Executive MBA.
+
+### Research, strategy and the work between them.
+
+I am Strategy and Partnerships Manager at Sony AI. My background combines technology scouting at Sony, strategy and partnerships at Sony AI, and AI leadership at F&P Robotics, alongside a PhD in robotics and computer vision and an Executive MBA.
+
+That combination shapes how I approach a technical claim, a partnership opportunity or a research-to-market decision: understand the evidence, connect it to the business context and define a practical next step.
+
+Based in Switzerland, I work with international teams in English. I am also the Founder and Host of TechDrive Zürich, speaking with founders, researchers, investors and operators across the Swiss technology ecosystem.
+
+[Explore TechDrive Zürich](https://techdrive.tv/)
+
+### Experience across research and industry.
+
+#### Sony AI
+
+2024 - present
+
+Strategy and Partnerships Manager
+
+Research commercialisation strategy, project direction, budgets and external partnerships across four R&D teams.
+
+#### Sony
+
+2021 - 2024
+
+Principal Technology Analyst
+
+Technology scouting and analysis for Sony's AI initiatives and emerging technology opportunities.
+
+#### F&P Robotics AG
+
+2020 - 2021
+
+Head of Artificial Intelligence
+
+AI solutions for human-robot interaction, perception and manipulation, including production-oriented software and hardware.
+
+Selected experience. Professional experience and named organisations do not imply endorsement of independent services.
+
+### Education
+
+#### PhD in Robotics & Computer Vision
+
+University of Oslo
+
+#### Executive MBA
+
+Quantic School of Business and Technology
+
+### Wider professional background
+
+Organisations represented in my research, innovation and leadership journey.
+
+- University of Reading
+- ETH Zurich
+- TU Graz
+- University of Oslo
+- CSIRO
+- Hewlett-Packard
+- EMT
+- Melga
+- Hocoma
+- YouRehab
+- VELTRU AG
+- Pixevia
+- F&P Robotics
+- Sony
+- Sony AI
+
+This is professional background, not a client or endorsement list.
+
+### International experience, based in Zurich.
+
+Professional and academic experience across Lithuania, the United Kingdom, Switzerland, Australia, Norway, Austria, Spain and Germany.
+
+#### Advisory
+
+Technology scouting, due diligence, market entry and local support for companies and investors.
+
+- [Advisory services](https://jmiseikis.com/advisory)
+- [Technology scouting](https://jmiseikis.com/technology-scouting)
+- [Technical due diligence](https://jmiseikis.com/due-diligence)
+
+#### Speaking
+
+Keynotes, panels and workshops on physical AI, robotics and corporate-startup collaboration.
+
+- [Topics, talks and booking](https://jmiseikis.com/speaking)
+- [Speaker kit](https://jmiseikis.com/speaking#organisers)
+
+#### Research & media
+
+Published research, patented work and interviews on TechDrive Zürich.
+
+- [Publications & patents](https://jmiseikis.com/publications)
+- [TechDrive Zürich episodes](https://zurich.techdrive.tv/episodes)
+
+## Publications & patents.
+
+Source: https://jmiseikis.com/publications
+
+Research by Dr. Justinas Mišeikis in robotics, computer vision and human-robot interaction: 15+ peer-reviewed papers, 700+ citations and 40+ patents. Three selected papers are summarised here, with links to the full Google Scholar and Google Patents records.
+
+- [Full publication record](https://scholar.google.com/citations?user=KeZ1-AwAAAAJ)
+- [Published patent record](https://patents.google.com/?inventor=justinas+miseikis,justinas+mi%C5%A1eikis)
+
+- **Peer-reviewed papers:** 15+ [Google Scholar: peer-reviewed papers](https://scholar.google.com/citations?user=KeZ1-AwAAAAJ)
+- **Citations:** 700+ [Google Scholar: citations](https://scholar.google.com/citations?user=KeZ1-AwAAAAJ)
+- **Patents:** 40+ [Google Patents: patents](https://patents.google.com/?inventor=justinas+miseikis,justinas+mi%C5%A1eikis)
+
+### Selected publications.
+
+Three papers featured on this website. Search the selection, or explore the full record on Google Scholar.
+
+#### Lio-a personal robot assistant for human-robot interaction and care applications
+
+2020
+
+Journal article
+
+IEEE Robotics and Automation Letters
+
+Describes Lio, a personal robot assistant that combines a mobile base, a robot arm and sensing for interaction with people in care settings.
+
+Why it matters: Useful when judging assistive and service robots: safety around people, autonomy and acceptance matter as much as the demo.
+
+[View publication record: Lio-a personal robot assistant for human-robot interaction and care applications](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=KeZ1-AwAAAAJ&citation_for_view=KeZ1-AwAAAAJ:WF5omc3nYNoC)
+
+#### 3D vision guided robotic charging station for electric and plug-in hybrid vehicles
+
+2017
+
+Preprint
+
+arXiv:1703.05381
+
+A robotic charging station that uses 3D vision to locate a vehicle's charging port and plug in the connector automatically.
+
+Why it matters: A compact example of perception-guided manipulation under real-world variation, a recurring question when assessing automation claims.
+
+[View publication record: 3D vision guided robotic charging station for electric and plug-in hybrid vehicles](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=KeZ1-AwAAAAJ&citation_for_view=KeZ1-AwAAAAJ:IjCSPb-OGe4C)
+
+#### Automatic calibration of a robot manipulator and multi 3d camera system
+
+2016
+
+Conference paper
+
+IEEE/SICE International Symposium on System Integration
+
+A method to calibrate a robot arm and several 3D cameras automatically, so they share one coordinate frame without manual measurement.
+
+Why it matters: Calibration is a hidden cost in multi-sensor robot cells; automating it affects deployment time and maintenance.
+
+[View publication record: Automatic calibration of a robot manipulator and multi 3d camera system](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=KeZ1-AwAAAAJ&citation_for_view=KeZ1-AwAAAAJ:qjMakFHDy7sC)
+
+### Patents in AI and robotics.
+
+My research background includes patented work in AI and robotics. The published record provides inventors, applicants, filing information and the details of each invention.
+
+[Browse published patent records](https://patents.google.com/?inventor=justinas+miseikis,justinas+mi%C5%A1eikis)
+
+Patent applications, grants and patent families are different measures. Refer to the record for the status of an individual filing.
+
+### How does the research help you?
+
+#### Assess a company
+
+Test a robotics or AI claim against how such systems are built, evaluated and maintained.
+
+[AI & robotics due diligence](https://jmiseikis.com/due-diligence)
+
+#### Brief an audience
+
+Explain physical AI and robotics to leaders and investors with the technical detail that matters.
+
+[Keynotes and workshops](https://jmiseikis.com/speaking)
+
+#### Know the background
+
+From a PhD in robotics and computer vision to strategy and partnerships at Sony AI.
+
+[About Dr. Justinas Mišeikis](https://jmiseikis.com/about)
+
+## Swiss AI and robotics resources.
+
+Source: https://jmiseikis.com/resources
+
+Free guides, directories and working templates collected by Dr. Justinas Mišeikis for investors, corporate teams and technology companies working with Swiss AI and robotics. Use them to find companies, investors and events, plan market entry, assess a startup or scope an internal AI pilot.
+
+### Swiss AI & robotics ecosystem guide
+
+Where to find research, startups and partners, with questions for investors and corporate teams.
+
+[Open the guide: Swiss AI & robotics ecosystem guide](https://jmiseikis.com/swiss-ai-robotics-ecosystem)
+
+### Swiss & Baltic market-entry guide
+
+Customer discovery, partner selection and a 90-day plan for entering Switzerland or the Baltics.
+
+[Open the guide: Swiss & Baltic market-entry guide](https://jmiseikis.com/swiss-baltic-market-entry)
+
+### AI agents, workflows or rules?
+
+How to choose, four concrete internal use cases and a blank pilot brief for your team.
+
+[Open the guide: AI agents, workflows or rules?](https://jmiseikis.com/ai-agents-strategy)
+
+### Directories & decision tools.
+
+- [Robotics in the Greater Zurich Area](https://techdrive.tv/switzerland/greater-zurich-robotics): Find robotics companies, research labs and autonomous systems organisations. Live directory on TechDrive | Data curated by Greater Zurich Area
+- [Swiss VCs & funds](https://techdrive.tv/switzerland/vcs): Research investors by sector, stage, geography and audience. Live directory on TechDrive | Links to original investor information
+- [Swiss technology events](https://techdrive.tv/switzerland/events): Plan conferences, ecosystem visits and potential conversations. 2027 calendar on TechDrive | Original event links
+- [Davos during WEF 2027](https://techdrive.tv/switzerland/davos): Side events in Davos during the World Economic Forum: who can attend, what is known about cost and badges, and where to apply. Live directory on TechDrive | Official event links
+- [RaaS ROI calculator](https://techdrive.tv/switzerland/robotics-roi-calculator): Explore the economics of robots offered as a subscription service. Interactive tool on TechDrive | Illustrative scenarios
+- [AI & robotics diligence checklist](https://jmiseikis.com/due-diligence#stage): Define the evidence to request at early stage and at scale-up stage. Assessment guide | Fillable checklist and PDF
+
+### Blank briefs to use with your team.
+
+Fill them in online, where answers stay in your browser, or download a blank PDF to use with your team.
+
+#### Technology scouting brief
+
+Set the thesis, scope, evidence threshold and shortlist fields before collecting names.
+
+- [Fill in online: Technology scouting brief](https://jmiseikis.com/worksheets/technology-scouting-brief)
+- [Download PDF: Technology scouting brief](https://jmiseikis.com/downloads/technology-scouting-brief.pdf)
+
+#### Technology market-entry brief
+
+Write down the market hypothesis, entry route, validation questions and pilot.
+
+- [Fill in online: Technology market-entry brief](https://jmiseikis.com/worksheets/market-entry-brief)
+- [Download PDF: Technology market-entry brief](https://jmiseikis.com/downloads/market-entry-brief.pdf)
+
+#### AI workflow pilot brief
+
+Describe the process, data, access, human control and acceptance criteria for an internal AI pilot.
+
+- [Fill in online: AI workflow pilot brief](https://jmiseikis.com/worksheets/ai-workflow-pilot-brief)
+- [Download PDF: AI workflow pilot brief](https://jmiseikis.com/downloads/ai-workflow-pilot-brief.pdf)
+
+#### AI & robotics technical diligence checklist
+
+The evidence to request from early-stage and scale-up companies, claim by claim.
+
+- [Fill in online: AI & robotics technical diligence checklist](https://jmiseikis.com/worksheets/technical-diligence-checklist)
+- [Download PDF: AI & robotics technical diligence checklist](https://jmiseikis.com/downloads/technical-diligence-checklist.pdf)
+
+### Events and interviews.
+
+#### Swiss Hack Events
+
+Swiss technology events curated by Rockstar Recruiting.
+
+[Explore resource: Swiss Hack Events](https://www.hackevents.net/ch)
+
+#### TechDrive Zürich
+
+My interview and podcast series with founders, researchers, investors and operators in Swiss AI, robotics and deep tech.
+
+[Explore resource: TechDrive Zürich](https://techdrive.tv/)
+
+### Research in robotics and computer vision.
+
+Explore selected papers in robotics, computer vision and human-robot interaction, along with the full publication and patent records.
+
+- [Publications & patents](https://jmiseikis.com/publications)
+- [Talks on physical AI and robotics](https://jmiseikis.com/speaking)
+
+## Swiss AI & robotics ecosystem guide.
+
+Source: https://jmiseikis.com/swiss-ai-robotics-ecosystem
+
+A field guide by Dr. Justinas Mišeikis for investors, corporate teams and technology companies looking for Swiss AI and robotics research, startups and partners. It lists public entry points, from ETH Zurich and EPFL to Innosuisse, with the question each one answers and the evidence to ask for next.
+
+By [Dr. Justinas Mišeikis](https://jmiseikis.com/about), Founder and Host of TechDrive Zürich · Updated 24 December 2026 · Sources linked throughout
+
+### Who helps with which question in Switzerland?
+
+This is a selective navigation guide, not a ranking or a complete company database. Zurich is one entry point; EPFL and the national innovation network broaden the view beyond one region.
+
+#### What technical expertise or new approach could matter to us?
+
+01 / Research & emerging capabilities
+
+[ETH AI Center](https://ai.ethz.ch/)
+
+An entry point for ETH's AI research activity and events.
+
+**Your next step:** Identify the relevant research group, then check publications, capabilities and the route for an industry enquiry.
+
+#### Which companies are emerging from research?
+
+02 / University startup discovery
+
+[EPFL Startup Launchpad](https://www.epfl.ch/innovation/startup/)
+
+A university startup hub with a public community and startup directory.
+
+**Your next step:** Screen for your use case and stage. A university origin is a research signal, not proof of commercial readiness.
+
+#### Where could a company find a relevant research environment?
+
+03 / Applied R&D & collaboration
+
+[Switzerland Innovation](https://www.switzerland-innovation.com/)
+
+A national network connecting companies, researchers and academic partners.
+
+**Your next step:** Match a specific technical need to a park or specialist facility; verify capabilities, terms and available capacity.
+
+#### Which support route might fit a collaborative project?
+
+04 / Innovation support
+
+[Innosuisse](https://www.innosuisse.admin.ch/en)
+
+The Swiss Innovation Agency supports innovation projects, collaboration and startup development.
+
+**Your next step:** Check the current programme and eligibility with the agency before building it into a funding or market-entry plan.
+
+Public sources checked on 6 October 2026. Inclusion does not imply a relationship, endorsement, access or programme eligibility.
+
+### How do you get from the map to a shortlist?
+
+#### Companies & labs
+
+Filter the Greater Zurich Area directory by technology, organisation type and size. Recheck operating status, product and fit before outreach.
+
+[Explore robotics organisations](https://techdrive.tv/switzerland/greater-zurich-robotics)
+
+#### Investor landscape
+
+Use sector and stage filters to identify potentially relevant investors. Confirm the current mandate and investment activity directly.
+
+[Explore Swiss VCs](https://techdrive.tv/switzerland/vcs)
+
+#### Ecosystem meetings
+
+Use the event calendar to plan a visit around a clear meeting objective, relevant attendees and an achievable follow-up.
+
+[Explore Swiss events](https://techdrive.tv/switzerland/events)
+
+- [Let me run the search](https://jmiseikis.com/technology-scouting)
+- [Entering the Swiss market instead?](https://jmiseikis.com/swiss-baltic-market-entry)
+
+### What evidence should you ask for at each stage?
+
+#### Early stage: test the technical thesis
+
+- What works beyond a controlled demo?
+- Which data, IP and specialist skills are essential?
+- What experiment would reduce the largest uncertainty?
+- Which customer problem justifies the next milestone?
+
+#### Scale-up: test repeatability
+
+- Can performance repeat across customer deployments?
+- How much custom engineering does each sale require?
+- What are the support, infrastructure and hardware costs?
+- Can the team sustain delivery, reliability and growth?
+
+[Compare the checks at early stage and scale-up](https://jmiseikis.com/due-diligence#stage)
+
+### Write your scouting brief first.
+
+Define the application, stage, evidence threshold and exclusions before collecting names. A smaller, relevant shortlist is easier to act on.
+
+1. Technical capability and customer problem
+2. Stage, geography and commercial maturity
+3. Evidence required and questions to resolve
+4. Partner role or investment fit
+5. Reason to approach and next decision
+
+- [Fill it in online](https://jmiseikis.com/worksheets/technology-scouting-brief)
+- [Download PDF](https://jmiseikis.com/downloads/technology-scouting-brief.pdf)
+
+Answers you type stay in your browser; nothing is sent to the website.
+
+## Technology market entry: Switzerland and the Baltics.
+
+Source: https://jmiseikis.com/swiss-baltic-market-entry
+
+A field guide by Dr. Justinas Mišeikis for technology companies planning Swiss market entry and for Swiss startups going international, with Lithuania, Latvia and Estonia as starting points. It turns a broad expansion idea into a first market, a partner shortlist and a 90-day validation plan.
+
+By [Dr. Justinas Mišeikis](https://jmiseikis.com/about), Founder and Host of TechDrive Zürich · Updated 24 December 2026 · Sources linked throughout
+
+### Which market and use case come first?
+
+#### Into Switzerland
+
+Define the customer segment, buying problem and partner role. Identify a shortlist of potential buyers, research collaborators, integrators or channel partners, then test the assumptions in focused conversations.
+
+[Swiss AI & robotics ecosystem guide](https://jmiseikis.com/swiss-ai-robotics-ecosystem)
+
+#### From Switzerland to other markets
+
+Help founders compare candidate markets, refine positioning and choose a direct-sales or partner-led route. Assess the delivery, support and proof a local customer would need before committing resources.
+
+[Market entry advisory](https://jmiseikis.com/advisory#market-entry)
+
+### Where do you start in Lithuania, Latvia and Estonia?
+
+Treat Lithuania, Latvia and Estonia as separate markets. These public ecosystem organisations can help you begin researching the local landscape; their presence here does not imply a personal relationship or an agreed introduction.
+
+#### Startup Lithuania
+
+Lithuania
+
+An Innovation Agency Lithuania initiative with startup ecosystem information, open calls and events.
+
+[Explore the source: Startup Lithuania](https://www.startuplithuania.com/)
+
+#### Startup Latvia
+
+Latvia
+
+A startup ecosystem welcome pack and a starting point for exploring the Latvian community.
+
+[Explore the source: Startup Latvia](https://startuplatvia.eu/welcome-pack/)
+
+#### Startup Estonia
+
+Estonia
+
+An initiative supporting Estonia's startup ecosystem, including access to knowledge and networks.
+
+[Explore the source: Startup Estonia](https://startupestonia.ee/our-story/)
+
+Sources checked on 6 October 2026. Use each organisation's current website for programmes, events and contact routes.
+
+### What should the first 90 days establish?
+
+Use this as a planning framework. Timing depends on the product, market, procurement cycle and availability of people to speak with.
+
+#### Define where you can win
+
+Days 1-30
+
+Compare a small set of segments and markets. Map buyer needs, alternatives, differentiation and the local proof required. Build an initial company and partner shortlist.
+
+**Decision:** Which segment and route deserve validation?
+
+#### Test the route with relevant people
+
+Days 31-60
+
+Prepare discovery questions, approach target accounts and potential partners, and document feedback. Refine the message, pricing assumptions and proposed pilot.
+
+**Decision:** Is there a credible buyer problem and a workable route to serve it?
+
+#### Set up the next commercial test
+
+Days 61-90
+
+Define a pilot or partner-validation brief with an owner, success criteria, support model and follow-up. Review unresolved commercial and delivery dependencies.
+
+**Decision:** Proceed, narrow the scope, change the approach or stop?
+
+### What can an engagement include?
+
+My background combines technology scouting at Sony, strategy and partnerships at Sony AI, and AI leadership at F&P Robotics. I apply that perspective to market selection, positioning, partner assessment and research-to-market decisions.
+
+#### Typical work
+
+- A market and customer-segment comparison
+- A partner shortlist with fit and evidence gaps
+- A value proposition and discovery interview plan
+- Pilot design and a go-to-market action plan
+- Swiss event representation and structured follow-up
+
+I have relationships with selected Swiss and international VCs. Where there is a relevant fit, I can explore introductions alongside the research and preparation. Introductions and investment interest depend on the people involved.
+
+[Swiss presence and event representation](https://jmiseikis.com/advisory#swiss-presence)
+
+[Finding Swiss partners: technology scouting](https://jmiseikis.com/technology-scouting)
+
+### Write your market-entry brief first.
+
+Use this brief to align founders, commercial leaders and potential partners on the next market test.
+
+1. Target market, segment and buyer
+2. Customer problem and proof of value
+3. Alternatives and reason to choose you
+4. Direct, channel or partnership route
+5. Pilot, resources and decision criteria
+
+- [Fill it in online](https://jmiseikis.com/worksheets/market-entry-brief)
+- [Download PDF](https://jmiseikis.com/downloads/market-entry-brief.pdf)
+
+Answers you type stay in your browser; nothing is sent to the website.
+
+## Technology scouting brief
+
+Source: https://jmiseikis.com/worksheets/technology-scouting-brief
+
+A free template by Dr. Justinas Mišeikis for corporate innovation teams, technology companies and investors starting a technology search. It sets the thesis, scope, evidence threshold and shortlist fields before anyone collects names.
+
+Blank PDF: https://jmiseikis.com/downloads/technology-scouting-brief.pdf
+
+### Thesis
+
+Use case, technical capability, customer problem and strategic rationale.
+
+### Scope
+
+Geography, early stage or scale-up, product maturity, company, lab or partner type, and exclusions.
+
+### Evidence
+
+What qualifies a candidate? Sources, customer proof, evaluation method, technical dependencies and open questions.
+
+### Priorities
+
+Must-have criteria, useful extras, disqualifiers and the largest uncertainty.
+
+### Shortlist
+
+One row per candidate. A listing or funding announcement is a discovery signal, not proof.
+
+- Name
+- Source URL
+- Checked date
+- Stage evidence
+- Technical fit
+- Commercial fit
+- Key uncertainty
+- Reason to approach
+- Public contact route
+- Relationship status (Public lead / Existing relationship / Introduction consented)
+
+### Engagement
+
+What kind of engagement are you looking for?
+
+- Partnership
+- Pilot
+- Supplier evaluation
+- Investment assessment
+
+### Outreach
+
+A concise reason to speak, the proposed question and the desired next step. Introductions require agreement from the participants.
+
+### Delivery
+
+Decision owner, deadline, review cadence and next validation steps.
+
+A listing or funding announcement is a discovery signal, not diligence or proof that a company is currently raising.
+
+## Technology market-entry brief
+
+Source: https://jmiseikis.com/worksheets/market-entry-brief
+
+A free template by Dr. Justinas Mišeikis for founders and commercial teams taking a technology product into Switzerland or another new market. It records the market hypothesis, entry route, partner shortlist, validation questions and pilot.
+
+Blank PDF: https://jmiseikis.com/downloads/market-entry-brief.pdf
+
+### Product
+
+Capability, evidence of value, current markets and commercial maturity.
+
+### Market hypothesis
+
+Country, customer segment, buyer role, buying trigger and problem.
+
+### Alternatives
+
+Current customer process, competitors and reason to switch.
+
+### Entry route
+
+Direct sales, integrator, distributor, research collaboration or other partnership. Specify responsibilities and incentives.
+
+### Local requirements
+
+Language, integration, service response, procurement evidence, product requirements and specialist legal or regulatory questions to resolve with appropriate advisers.
+
+### Shortlist
+
+One row per customer or partner organisation.
+
+- Organisation
+- Role
+- Reason for fit
+- Evidence URL and date
+- Known gap
+- Public contact route
+- Relationship status (Public lead / Existing relationship / Introduction consented)
+
+### Validation
+
+Questions for customers and partners, evidence required, feedback and next experiment.
+
+### Pilot
+
+Problem, scope, buyer or sponsor, delivery owner, timing, success criteria and commercial next step.
+
+### Resources
+
+Budget, team time, travel, local support and opportunity cost.
+
+### Decision
+
+After validation: what happens next? Record the evidence, owner and review date below.
+
+- Proceed
+- Narrow
+- Change
+- Stop
+
+### Decision evidence, owner and review date
+
+A working framework, not a promise of meetings, sales or market access.
+
+## AI workflow pilot brief
+
+Source: https://jmiseikis.com/worksheets/ai-workflow-pilot-brief
+
+A free template by Dr. Justinas Mišeikis for operations, IT and data owners planning an internal AI pilot. It describes the process, data, access, human control and acceptance criteria before a tool is chosen.
+
+Blank PDF: https://jmiseikis.com/downloads/ai-workflow-pilot-brief.pdf
+
+### 1. Process
+
+Name, trigger, owner, users, steps, handoffs, exception paths and final system of record.
+
+### 2. Baseline
+
+Cases per month, handling and review minutes per case, queue time, error or rework rate and current cost per completed case. Note the source and date of each measurement.
+
+### 3. Data
+
+Required sources, business owner, current version, quality gaps, update cycle and sample availability. Distinguish documents from live structured records.
+
+### 4. Access
+
+Allowed users and groups, account boundaries, read and write permissions, retention and hosting requirements, and logging owner. Check retrieval and actions against source permissions.
+
+### 5. Proposed workflow
+
+What is retrieved, summarised, drafted or changed? What can conventional search or rules already handle?
+
+### 6. Human control
+
+Who approves external messages, commercial commitments and system updates? Which cases must stop or escalate? What happens if a connected system fails?
+
+### 7. Test set
+
+Authorised, representative historical cases and separate held-out cases, with expected answers or actions and source evidence. Include ambiguous cases, outdated or missing data, restricted documents and misleading source instructions.
+
+### 8. Acceptance
+
+Task quality, error severity, review effort, cycle time, access tests, adoption and operating cost. Set thresholds before the pilot and name the decision owner.
+
+### 9. Economics
+
+Monthly cases × reduction in end-to-end handling minutes ÷ 60 = potential capacity hours. Confirm whether capacity becomes cash savings. Include implementation, licences, usage, support and evaluation cost. Do not count the same benefit twice.
+
+### 10. Delivery
+
+Responsible internal team or vendor, dependencies, timing, rollout limits, monitoring, rollback and go/no-go meeting.
+
+Use internally. Share process and system names first; do not send confidential datasets through an initial website enquiry.
+
+## AI & robotics technical diligence checklist
+
+Source: https://jmiseikis.com/worksheets/technical-diligence-checklist
+
+A free checklist by Dr. Justinas Mišeikis for VCs, corporate investors and acquirers assessing AI and robotics companies. It lists the evidence to request from early-stage and scale-up companies, claim by claim.
+
+Blank PDF: https://jmiseikis.com/downloads/technical-diligence-checklist.pdf
+
+### Claims and evidence
+
+For each claim: the evidence and how far it holds. Distinguish demonstrated, reported and unverified claims.
+
+- Claim
+- Evidence source and date
+- Status (Demonstrated / Reported / Unverified)
+- Reproducibility
+- Limitations
+- Confidence (High / Medium / Low)
+- Unresolved question
+- Proposed validation
+
+### Early stage
+
+- Problem, user and why the proposed technology is necessary.
+- Demo conditions, evaluation dataset, baselines and independent reproduction.
+- Proprietary contribution versus third-party models, software and hardware.
+- Data provenance, access rights, quality and dependencies; specialist legal review where needed.
+- Team capability, ownership of critical knowledge and hiring gaps.
+- Next technical milestone, experiment, resources and failure condition.
+- Customer validation and assumptions behind the route to revenue.
+
+### Scale-up
+
+- Performance across sites, users and edge cases; failures and incident handling.
+- Integration effort per deployment and customer-specific engineering.
+- Infrastructure, model, hardware, support and maintenance costs.
+- Reliability, monitoring, security controls and update or change process.
+- Manufacturing, supply-chain, service and capacity constraints for robotics.
+- Deployment backlog, repeatability, engineering organisation and roadmap risks.
+- Customer concentration and evidence supporting unit-economics assumptions.
+
+### Material risks
+
+### Management questions
+
+### Specialist-review needs
+
+### Recommended tests
+
+### Decision dependencies
+
+A checklist does not establish a company's investment merit and does not replace a company-specific technical assessment or specialist legal review.
 
 ## Directories and tools on TechDrive
 
-These directories and tools are now published on TechDrive (https://techdrive.tv/). The old jmiseikis.com addresses forward there.
-
-- Swiss technology events: https://techdrive.tv/switzerland/events
-- Swiss VCs & funds: https://techdrive.tv/switzerland/vcs
-- Robotics in the Greater Zurich Area: https://techdrive.tv/switzerland/greater-zurich-robotics
-- Robotics ROI calculator: https://techdrive.tv/switzerland/robotics-roi-calculator
-- Davos during WEF 2027: https://techdrive.tv/switzerland/davos
-
-## Frequently Asked Questions
-
-### General
-Q: Who is Dr. Justinas Mišeikis?
-A: Dr. Justinas Mišeikis is an AI and robotics strategy advisor, keynote speaker and researcher based in Zurich, Switzerland. He is Strategy and Partnerships Manager at Sony AI, where he leads research commercialisation strategy and partnerships across four R&D teams, and Founder and Host of TechDrive Zürich. He holds a PhD in robotics and computer vision from the University of Oslo and an Executive MBA, with 15+ peer-reviewed papers, 700+ citations and 40+ patents.
-
-Q: What is TechDrive Zürich?
-A: TechDrive Zürich (https://techdrive.tv/) is an interview and podcast series founded and hosted by Dr. Justinas Mišeikis. Recorded in and around Zurich, it features founders, researchers and operators shaping Switzerland's AI, robotics and deep tech ecosystem.
-
-Q: How can organisations work with Dr. Justinas Mišeikis?
-A: Organisations engage Dr. Mišeikis for Swiss market entry and partnerships, startup scouting and technical due diligence in AI and robotics, internal AI workflow assessments, Swiss presence and event representation, and English-language keynotes, panels or executive workshops.
-
-### /speaking
-Q: What is TechDrive Zürich?
-A: TechDrive Zürich (https://techdrive.tv/) is an interview and podcast series founded and hosted by Dr. Justinas Mišeikis, featuring conversations with founders, researchers and operators across Switzerland's AI, robotics and deep tech ecosystem.
-
-Q: What topics does Dr. Justinas Mišeikis speak about?
-A: Signature keynote topics cover physical AI from demonstration to deployment, corporate-startup collaboration, evaluating AI and robotics beyond the pitch, AI commercialisation and ethics, and the future of human-robot interaction. All talks are delivered in English.
-
-Q: How do event organisers book Dr. Justinas Mišeikis?
-A: Event organisers can enquire directly via the contact form on jmiseikis.com with the event date, audience and format, or book through Premium Speakers. Speaking fees are provided on request depending on format, location and preparation.
-
+- [Swiss technology events](https://techdrive.tv/switzerland/events): Calendar of Swiss technology conferences, summits, research meetings and hackathons in 2027, with dates, cantons and links to the official websites.
+- [Swiss VCs & funds](https://techdrive.tv/switzerland/vcs): Directory of Swiss venture capital firms and funds by sector, stage, geography and audience, with links to the investors' own pages.
+- [Robotics in the Greater Zurich Area](https://techdrive.tv/switzerland/greater-zurich-robotics): Directory of robotics companies, research labs and autonomous systems organisations in the Greater Zurich Area, with data curated by Greater Zurich Area.
+- [Robotics ROI calculator](https://techdrive.tv/switzerland/robotics-roi-calculator): Calculator that compares manual work, buying a robot system and robotics as a service (RaaS), with editable assumptions for cash flow, NPV and payback.
+- [Davos during WEF 2027](https://techdrive.tv/switzerland/davos): Directory of side events in Davos during the World Economic Forum 2027: who can attend, what is known about cost and badges, and where to apply.

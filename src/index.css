@@ -301,4 +301,8 @@
     padding-top: 0;
     padding-bottom: 1rem;
   }
+  main .lead {
+    font-size: 11pt;
+    line-height: 1.45;
+  }
 }

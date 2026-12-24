@@ -13,6 +13,7 @@ const { chromium } = await import("playwright").catch(() => import("playwright-c
 
 const SLUGS = ["technology-scouting-brief", "market-entry-brief", "ai-workflow-pilot-brief", "technical-diligence-checklist"];
 const base = process.env.PREVIEW_URL || "http://127.0.0.1:4173";
+const site = "https://jmiseikis.com";
 const outDir = join(dirname(fileURLToPath(import.meta.url)), "..", "public", "downloads");
 mkdirSync(outDir, { recursive: true });
 
@@ -26,11 +27,21 @@ for (const slug of SLUGS) {
   await page.reload({ waitUntil: "networkidle" });
   await page.emulateMedia({ media: "print" });
   await page.evaluate(() => document.fonts.ready);
+  // Links in the PDF have to lead to the live site, not to this preview.
+  await page.evaluate((origin) => {
+    for (const link of document.querySelectorAll("a[href]")) {
+      const url = new URL(link.href);
+      if (url.origin === location.origin) link.href = origin + url.pathname + url.search + url.hash;
+    }
+  }, site);
   await page.pdf({
     path: join(outDir, `${slug}.pdf`),
     format: "A4",
     printBackground: true,
     preferCSSPageSize: true,
+    // Headings, lists and the document language, for screen readers and text extraction.
+    tagged: true,
+    outline: true,
     displayHeaderFooter: true,
     headerTemplate: "<span></span>",
     footerTemplate:

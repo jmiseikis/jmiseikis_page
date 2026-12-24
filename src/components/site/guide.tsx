@@ -1,13 +1,32 @@
 import type { ReactNode } from "react";
-import { Actions, ButtonLink, Eyebrow } from "@/components/site/primitives";
+import { Actions, ButtonLink, Eyebrow, SmartLink } from "@/components/site/primitives";
+import identity from "@/content/identity.json";
 import { worksheetPath, worksheetPdf, type WorksheetSlug } from "@/content/worksheets";
+import { routeMeta, type RoutePath } from "@/lib/seo/routes";
 
-/** Visible authorship and review date for a guide. The sources on the page were checked on this date. */
-export const EditorialMeta = ({ topic }: { topic: string }) => (
-  <p className="site-wrap mt-4 text-[11px] text-muted-foreground md:text-xs">
-    By Dr. Justinas Mišeikis · Updated <time dateTime="2026-10-06">6 October 2026</time> · {topic}
-  </p>
-);
+const longDate = (iso: string) =>
+  new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+
+/** Visible author and update date of a guide, from the same entry in seo.json as its Article markup. */
+export const EditorialMeta = ({ path, topic }: { path: RoutePath; topic: string }) => {
+  const updated = routeMeta(path).article?.updated;
+  return (
+    <p className="site-wrap mt-4 text-[11px] text-muted-foreground md:text-xs">
+      By{" "}
+      <SmartLink href="/about" className="underline underline-offset-4 hover:text-primary">
+        {identity.name}
+      </SmartLink>
+      , {identity.podcastRole}
+      {updated && (
+        <>
+          {" "}
+          · Updated <time dateTime={updated}>{longDate(updated)}</time>
+        </>
+      )}{" "}
+      · {topic}
+    </p>
+  );
+};
 
 /** "On this page" links for a long guide, shown under its date line. */
 export const GuideContents = ({ sections }: { sections: { id: string; label: string }[] }) => (
@@ -31,9 +50,12 @@ export const GuideContents = ({ sections }: { sections: { id: string; label: str
 export const StepList = ({
   steps,
   className,
+  headingLevel: Heading = "h3",
 }: {
   steps: { eyebrow?: string; title: string; text: ReactNode; decision?: string }[];
   className?: string;
+  /** "h4" when the list sits below an h3. */
+  headingLevel?: "h3" | "h4";
 }) => (
   <ol className={className ? `list-none p-0 ${className}` : "list-none p-0"}>
     {steps.map((step, index) => (
@@ -42,7 +64,7 @@ export const StepList = ({
           0{index + 1}
         </span>
         {step.eyebrow && <Eyebrow className="mb-2">{step.eyebrow}</Eyebrow>}
-        <h3 className="text-[19px] leading-tight">{step.title}</h3>
+        <Heading className="text-[19px] leading-tight">{step.title}</Heading>
         <div className="mt-2 text-[15px] text-muted-foreground">{step.text}</div>
         {step.decision && (
           <p className="mt-2 text-[15px] text-muted-foreground">

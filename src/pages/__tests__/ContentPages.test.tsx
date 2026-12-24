@@ -11,6 +11,7 @@ import SwissEcosystemGuide from "../SwissEcosystemGuide";
 import MarketEntryGuide from "../MarketEntryGuide";
 import AdvisoryPage from "../AdvisoryPage";
 import DueDiligencePage from "../DueDiligencePage";
+import TechnologyScoutingPage from "../TechnologyScoutingPage";
 import AiAgentsStrategy from "../AiAgentsStrategy";
 import De from "../De";
 import { ENQUIRY_INTENTS } from "@/lib/site";
@@ -37,15 +38,16 @@ beforeEach(() => {
 });
 
 const PAGES = [
-  ["/about", AboutPage, "Technical depth. Commercial perspective."],
+  ["/about", AboutPage, "About Dr. Justinas Mišeikis."],
   ["/publications", PublicationsPage, "Publications & patents."],
-  ["/resources", ResourcesPage, "Explore an ecosystem. Shape a decision."],
-  ["/swiss-ai-robotics-ecosystem", SwissEcosystemGuide, "Navigate the Swiss AI & robotics ecosystem."],
-  ["/swiss-baltic-market-entry", MarketEntryGuide, "Build your route into a new market."],
-  ["/advisory", AdvisoryPage, "Turn technical possibilities into informed decisions."],
+  ["/resources", ResourcesPage, "Swiss AI and robotics resources."],
+  ["/swiss-ai-robotics-ecosystem", SwissEcosystemGuide, "Swiss AI & robotics ecosystem guide."],
+  ["/swiss-baltic-market-entry", MarketEntryGuide, "Technology market entry: Switzerland and the Baltics."],
+  ["/advisory", AdvisoryPage, "AI and robotics advisory for companies and investors."],
+  ["/technology-scouting", TechnologyScoutingPage, "Technology and startup scouting in Switzerland."],
   ["/due-diligence", DueDiligencePage, "AI & robotics due diligence."],
-  ["/ai-agents-strategy", AiAgentsStrategy, "Make AI useful inside your business."],
-  ["/de", De, "KI- und Robotikstrategie. Schweizer Ökosystem."],
+  ["/ai-agents-strategy", AiAgentsStrategy, "AI agents, AI workflows or simple rules?"],
+  ["/de", De, "KI- und Robotikberatung aus Zürich."],
 ] as const;
 
 describe.each(PAGES)("%s", (path, Page, heading) => {
@@ -90,6 +92,13 @@ describe.each(PAGES)("%s", (path, Page, heading) => {
     }
   });
 
+  it("opens with a summary that names Dr. Justinas Mišeikis", () => {
+    renderPage(Page, path);
+    const lead = document.querySelector(".lead");
+    expect(lead).toHaveTextContent("Dr. Justinas Mišeikis");
+    expect(lead?.textContent?.split(/[.?!]\s/).length).toBeGreaterThanOrEqual(2);
+  });
+
   it("follows the copy rules: no em dash, no email address or mailto", () => {
     const { container } = renderPage(Page, path);
     expect(container.textContent).not.toMatch(/\u2014/);
@@ -130,6 +139,38 @@ describe("Due diligence page", () => {
   });
 });
 
+describe("Comparison tables", () => {
+  it.each([
+    [AdvisoryPage, "/advisory", "Engagement formats compared", 4],
+    [DueDiligencePage, "/due-diligence", "Technical due diligence at early stage and at scale-up", 6],
+    [TechnologyScoutingPage, "/technology-scouting", "Technology scouting and technical due diligence compared", 5],
+    [AiAgentsStrategy, "/ai-agents-strategy", "Search, rules, AI-assisted workflows and AI agents compared", 4],
+  ] as const)("%o on %s has row and column headings", (Page, path, name, rows) => {
+    renderPage(Page, path);
+    const table = screen.getByRole("table", { name });
+    expect(within(table).getAllByRole("rowheader")).toHaveLength(rows);
+    const columns = within(table).getAllByRole("columnheader").length;
+    expect(within(table).getAllByRole("cell")).toHaveLength(rows * (columns - 1));
+  });
+});
+
+describe("Technology scouting page", () => {
+  it("leads to a scouting enquiry, the free brief and the talk on corporate-startup collaboration", () => {
+    renderPage(TechnologyScoutingPage, "/technology-scouting");
+    for (const link of screen.getAllByRole("link", { name: /Discuss a scouting brief/ })) {
+      expect(link).toHaveAttribute("href", "/?enquiry=scouting#contact");
+    }
+    expect(screen.getByRole("link", { name: /Start with the free brief/ })).toHaveAttribute(
+      "href",
+      "/worksheets/technology-scouting-brief",
+    );
+    expect(screen.getByRole("link", { name: /My talk on this topic/ })).toHaveAttribute(
+      "href",
+      "/speaking#corporate-startup-collaboration",
+    );
+  });
+});
+
 describe("German page", () => {
   it("states English delivery and keeps the confirmed facts", () => {
     const { container } = renderPage(De, "/de");
@@ -139,13 +180,34 @@ describe("German page", () => {
     expect(screen.getByRole("link", { name: /TechDrive Zürich/ })).toHaveAttribute("href", "https://techdrive.tv/");
     expect(container.textContent).toContain("15+ begutachtete Publikationen, 700+ Zitierungen und 40+ Patente");
   });
+
+  it("leads to the English service, speaking and resource pages and to a speaking enquiry", () => {
+    const { container } = renderPage(De, "/de");
+    const links = Array.from(container.querySelectorAll("a"));
+    for (const href of [
+      "/advisory#market-entry",
+      "/technology-scouting",
+      "/due-diligence",
+      "/ai-agents-strategy",
+      "/speaking",
+      "/swiss-ai-robotics-ecosystem",
+      "/resources",
+      "/publications",
+      "/about",
+    ]) {
+      const link = links.find((a) => a.getAttribute("href") === href);
+      expect(link, href).toBeDefined();
+      expect(link, href).toHaveAttribute("hreflang", "en");
+    }
+    expect(screen.getByRole("link", { name: /Als Speaker anfragen/ })).toHaveAttribute("href", "/?enquiry=speaking#contact");
+  });
 });
 
 describe("About page facts", () => {
   it("uses the confirmed titles and the TechDrive Zürich link", () => {
     renderPage(AboutPage, "/about");
     expect(screen.getByText("Strategy and Partnerships Manager")).toBeInTheDocument();
-    expect(screen.getByText(/Founder and Host of TechDrive\s+Zürich/)).toBeInTheDocument();
+    expect(screen.getAllByText(/Founder and Host of TechDrive\s+Zürich/).length).toBeGreaterThan(0);
     expect(screen.getByRole("link", { name: /Explore TechDrive Zürich/ })).toHaveAttribute("href", "https://techdrive.tv/");
   });
 });

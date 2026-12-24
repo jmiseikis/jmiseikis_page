@@ -21,9 +21,14 @@ export type WorksheetField =
 export interface WorksheetDef {
   slug: WorksheetSlug;
   title: string;
+  /** One sentence for lists of templates. */
   lead: string;
+  /** Opening of the worksheet page and its PDF: what it is, who it is for and what it records. */
+  summary: string;
   /** The guide this worksheet belongs to. */
   guide: { href: string; label: string };
+  /** The service that picks up where the worksheet ends. */
+  service: { href: string; label: string };
   /** Enquiry type preselected by "Discuss this brief". */
   intent: EnquiryIntent;
   fields: WorksheetField[];
@@ -45,7 +50,10 @@ export const WORKSHEETS: Record<WorksheetSlug, WorksheetDef> = {
     intent: "scouting",
     title: "Technology scouting brief",
     lead: "Set the thesis, scope, evidence threshold and shortlist fields before collecting names.",
+    summary:
+      "A free template by Dr. Justinas Mišeikis for corporate innovation teams, technology companies and investors starting a technology search. It sets the thesis, scope, evidence threshold and shortlist fields before anyone collects names.",
     guide: { href: "/swiss-ai-robotics-ecosystem", label: "Swiss AI & robotics ecosystem guide" },
+    service: { href: "/technology-scouting", label: "How a scouting project works" },
     fields: [
       { type: "text", id: "thesis", label: "Thesis", prompt: "Use case, technical capability, customer problem and strategic rationale." },
       {
@@ -113,7 +121,10 @@ export const WORKSHEETS: Record<WorksheetSlug, WorksheetDef> = {
     intent: "scouting",
     title: "Technology market-entry brief",
     lead: "Write down the market hypothesis, entry route, validation questions and pilot.",
+    summary:
+      "A free template by Dr. Justinas Mišeikis for founders and commercial teams taking a technology product into Switzerland or another new market. It records the market hypothesis, entry route, partner shortlist, validation questions and pilot.",
     guide: { href: "/swiss-baltic-market-entry", label: "Swiss & Baltic market-entry guide" },
+    service: { href: "/advisory#market-entry", label: "Market entry advisory" },
     fields: [
       { type: "text", id: "product", label: "Product", prompt: "Capability, evidence of value, current markets and commercial maturity." },
       {
@@ -182,7 +193,10 @@ export const WORKSHEETS: Record<WorksheetSlug, WorksheetDef> = {
     intent: "advisory",
     title: "AI workflow pilot brief",
     lead: "Describe the process, data, access, human control and acceptance criteria for an internal AI pilot.",
+    summary:
+      "A free template by Dr. Justinas Mišeikis for operations, IT and data owners planning an internal AI pilot. It describes the process, data, access, human control and acceptance criteria before a tool is chosen.",
     guide: { href: "/ai-agents-strategy", label: "AI for internal data & workflows guide" },
+    service: { href: "/advisory#internal-ai", label: "Advisory on internal AI" },
     fields: [
       {
         type: "text",
@@ -260,7 +274,10 @@ export const WORKSHEETS: Record<WorksheetSlug, WorksheetDef> = {
     intent: "diligence",
     title: "AI & robotics technical diligence checklist",
     lead: "The evidence to request from early-stage and scale-up companies, claim by claim.",
+    summary:
+      "A free checklist by Dr. Justinas Mišeikis for VCs, corporate investors and acquirers assessing AI and robotics companies. It lists the evidence to request from early-stage and scale-up companies, claim by claim.",
     guide: { href: "/due-diligence", label: "AI & robotics due diligence" },
+    service: { href: "/advisory#scouting-diligence", label: "Scouting and diligence advisory" },
     fields: [
       {
         type: "rows",

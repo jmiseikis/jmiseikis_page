@@ -1,35 +1,27 @@
 // Post-build: write each public route's static HTML with
-// - route-specific <title>, description, robots, canonical, og:*, twitter:*, hreflang (home and /de only) and
-//   JSON-LD, from src/content/seo.json (the same file PageMeta reads), and
-// - the page itself, rendered from the same React components by src/entry-server.tsx, so the first response
-//   contains the heading, text and links people see. The browser hydrates it (src/main.tsx).
-// A route that fails to render keeps its head-only HTML and the build reports it, so a rendering problem never
-// blocks a deploy; scripts/verify-static.mjs and the tests catch it before release.
+// - its own title, description, robots, canonical, social tags, hreflang (home and /de only) and JSON-LD, and
+// - the page itself, rendered from the same React components, so the first response contains the heading, text and
+//   links people see. The browser hydrates it (src/main.tsx).
+// Both come from src/entry-server.tsx, built to .ssr/ by the step before this one. It then generates sitemap.xml,
+// llms.txt and llms-full.txt from the rendered pages (scripts/site-text.mjs).
+// A page that fails to render keeps its head-only HTML and the build reports it, so a rendering problem never blocks
+// a deploy; scripts/verify-static.mjs, scripts/audit-seo.mjs and the tests catch it before release.
 import { readFileSync, writeFileSync, mkdirSync, existsSync, rmSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { renderRoute } from "./seo-head.mjs";
-import { ADVISORY_SERVICES } from "./structured-data.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const distDir = join(root, "dist");
-const indexPath = join(distDir, "index.html");
-if (!existsSync(indexPath)) {
-  console.error("[prerender] dist/index.html not found - skipping");
-  process.exit(0);
-}
-const seo = JSON.parse(readFileSync(join(root, "src", "content", "seo.json"), "utf8"));
-const identity = JSON.parse(readFileSync(join(root, "src", "content", "identity.json"), "utf8"));
-const faqs = JSON.parse(readFileSync(join(root, "src", "content", "faqs.json"), "utf8"));
-const moved = JSON.parse(readFileSync(join(root, "src", "content", "moved.json"), "utf8"));
+const site = await import(join(root, ".ssr", "entry-server.js"));
 // Dynamic OG image edge function. Without a project id the pages fall back to the static /og-image.png.
 const projectId = process.env.VITE_SUPABASE_PROJECT_ID || "uwdastthzqjbiyrxucci";
-const baseHtml = readFileSync(indexPath, "utf8");
+const baseHtml = readFileSync(join(distDir, "index.html"), "utf8");
 
 // Page modules, so each route's own stylesheet can be linked before its code loads.
 const PAGE_MODULES = {
   "/de": "De",
   "/advisory": "AdvisoryPage",
+  "/technology-scouting": "TechnologyScoutingPage",
   "/speaking": "SpeakingPage",
   "/due-diligence": "DueDiligencePage",
   "/ai-agents-strategy": "AiAgentsStrategy",
@@ -52,40 +44,37 @@ const cssFor = (key, seen = new Set()) => {
 const pageModule = (path) =>
   path.startsWith("/worksheets/") ? "WorksheetPage" : PAGE_MODULES[path];
 
-let render = null;
-const ssrEntry = join(root, ".ssr", "entry-server.js");
-if (existsSync(ssrEntry)) ({ render } = await import(ssrEntry));
-else console.warn("[prerender] .ssr/entry-server.js missing: writing head-only HTML");
-
-/** Put the rendered page into #root and record which route it belongs to. */
-async function withBody(html, path) {
-  if (!render) return html;
-  if (!html.includes('<div id="root"></div>')) throw new Error("index.html is missing <div id=\"root\"></div>");
+/** The rendered page, or null when it could not be rendered. */
+async function renderBody(path) {
   try {
-    const body = await render(path);
+    const body = await site.render(path);
     if (!body.includes("<h1")) throw new Error("no <h1> in the rendered page");
-    return html.replace('<div id="root"></div>', `<div id="root" data-route="${path}">${body}</div>`);
+    return body;
   } catch (error) {
     console.warn(`[prerender] ${path}: page body not rendered (${error.message}); head only`);
-    failures.push(path);
-    return html;
+    return null;
   }
 }
 
-const failures = [];
-let count = 0;
-for (const path of Object.keys(seo.routes)) {
-  let html = renderRoute(baseHtml, seo, path, { projectId });
+/** Put the rendered page into #root and record which route it belongs to. */
+function withBody(html, path, body) {
+  if (!html.includes('<div id="root"></div>')) throw new Error('index.html is missing <div id="root"></div>');
+  return body ? html.replace('<div id="root"></div>', () => `<div id="root" data-route="${path}">${body}</div>`) : html;
+}
+
+const bodies = new Map();
+for (const path of site.ROUTE_PATHS) {
+  let html = site.renderRoute(baseHtml, path, { projectId });
   const module = pageModule(path);
-  const css = module ? cssFor(`src/pages/${module}.tsx`) : [];
+  const css = (module ? cssFor(`src/pages/${module}.tsx`) : []).filter((file) => !html.includes(`href="/${file}"`));
   if (css.length) html = html.replace("</head>", `${css.map((file) => `    <link rel="stylesheet" href="/${file}">`).join("\n")}\n  </head>`);
-  html = await withBody(html, path);
+  const body = await renderBody(path);
+  if (body) bodies.set(path, body);
   // "/" rewrites dist/index.html itself, which the host also serves for unknown URLs; main.tsx only hydrates
   // when the URL matches data-route, and otherwise renders the requested page from scratch.
-  const outDir = path === "/" ? distDir : join(distDir, path.replace(/^\//, ""));
+  const outDir = path === "/" ? distDir : join(distDir, path.slice(1));
   mkdirSync(outDir, { recursive: true });
-  writeFileSync(join(outDir, "index.html"), html);
-  count++;
+  writeFileSync(join(outDir, "index.html"), withBody(html, path, body));
 }
 
 // For hosts that serve 404.html with a real 404 status. Not proof that the current host does.
@@ -98,14 +87,14 @@ const notFoundHead = baseHtml
     <meta name="robots" content="noindex, nofollow" data-rh="true" />
     <!-- seo:end -->`,
   );
-writeFileSync(join(distDir, "404.html"), await withBody(notFoundHead, "/404"));
+writeFileSync(join(distDir, "404.html"), withBody(notFoundHead, "/404", await renderBody("/404")));
 
 // Portable fallback for the retired alias, pointing at its replacement. The app also redirects it in the browser;
 // a host-level 301/308 is the proper fix (see docs/DELIVERY.md).
 mkdirSync(join(distDir, "speaking-examples"), { recursive: true });
 writeFileSync(
   join(distDir, "speaking-examples", "index.html"),
-  `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Speaking | Dr. Justinas Mišeikis</title><meta name="robots" content="noindex, follow"><link rel="canonical" href="${seo.site}/speaking"><meta http-equiv="refresh" content="0;url=/speaking"></head><body><p>This page has moved to <a href="/speaking">Speaking</a>.</p></body></html>`,
+  `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Speaking | Dr. Justinas Mišeikis</title><meta name="robots" content="noindex, follow"><link rel="canonical" href="${site.SITE}/speaking"><meta http-equiv="refresh" content="0;url=/speaking"></head><body><p>This page has moved to <a href="/speaking">Speaking</a>.</p></body></html>`,
 );
 
 // Pages that moved to techdrive.tv (src/content/moved.json). The host has no per-page redirect rules, so each old
@@ -114,7 +103,7 @@ writeFileSync(
 // The app forwards the same addresses in the browser (src/App.tsx).
 const escapeHtml = (value) =>
   String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-for (const page of moved) {
+for (const page of site.MOVED_PAGES) {
   const to = escapeHtml(page.to);
   const title = escapeHtml(page.title);
   mkdirSync(join(distDir, page.from.slice(1)), { recursive: true });
@@ -124,54 +113,38 @@ for (const page of moved) {
   );
 }
 
-// Generate llms-full.txt with current bio, services, FAQs and links to the directories on TechDrive.
-function buildLlmsFull() {
-  const lines = [
-    `# ${identity.name} - Full Site Reference`,
-    "",
-    `> ${identity.fullRole} and ${identity.podcastRole} (${identity.podcastUrl}). Based in ${identity.city}, ${identity.country}.`,
-    "",
-    "## Identity & Credentials",
-    "",
-    `- Name: ${identity.name} (also written ${identity.asciiName})`,
-    `- Current roles: ${identity.fullRole} (leading research commercialisation strategy across ${identity.teamsWord} R&D teams); ${identity.podcastRole}`,
-    `- Previous roles: Principal Technology Analyst at Sony (2021-2024); Head of Artificial Intelligence at F&P Robotics AG (2020-2021)`,
-    `- Education: PhD in Robotics and Computer Vision (University of Oslo); Executive MBA (Quantic School of Business and Technology)`,
-    `- Research record: ${identity.papers} peer-reviewed papers, ${identity.citations} citations, ${identity.patents} patents`,
-    `- Languages: All advisory work, workshops and talks are delivered in English.`,
-    `- Profiles: LinkedIn (https://www.linkedin.com/in/justinasmiseikis/), Google Scholar (https://scholar.google.com/citations?user=KeZ1-AwAAAAJ), Google Patents (https://patents.google.com/?inventor=justinas+miseikis), YouTube (https://www.youtube.com/@JustinasMiseikis), Sony AI (${identity.sonyAiProfileUrl}), Premium Speakers (https://premium-speakers.com/en/speaker-presenter/justinas-miseikis/)`,
-    "",
-    "## Advisory Services",
-    "",
-    ...ADVISORY_SERVICES.map((s) => `- **${s.name}** (${seo.site}/advisory#${s.id}): ${s.description}`),
-    "",
-    "## Speaking & Speaker Kit",
-    "",
-    `- Page & organiser kit: ${seo.site}/speaking#organisers`,
-    "- Formats: Keynotes, panels and moderation, executive workshops (delivered in English; fees on request).",
-    "- Selected stages: Wisdom House @ Davos 2026 (independently organised during WEF week), CAIRO Forum (Zurich), GITEX AI Europe Berlin, GenAI Zürich, LOGIN Conference (Lithuania), Innovation Roundtable, ETH Zürich & ETH Entrepreneurship Club, Sony AI Conference, VentureLab Engineering Ecosystem Event.",
-    "",
-    "## Directories and tools on TechDrive",
-    "",
-    "These directories and tools are now published on TechDrive (https://techdrive.tv/). The old jmiseikis.com addresses forward there.",
-    "",
-    ...moved.map((page) => `- ${page.title}: ${page.to}`),
-    "",
-    "## Frequently Asked Questions",
-    "",
-    ...Object.entries(faqs).flatMap(([route, items]) => [
-      `### ${route === "/" ? "General" : route}`,
-      ...items.flatMap((item) => [`Q: ${item.question}`, `A: ${item.answer}`, ""]),
-    ]),
-  ];
-  return `${lines.join("\n").replace(/\u2014/g, "-")}\n`;
+// Files generated from the pages. They are also kept in the repository, so a change shows up in review and `vite dev`
+// serves them. If generating fails, the build keeps the copies from public/ and reports it.
+const publish = (file, content) => {
+  writeFileSync(join(distDir, file), content);
+  writeFileSync(join(root, "public", file), content);
+};
+try {
+  const { buildLlms, buildLlmsFull, buildSitemap, contentHash, parseMain } = await import("./site-text.mjs");
+  const mains = new Map([...bodies].map(([path, body]) => [path, parseMain(body)]));
+
+  // A page keeps its date until its text or links change; a rebuild alone is not a change.
+  const recordPath = join(root, "src", "content", "lastmod.json");
+  const record = existsSync(recordPath) ? JSON.parse(readFileSync(recordPath, "utf8")) : {};
+  const today = new Date().toISOString().slice(0, 10);
+  const dates = Object.fromEntries(
+    site.ROUTE_PATHS.map((path) => {
+      const hash = mains.has(path) ? contentHash(mains.get(path)) : record[path]?.hash;
+      return [path, record[path]?.hash === hash && record[path] ? record[path] : { hash, date: today }];
+    }),
+  );
+  writeFileSync(recordPath, `${JSON.stringify(dates, null, 2)}\n`);
+  publish("sitemap.xml", buildSitemap(site, dates));
+  publish("llms.txt", buildLlms(site));
+  publish("llms-full.txt", buildLlmsFull(site, mains));
+} catch (error) {
+  console.warn(`[prerender] sitemap.xml and llms files not regenerated (${error.message}); keeping the copies in public/`);
 }
 
-const llmsFull = buildLlmsFull();
-writeFileSync(join(distDir, "llms-full.txt"), llmsFull);
-writeFileSync(join(root, "public", "llms-full.txt"), llmsFull);
+// index.html carries the home page's tags too, for `vite dev` and as a fallback. Keep them in step.
+const indexSource = join(root, "index.html");
+writeFileSync(indexSource, site.renderRoute(readFileSync(indexSource, "utf8"), "/", { projectId, jsonLd: false }));
 
 // The build manifest was only needed to link route stylesheets; do not publish it.
 rmSync(join(distDir, ".vite"), { recursive: true, force: true });
-console.log(`[prerender] wrote ${count} per-route HTML files${render ? `, ${count - failures.length} with page content` : ""}`);
-if (failures.length) console.warn(`[prerender] head only: ${failures.join(", ")}`);
+console.log(`[prerender] wrote ${site.ROUTE_PATHS.length} per-route HTML files, ${bodies.size} with page content`);

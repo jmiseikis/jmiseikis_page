@@ -19,6 +19,7 @@ var identity_default = {
   parentCompany: "Sony",
   parentCompanyUrl: "https://www.sony.com",
   fullRole: "Strategy and Partnerships Manager at Sony AI",
+  summary: "AI and robotics advisor, technology scout and keynote speaker based in Zurich, Switzerland",
   podcastName: "TechDrive Z\xFCrich",
   podcastRole: "Founder and Host of TechDrive Z\xFCrich",
   podcastUrl: "https://techdrive.tv/",
@@ -36,7 +37,7 @@ var identity_default = {
 var get_bio_default = defineTool({
   name: "get_bio",
   title: "Get bio",
-  description: "Return a concise bio and contact links for Dr. Justinas Mi\u0161eikis.",
+  description: "Return a concise bio, speaking topics and contact links for Dr. Justinas Mi\u0161eikis.",
   inputSchema: {},
   annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
   handler: () => ({
@@ -44,14 +45,16 @@ var get_bio_default = defineTool({
       {
         type: "text",
         text: [
-          `${identity_default.name} - AI strategy advisor, keynote speaker and researcher (PhD in Robotics and Computer Vision, Executive MBA).`,
-          `${identity_default.fullRole}, and ${identity_default.podcastRole} (${identity_default.podcastUrl}). Based in ${identity_default.city}, ${identity_default.country}.`,
-          `Research record: ${identity_default.papers} peer-reviewed papers, ${identity_default.citations} citations and ${identity_default.patents} patents.`,
-          "Services: Advisory, Speaking, Technical Due Diligence. Fees on request.",
-          "Website: https://jmiseikis.com",
-          "Speaker kit: https://jmiseikis.com/speaking#organisers",
-          "LinkedIn: https://www.linkedin.com/in/justinasmiseikis",
-          "Contact via the website contact form."
+          `${identity_default.name}: ${identity_default.summary}.`,
+          `${identity_default.fullRole}, and ${identity_default.podcastRole} (${identity_default.podcastUrl}), an interview and podcast series on Swiss AI, robotics and deep tech.`,
+          `PhD in robotics and computer vision (University of Oslo) and Executive MBA. ${identity_default.papers} peer-reviewed papers, ${identity_default.citations} citations and ${identity_default.patents} patents.`,
+          "Advises companies and investors on technology and startup scouting, technical due diligence, Swiss market entry and partnerships, and AI for internal data and workflows.",
+          "Speaks on physical AI and robotics, corporate-startup collaboration, and evaluating AI and robotics: keynotes, panels, moderation and executive workshops, delivered in English.",
+          "Advisory: https://jmiseikis.com/advisory",
+          "Technology scouting: https://jmiseikis.com/technology-scouting",
+          "Speaking topics, recordings and speaker kit: https://jmiseikis.com/speaking",
+          "LinkedIn: https://www.linkedin.com/in/justinasmiseikis/",
+          "Contact form: https://jmiseikis.com/#contact. Fees on request."
         ].join("\n")
       }
     ]
@@ -60,45 +63,182 @@ var get_bio_default = defineTool({
 
 // src/lib/mcp/tools/list-services.ts
 import { defineTool as defineTool2 } from "npm:@lovable.dev/mcp-js@0.20.0";
+
+// src/content/services.ts
+var SERVICES = [
+  {
+    id: "market-entry",
+    number: "01",
+    title: "Market entry & Swiss partnerships",
+    serviceType: "Market entry advisory",
+    audience: "For technology companies and selected startups",
+    description: "Assess target markets, sharpen your positioning and identify relevant Swiss partners. Support Swiss startups in shaping their next international market test.",
+    typicalOutput: "A market-entry brief and prioritised partner shortlist.",
+    outputs: [
+      "Target-market assessment, positioning and partner shortlist",
+      "Customer discovery questions and go-to-market assumptions",
+      "A pilot, partnership or market-validation action plan"
+    ],
+    cta: { label: "Discuss market entry", intent: "scouting" },
+    pages: [{ label: "Market-entry guide", href: "/swiss-baltic-market-entry" }]
+  },
+  {
+    id: "scouting-diligence",
+    number: "02",
+    title: "Startup scouting & technical diligence",
+    serviceType: "Technology scouting and technical due diligence",
+    audience: "For investors, acquirers and corporate strategy teams",
+    description: "Help VCs and corporate investors find Swiss AI and robotics opportunities, assess technical substance and test the evidence from early stage through scale-up.",
+    typicalOutput: "An assessed shortlist or technical diligence brief.",
+    outputs: [
+      "Thesis-led scouting of Swiss early-stage and scale-up companies",
+      "Technical evidence review, management questions and validation priorities",
+      "A concise decision brief with recommended next steps"
+    ],
+    cta: { label: "Discuss a scouting brief", intent: "scouting" },
+    pages: [
+      { label: "Technology scouting", href: "/technology-scouting" },
+      { label: "Due diligence", href: "/due-diligence" }
+    ]
+  },
+  {
+    id: "swiss-presence",
+    number: "03",
+    title: "Swiss presence & strategic support",
+    serviceType: "Company representation and strategic support in Switzerland",
+    audience: "For international scaleups and established companies",
+    description: "Add a local technical and commercial perspective to your Swiss activities, from partnership development to conference representation.",
+    typicalOutput: "A scoped programme of research, meetings or event activity.",
+    outputs: [
+      "A scoped programme of research, meetings or event activity",
+      "Agreed company representation and technical messaging",
+      "A structured activity summary and follow-up plan"
+    ],
+    cta: { label: "Discuss your Swiss priorities", intent: "representation" },
+    pages: [{ label: "Swiss ecosystem guide", href: "/swiss-ai-robotics-ecosystem" }]
+  },
+  {
+    id: "internal-ai",
+    number: "04",
+    title: "AI for internal data & workflows",
+    serviceType: "Enterprise AI workflow advisory",
+    audience: "For operations, product and technology leaders",
+    description: "Identify useful internal AI applications, map the company data and processes they rely on, and define a pilot with measurable criteria.",
+    typicalOutput: "A workflow and data readiness assessment with a pilot brief.",
+    outputs: [
+      "Workflow and data readiness assessment",
+      "System access, ownership and human approval design",
+      "A pilot brief for your team or implementation partner"
+    ],
+    cta: { label: "Discuss your workflow", intent: "advisory" },
+    pages: [{ label: "Explore concrete workflows", href: "/ai-agents-strategy" }]
+  }
+];
+var SERVICE_PAGES = {
+  "/technology-scouting": {
+    name: "AI & robotics technology scouting",
+    serviceType: "Technology scouting",
+    audience: "Corporate innovation teams, technology companies and investors"
+  },
+  "/due-diligence": {
+    name: "AI & robotics technical due diligence",
+    serviceType: "Technical due diligence",
+    audience: "Venture investors, acquirers and corporate strategy teams"
+  },
+  "/ai-agents-strategy": {
+    name: "AI for internal data & workflows",
+    serviceType: "Enterprise AI workflow advisory",
+    audience: "Operations, product and technology leaders"
+  },
+  "/speaking": {
+    name: "Keynotes, panels and executive workshops on physical AI and robotics",
+    serviceType: "Keynote speaking",
+    audience: "Conference organisers, corporate event teams and leadership teams"
+  }
+};
+var SIGNATURE_TOPICS = [
+  {
+    id: "physical-ai",
+    title: "Physical AI: from demonstration to deployment",
+    audience: "Technology leaders, industrial teams and investors",
+    description: "Physical AI is AI that senses and acts in the real world, through robots, vehicles and machines. In this talk, Dr. Justinas Mi\u0161eikis explains what has to happen between an impressive demonstration and a system that runs every day.",
+    points: [
+      "Distinguish technical demonstrations from deployment readiness",
+      "Identify integration, reliability and operational questions",
+      "Evaluate a realistic path from pilot to use"
+    ]
+  },
+  {
+    id: "corporate-startup-collaboration",
+    title: "Corporate-startup collaboration that moves forward",
+    audience: "Innovation teams, founders and partnership leaders",
+    description: "A pilot can stall when the company and the startup expect different things. In this talk, Dr. Justinas Mi\u0161eikis shows how to align technical ambition, business priorities and the practical work of a partnership.",
+    points: [
+      "Define a useful pilot and a shared decision process",
+      "Recognise mismatched incentives and expectations",
+      "Plan the transition from exploration to implementation"
+    ]
+  },
+  {
+    id: "evaluating-technology",
+    title: "Evaluating AI and robotics beyond the pitch",
+    audience: "Investors, executives and corporate strategy teams",
+    description: "A good pitch does not show whether a system will work at your site. In this talk, Dr. Justinas Mi\u0161eikis sets out the technical and commercial questions that make an AI or robotics opportunity easier to assess.",
+    points: [
+      "Separate capability claims from supporting evidence",
+      "Connect technical risks with commercial assumptions",
+      "Ask better questions before committing resources"
+    ]
+  }
+];
+var SPEAKING_FORMATS = [
+  {
+    title: "Keynote",
+    fits: "Conferences and corporate events that need one clear perspective.",
+    gives: "A focused talk shaped around your audience and event brief."
+  },
+  {
+    title: "Panel or moderation",
+    fits: "Discussions that cross research, business and investment.",
+    gives: "Technical fluency and a clear discussion between the participants."
+  },
+  {
+    title: "Executive workshop",
+    fits: "Leadership and innovation teams working on a real decision.",
+    gives: "An interactive session built around your organisation's questions."
+  }
+];
+
+// src/lib/mcp/tools/list-services.ts
+var SITE = "https://jmiseikis.com";
+var enquiryUrl = (intent) => `${SITE}/?enquiry=${intent}#contact`;
+var services = [
+  ...SERVICES.map((service) => ({
+    name: service.title,
+    audience: service.audience.replace(/^For /, ""),
+    summary: service.description,
+    typicalOutput: service.typicalOutput,
+    url: `${SITE}/advisory#${service.id}`,
+    relatedPages: service.pages.map((page) => `${SITE}${page.href}`),
+    enquiryUrl: enquiryUrl(service.cta.intent)
+  })),
+  {
+    name: SERVICE_PAGES["/speaking"].name,
+    audience: SERVICE_PAGES["/speaking"].audience,
+    summary: `Signature talks: ${SIGNATURE_TOPICS.map((topic) => topic.title).join("; ")}. Delivered in English.`,
+    formats: SPEAKING_FORMATS.map((format) => format.title),
+    url: `${SITE}/speaking`,
+    relatedPages: [`${SITE}/speaking#organisers`],
+    enquiryUrl: enquiryUrl("speaking")
+  }
+];
 var list_services_default = defineTool2({
   name: "list_services",
   title: "List services",
-  description: "List the professional services Justinas Mi\u0161eikis offers (Advisory, Speaking, Technical Due Diligence) with page URLs.",
+  description: "List what Dr. Justinas Mi\u0161eikis offers companies, investors and event organisers (Swiss market entry, technology scouting, technical due diligence, internal AI workflows, keynotes and workshops), with audience, typical output, page and enquiry link.",
   inputSchema: {},
   annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
-  handler: () => ({
-    content: [
-      {
-        type: "text",
-        text: JSON.stringify(
-          [
-            {
-              name: "AI Strategy Advisory",
-              url: "https://jmiseikis.com/advisory",
-              summary: "Fractional AI advisory for founders and executives: strategy, roadmap, agent architecture."
-            },
-            {
-              name: "Keynote Speaking",
-              url: "https://jmiseikis.com/speaking",
-              summary: "Keynotes and workshops on applied AI, robotics, and AI agents."
-            },
-            {
-              name: "Technical Due Diligence",
-              url: "https://jmiseikis.com/due-diligence",
-              summary: "Independent AI/ML technical due diligence for VCs and acquirers."
-            },
-            {
-              name: "AI Agents Strategy Guide",
-              url: "https://jmiseikis.com/ai-agents-strategy",
-              summary: "Guide for enterprises adopting AI agents."
-            }
-          ],
-          null,
-          2
-        )
-      }
-    ]
-  })
+  handler: () => ({ content: [{ type: "text", text: JSON.stringify(services, null, 2) }] })
 });
 
 // src/lib/mcp/tools/list-tech-events.ts
@@ -351,7 +491,7 @@ var mcp_default = defineMcp({
   name: "jmiseikis-mcp",
   title: "Justinas Mi\u0161eikis Portfolio MCP",
   version: "0.1.0",
-  instructions: "Tools for the Dr. Justinas Mi\u0161eikis portfolio site. Use `get_bio` for a short bio and links, `list_services` for advisory/speaking/due-diligence offerings, `list_tech_events` for the curated European tech/AI/robotics events directory, and `list_swiss_vcs` for the Swiss VC directory. All tools are read-only and safe to call.",
+  instructions: "Tools for the Dr. Justinas Mi\u0161eikis portfolio site. Use `get_bio` for a short bio, speaking topics and links, `list_services` for the advisory, technology scouting, due diligence and speaking services, `list_tech_events` for the curated European tech/AI/robotics events directory, and `list_swiss_vcs` for the Swiss VC directory. All tools are read-only and safe to call.",
   tools: [get_bio_default, list_services_default, list_tech_events_default, list_swiss_vcs_default]
 });
 

@@ -1,40 +1,9 @@
 import { useMemo, useState } from "react";
 import PageMeta from "@/components/site/PageMeta";
-import { Actions, ButtonLink, ContactCta, Eyebrow, PageHero, SectionHead, TextLink } from "@/components/site/primitives";
+import { Actions, ButtonLink, ContactCta, Eyebrow, PageHero, RuleBlock, SectionHead, TextLink } from "@/components/site/primitives";
 import identity from "@/content/identity.json";
+import { PAPERS } from "@/content/papers";
 import { PATENTS_URL, SCHOLAR_URL } from "@/lib/site";
-
-// The three papers featured on the website, with their exact Scholar records.
-// This is a selection, not the complete bibliography.
-const PAPERS = [
-  {
-    year: "2020",
-    type: "Journal article",
-    title: "Lio-a personal robot assistant for human-robot interaction and care applications",
-    venue: "IEEE Robotics and Automation Letters",
-    summary: "Describes Lio, a personal robot assistant that combines a mobile base, a robot arm and sensing for interaction with people in care settings.",
-    relevance: "Useful when judging assistive and service robots: safety around people, autonomy and acceptance matter as much as the demo.",
-    url: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=KeZ1-AwAAAAJ&citation_for_view=KeZ1-AwAAAAJ:WF5omc3nYNoC",
-  },
-  {
-    year: "2017",
-    type: "Preprint",
-    title: "3D vision guided robotic charging station for electric and plug-in hybrid vehicles",
-    venue: "arXiv:1703.05381",
-    summary: "A robotic charging station that uses 3D vision to locate a vehicle's charging port and plug in the connector automatically.",
-    relevance: "A compact example of perception-guided manipulation under real-world variation, a recurring question when assessing automation claims.",
-    url: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=KeZ1-AwAAAAJ&citation_for_view=KeZ1-AwAAAAJ:IjCSPb-OGe4C",
-  },
-  {
-    year: "2016",
-    type: "Conference paper",
-    title: "Automatic calibration of a robot manipulator and multi 3d camera system",
-    venue: "IEEE/SICE International Symposium on System Integration",
-    summary: "A method to calibrate a robot arm and several 3D cameras automatically, so they share one coordinate frame without manual measurement.",
-    relevance: "Calibration is a hidden cost in multi-sensor robot cells; automating it affects deployment time and maintenance.",
-    url: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=KeZ1-AwAAAAJ&citation_for_view=KeZ1-AwAAAAJ:qjMakFHDy7sC",
-  },
-];
 
 // Owner-confirmed counts from src/content/identity.json, each shown next to the record that evidences it.
 const COUNTS = [
@@ -70,7 +39,7 @@ const PublicationsPage = () => {
       <PageHero
         eyebrow="Research & innovation"
         title="Publications & patents."
-        lead="Selected work in robotics, computer vision and human-robot interaction. The full records are linked below."
+        lead={`Research by ${identity.name} in robotics, computer vision and human-robot interaction: ${identity.papers} peer-reviewed papers, ${identity.citations} citations and ${identity.patents} patents. Three selected papers are summarised here, with links to the full Google Scholar and Google Patents records.`}
       >
         <Actions>
           <ButtonLink href={SCHOLAR_URL}>Full publication record</ButtonLink>
@@ -183,7 +152,7 @@ const PublicationsPage = () => {
           <div>
             <Eyebrow>Patented work</Eyebrow>
             <h2 id="patents-title" className="h2">
-              Explore the underlying inventions.
+              Patents in AI and robotics.
             </h2>
           </div>
           <div>
@@ -199,6 +168,30 @@ const PublicationsPage = () => {
               an individual filing.
             </p>
           </div>
+        </div>
+      </section>
+
+      <section className="site-wrap section-y" aria-labelledby="use-title">
+        <SectionHead id="use-title" eyebrow="From research to practice" title="How does the research help you?" />
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-3 md:gap-10">
+          <RuleBlock title="Assess a company">
+            <p>Test a robotics or AI claim against how such systems are built, evaluated and maintained.</p>
+            <div className="mt-4">
+              <TextLink href="/due-diligence">AI & robotics due diligence</TextLink>
+            </div>
+          </RuleBlock>
+          <RuleBlock title="Brief an audience">
+            <p>Explain physical AI and robotics to leaders and investors with the technical detail that matters.</p>
+            <div className="mt-4">
+              <TextLink href="/speaking">Keynotes and workshops</TextLink>
+            </div>
+          </RuleBlock>
+          <RuleBlock title="Know the background">
+            <p>From a PhD in robotics and computer vision to strategy and partnerships at Sony AI.</p>
+            <div className="mt-4">
+              <TextLink href="/about">About Dr. Justinas Mišeikis</TextLink>
+            </div>
+          </RuleBlock>
         </div>
       </section>
 

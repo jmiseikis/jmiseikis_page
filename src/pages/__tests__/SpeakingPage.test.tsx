@@ -5,7 +5,8 @@ import { HelmetProvider } from "react-helmet-async";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import SpeakingPage from "../SpeakingPage";
 import { supabase } from "@/integrations/supabase/client";
-import { PERSONAL_FALLBACK, TECHDRIVE_FALLBACK } from "@/content/media";
+import { PERSONAL_SNAPSHOT, TECHDRIVE_EPISODES } from "@/content/media";
+import { SIGNATURE_TOPICS } from "@/content/services";
 
 vi.mock("@/integrations/supabase/client", () => ({ supabase: { functions: { invoke: vi.fn() } } }));
 const invoke = supabase.functions.invoke as unknown as ReturnType<typeof vi.fn>;
@@ -38,6 +39,39 @@ beforeEach(() => {
 });
 
 describe("Speaking page", () => {
+  it("shows the recordings and every TechDrive episode before the live feed answers", () => {
+    invoke.mockReturnValue(new Promise(() => {}));
+    renderPage();
+    // Plain DOM queries: looking up some thirty cards by accessible name takes seconds in jsdom.
+    const cardsIn = (region: string) =>
+      Array.from(screen.getByRole("region", { name: region }).querySelectorAll("article")).map((card) => ({
+        title: card.querySelector("h3")?.textContent,
+        url: card.querySelector("a")?.getAttribute("href"),
+      }));
+    const summary = ({ title, url }: { title: string; url: string }) => ({ title, url });
+    expect(cardsIn("Talks and short videos.")).toEqual(expect.arrayContaining(PERSONAL_SNAPSHOT.map(summary)));
+    expect(cardsIn("TechDrive Zürich")).toEqual(expect.arrayContaining(TECHDRIVE_EPISODES.map(summary)));
+    expect(screen.queryByText(/live video feed is unavailable/)).not.toBeInTheDocument();
+  });
+
+  it("gives each signature topic an anchor and links to talks or interviews about it", () => {
+    invoke.mockReturnValue(new Promise(() => {}));
+    renderPage();
+    for (const topic of SIGNATURE_TOPICS) {
+      const row = document.getElementById(topic.id)!;
+      expect(within(row).getByRole("heading", { name: topic.title })).toBeInTheDocument();
+      expect(within(row).getAllByRole("link")).toHaveLength(3);
+    }
+  });
+
+  it("asks for an invitation at the top, after the formats and at the end", () => {
+    invoke.mockReturnValue(new Promise(() => {}));
+    renderPage();
+    const invitations = screen.getAllByRole("link", { name: /Invite me to speak/ });
+    expect(invitations.length).toBeGreaterThanOrEqual(3);
+    for (const link of invitations) expect(link).toHaveAttribute("href", "/?enquiry=speaking#contact");
+  });
+
   it("shows the live feed, fixes the truncated title and keeps the TechDrive back catalogue", async () => {
     invoke.mockResolvedValue({
       data: {
@@ -50,7 +84,7 @@ describe("Speaking page", () => {
       error: null,
     });
     renderPage();
-    const talks = await screen.findByRole("region", { name: "Watch the work." });
+    const talks = await screen.findByRole("region", { name: "Talks and short videos." });
     expect(await within(talks).findByText("A brand new talk")).toBeInTheDocument();
     expect(within(talks).getByText("The Secret to Corporate-Startup Collaborations")).toBeInTheDocument();
     expect(within(talks).queryByText(/live video feed is unavailable/)).not.toBeInTheDocument();
@@ -58,7 +92,7 @@ describe("Speaking page", () => {
     const techdrive = screen.getByRole("region", { name: "TechDrive Zürich" });
     expect(within(techdrive).getByText("Newest TechDrive episode")).toBeInTheDocument();
     // Older episodes from the curated list stay reachable even though the feed only returns recent ones.
-    const oldest = TECHDRIVE_FALLBACK[TECHDRIVE_FALLBACK.length - 1];
+    const oldest = TECHDRIVE_EPISODES[TECHDRIVE_EPISODES.length - 1];
     expect(within(techdrive).getByText(oldest.title)).toBeInTheDocument();
   });
 
@@ -68,8 +102,8 @@ describe("Speaking page", () => {
     // The page retries once before falling back.
     expect(await screen.findByText(/live video feed is unavailable/, {}, { timeout: 5000 })).toBeInTheDocument();
     expect(invoke).toHaveBeenCalledTimes(2);
-    const talks = screen.getByRole("region", { name: "Watch the work." });
-    const firstTalk = PERSONAL_FALLBACK.find((v) => !v.isShort)!;
+    const talks = screen.getByRole("region", { name: "Talks and short videos." });
+    const firstTalk = PERSONAL_SNAPSHOT.find((v) => !v.isShort)!;
     expect(within(talks).getByText(firstTalk.title)).toBeInTheDocument();
   });
 

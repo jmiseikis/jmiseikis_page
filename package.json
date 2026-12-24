@@ -11,7 +11,8 @@
     "preview": "vite preview",
     "test": "vitest run",
     "typecheck": "tsc --noEmit -p tsconfig.app.json",
-    "verify:static": "node scripts/verify-static.mjs"
+    "verify:static": "node scripts/verify-static.mjs",
+    "audit:seo": "node scripts/verify-static.mjs && node scripts/audit-seo.mjs"
   },
   "dependencies": {
     "@fontsource/anton": "^5.2.7",

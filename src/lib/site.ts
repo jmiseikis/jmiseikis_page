@@ -1,13 +1,16 @@
 // Shared site configuration: external records, navigation, footer and contact links.
 // Keep external URLs here so every page links to the same records.
 
+import identity from "@/content/identity.json";
 import { movedUrl } from "@/lib/moved";
 
 export const LINKEDIN_URL = "https://www.linkedin.com/in/justinasmiseikis/";
 export const SCHOLAR_URL = "https://scholar.google.com/citations?user=KeZ1-AwAAAAJ";
 export const PATENTS_URL = "https://patents.google.com/?inventor=justinas+miseikis,justinas+mi%C5%A1eikis";
-export const TECHDRIVE_URL = "https://techdrive.tv/";
-export const TECHDRIVE_CHANNEL_URL = "https://www.youtube.com/@TechDriveZurich";
+export const SONY_AI_PROFILE_URL = identity.sonyAiProfileUrl;
+export const TECHDRIVE_URL = identity.podcastUrl;
+export const TECHDRIVE_EPISODES_URL = "https://zurich.techdrive.tv/episodes";
+export const TECHDRIVE_CHANNEL_URL = "https://www.youtube.com/@TechDrive-Zurich";
 export const YOUTUBE_CHANNEL_URL = "https://www.youtube.com/@JustinasMiseikis";
 export const PREMIUM_SPEAKERS_URL = "https://premium-speakers.com/en/speaker-presenter/justinas-miseikis/";
 export const SWISS_HACK_EVENTS_URL = "https://www.hackevents.net/ch";
@@ -31,6 +34,21 @@ export const isEnquiryIntent = (value: string | null | undefined): value is Enqu
 /** Link to the protected contact form on the home page with a suggested purpose. */
 export const contactPath = (intent: EnquiryIntent = "advisory") => `/?enquiry=${intent}#contact`;
 
+// The header button opens the form with the purpose of the page it was used on.
+const HEADER_CTA: Record<string, { label?: string; intent: EnquiryIntent }> = {
+  "/advisory": { intent: "advisory" },
+  "/technology-scouting": { intent: "scouting" },
+  "/due-diligence": { intent: "diligence" },
+  "/ai-agents-strategy": { intent: "advisory" },
+  "/swiss-ai-robotics-ecosystem": { intent: "scouting" },
+  "/swiss-baltic-market-entry": { intent: "scouting" },
+  "/speaking": { label: "Invite me to speak", intent: "speaking" },
+};
+export const headerCta = (pathname: string): { label: string; to: string } => {
+  const page = HEADER_CTA[pathname.replace(/\/+$/, "")];
+  return { label: page?.label ?? "Discuss a project", to: page ? contactPath(page.intent) : CONTACT_PATH };
+};
+
 export interface NavLinkConfig {
   label: string;
   to: string;
@@ -39,7 +57,7 @@ export interface NavLinkConfig {
 }
 
 export const NAV_LINKS: NavLinkConfig[] = [
-  { label: "Advisory", to: "/advisory", section: ["/advisory", "/due-diligence"] },
+  { label: "Advisory", to: "/advisory", section: ["/advisory", "/technology-scouting", "/due-diligence"] },
   { label: "Speaking", to: "/speaking", section: ["/speaking"] },
   {
     label: "Resources",
@@ -70,6 +88,7 @@ export const FOOTER_COLUMNS: { title: string; links: FooterLink[] }[] = [
     title: "Work together",
     links: [
       { label: "Advisory", to: "/advisory" },
+      { label: "Technology scouting", to: "/technology-scouting" },
       { label: "Due diligence", to: "/due-diligence" },
       { label: "Speaking", to: "/speaking" },
       { label: "About", to: "/about" },
@@ -86,8 +105,9 @@ export const FOOTER_COLUMNS: { title: string; links: FooterLink[] }[] = [
     ],
   },
   {
-    title: "Directories & tools",
+    title: "On TechDrive",
     links: [
+      { label: "TechDrive Zürich", to: TECHDRIVE_URL, external: true },
       { label: "Swiss tech events", to: movedUrl("/tech-events"), external: true },
       { label: "Swiss VCs & funds", to: movedUrl("/swiss-vcs"), external: true },
       { label: "GZA robotics", to: movedUrl("/gza-robotics"), external: true },

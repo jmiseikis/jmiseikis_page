@@ -2,29 +2,55 @@
   "/": [
     {
       "question": "Who is Dr. Justinas Mišeikis?",
-      "answer": "Dr. Justinas Mišeikis is an AI and robotics strategy advisor, keynote speaker and researcher based in Zurich, Switzerland. He is Strategy and Partnerships Manager at Sony AI, where he leads research commercialisation strategy and partnerships across four R&D teams, and Founder and Host of TechDrive Zürich. He holds a PhD in robotics and computer vision from the University of Oslo and an Executive MBA, with 15+ peer-reviewed papers, 700+ citations and 40+ patents."
+      "answer": "Dr. Justinas Mišeikis is an AI and robotics advisor, technology scout and keynote speaker based in Zurich, Switzerland. He is Strategy and Partnerships Manager at Sony AI and Founder and Host of TechDrive Zürich. He holds a PhD in robotics and computer vision from the University of Oslo and an Executive MBA, with 15+ peer-reviewed papers, 700+ citations and 40+ patents."
+    },
+    {
+      "question": "How can companies and investors work with Dr. Justinas Mišeikis?",
+      "answer": "Dr. Mišeikis advises technology companies on Swiss market entry, partnerships and event representation. For investors and corporate teams, he does technology scouting and technical due diligence in AI and robotics. He also helps operations and technology leaders scope internal AI pilots. Each engagement has an agreed scope and outputs, and is delivered in English.",
+      "link": {
+        "label": "Compare the services",
+        "href": "/advisory"
+      }
+    },
+    {
+      "question": "Can I invite Dr. Justinas Mišeikis to speak at an event?",
+      "answer": "Yes. Dr. Mišeikis gives keynotes, joins or moderates panels and runs executive workshops in Switzerland and internationally, on physical AI, robotics and corporate-startup collaboration. Send the event date, location, audience and format through the contact form on jmiseikis.com, or book through Premium Speakers. All talks are in English.",
+      "link": {
+        "label": "Invite me to speak",
+        "href": "/?enquiry=speaking#contact"
+      }
     },
     {
       "question": "What is TechDrive Zürich?",
-      "answer": "TechDrive Zürich (https://techdrive.tv/) is an interview and podcast series founded and hosted by Dr. Justinas Mišeikis. Recorded in and around Zurich, it features founders, researchers and operators shaping Switzerland's AI, robotics and deep tech ecosystem."
-    },
-    {
-      "question": "How can organisations work with Dr. Justinas Mišeikis?",
-      "answer": "Organisations engage Dr. Mišeikis for Swiss market entry and partnerships, startup scouting and technical due diligence in AI and robotics, internal AI workflow assessments, Swiss presence and event representation, and English-language keynotes, panels or executive workshops."
+      "answer": "TechDrive Zürich is an interview and podcast series founded and hosted by Dr. Justinas Mišeikis. He interviews founders, researchers, investors and operators in Swiss AI, robotics and deep tech. The conversations are short, unscripted and filmed in a car on the move in Zurich. TechDrive also publishes directories of Swiss technology events, investors and robotics organisations.",
+      "link": {
+        "label": "Watch TechDrive Zürich",
+        "href": "https://techdrive.tv/"
+      }
     }
   ],
   "/speaking": [
     {
-      "question": "What is TechDrive Zürich?",
-      "answer": "TechDrive Zürich (https://techdrive.tv/) is an interview and podcast series founded and hosted by Dr. Justinas Mišeikis, featuring conversations with founders, researchers and operators across Switzerland's AI, robotics and deep tech ecosystem."
+      "question": "What is physical AI?",
+      "answer": "Physical AI is artificial intelligence that perceives and acts in the real world through a machine, such as a robot, a vehicle or an automated production cell. Unlike software that only produces text or images, it has to deal with sensors, contact, safety and changing environments. That is why a convincing demonstration and a dependable daily deployment are different things."
     },
     {
       "question": "What topics does Dr. Justinas Mišeikis speak about?",
-      "answer": "Signature keynote topics cover physical AI from demonstration to deployment, corporate-startup collaboration, evaluating AI and robotics beyond the pitch, AI commercialisation and ethics, and the future of human-robot interaction. All talks are delivered in English."
+      "answer": "Dr. Mišeikis has three signature topics: physical AI from demonstration to deployment, corporate-startup collaboration that moves forward, and evaluating AI and robotics beyond the pitch. Further topics include scaling AI pilots, bringing research to market and human-robot interaction. All talks are delivered in English."
     },
     {
       "question": "How do event organisers book Dr. Justinas Mišeikis?",
-      "answer": "Event organisers can enquire directly via the contact form on jmiseikis.com with the event date, audience and format, or book through Premium Speakers. Speaking fees are provided on request depending on format, location and preparation."
+      "answer": "Event organisers can enquire directly through the contact form on jmiseikis.com with the event date, location, audience and format, or book through Premium Speakers. Speaking fees are provided on request, depending on format, location and preparation."
+    }
+  ],
+  "/technology-scouting": [
+    {
+      "question": "What is technology scouting?",
+      "answer": "Technology scouting is a structured search for companies, research teams and technologies that could solve a defined problem or fit an investment thesis. It ends with an assessed shortlist, the evidence behind each candidate and a decision about whom to approach."
+    },
+    {
+      "question": "Who is technology scouting in Switzerland for?",
+      "answer": "Technology scouting by Dr. Justinas Mišeikis is for corporate innovation teams that need a technology partner, technology companies looking for Swiss partners, and investors searching for Swiss AI, robotics and deep tech startups from early stage to scale-up."
     }
   ]
 }

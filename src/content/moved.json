@@ -2,26 +2,31 @@
   {
     "from": "/tech-events",
     "to": "https://techdrive.tv/switzerland/events",
-    "title": "Swiss technology events"
+    "title": "Swiss technology events",
+    "description": "Calendar of Swiss technology conferences, summits, research meetings and hackathons in 2027, with dates, cantons and links to the official websites."
   },
   {
     "from": "/swiss-vcs",
     "to": "https://techdrive.tv/switzerland/vcs",
-    "title": "Swiss VCs & funds"
+    "title": "Swiss VCs & funds",
+    "description": "Directory of Swiss venture capital firms and funds by sector, stage, geography and audience, with links to the investors' own pages."
   },
   {
     "from": "/gza-robotics",
     "to": "https://techdrive.tv/switzerland/greater-zurich-robotics",
-    "title": "Robotics in the Greater Zurich Area"
+    "title": "Robotics in the Greater Zurich Area",
+    "description": "Directory of robotics companies, research labs and autonomous systems organisations in the Greater Zurich Area, with data curated by Greater Zurich Area."
   },
   {
     "from": "/raas-calculator",
     "to": "https://techdrive.tv/switzerland/robotics-roi-calculator",
-    "title": "Robotics ROI calculator"
+    "title": "Robotics ROI calculator",
+    "description": "Calculator that compares manual work, buying a robot system and robotics as a service (RaaS), with editable assumptions for cash flow, NPV and payback."
   },
   {
     "from": "/davos-2027",
     "to": "https://techdrive.tv/switzerland/davos",
-    "title": "Davos during WEF 2027"
+    "title": "Davos during WEF 2027",
+    "description": "Directory of side events in Davos during the World Economic Forum 2027: who can attend, what is known about cost and badges, and where to apply."
   }
 ]

@@ -1,5 +1,6 @@
 {
   "site": "https://jmiseikis.com",
+  "siteName": "Dr. Justinas Mišeikis",
   "robots": "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
   "locales": {
     "en": "en_GB",
@@ -8,122 +9,169 @@
   "alternates": {
     "en": "/",
     "de": "/de",
+    "de-CH": "/de",
     "x-default": "/"
   },
   "routes": {
     "/": {
-      "title": "Dr. Justinas Mišeikis - AI & Robotics Advisor | TechDrive Zürich",
-      "description": "AI and robotics advisor, speaker, and Founder and Host of TechDrive Zürich. Technology scouting, due diligence and Swiss partnerships, based in Zurich.",
+      "label": "Home",
+      "title": "Justinas Mišeikis | AI & robotics advisor | TechDrive Zürich",
+      "description": "AI and robotics advisor, technology scout and keynote speaker in Zurich, and Founder and Host of TechDrive Zürich. For companies, investors and events.",
       "ogTitle": "AI & robotics strategy. Swiss ecosystem expertise.",
       "ogSubtitle": "DR. JUSTINAS MIŠEIKIS · ZURICH",
       "type": "WebPage"
     },
     "/de": {
-      "title": "KI- und Robotikstrategie | Dr. Justinas Mišeikis",
-      "description": "KI- und Robotikberatung, Technologie-Scouting und Keynotes. Sitz in Zürich, internationale Zusammenarbeit auf Englisch.",
-      "ogTitle": "KI- und Robotikstrategie",
+      "label": "Deutsch",
+      "title": "KI- und Robotikberatung in Zürich | Dr. Justinas Mišeikis",
+      "description": "KI- und Robotikberater, Technologie-Scout und Keynote Speaker in Zürich. Für Unternehmen und Investoren im DACH-Raum, Zusammenarbeit auf Englisch.",
+      "ogTitle": "KI- und Robotikberatung in der Schweiz",
       "ogSubtitle": "DR. JUSTINAS MIŠEIKIS · ZÜRICH",
       "type": "WebPage",
       "language": "de"
     },
     "/advisory": {
-      "title": "AI & robotics advisory | Dr. Justinas Mišeikis",
-      "description": "Technology scouting, AI and robotics diligence, Swiss partnerships and local representation for international companies and investors.",
-      "ogTitle": "AI & robotics advisory",
+      "label": "Advisory",
+      "title": "AI & robotics advisory, Switzerland | Dr. Justinas Mišeikis",
+      "description": "AI and robotics advisory for companies and investors: technology scouting, technical due diligence, Swiss market entry, partnerships and AI workflows.",
+      "ogTitle": "AI & robotics advisory in Switzerland",
       "ogSubtitle": "DR. JUSTINAS MIŠEIKIS · ADVISORY",
       "type": "WebPage"
     },
-    "/speaking": {
-      "title": "Speaking | Dr. Justinas Mišeikis",
-      "description": "Keynotes, panels and workshops on physical AI, research commercialisation and technology partnerships. Based in Switzerland, delivered in English.",
-      "ogTitle": "Speaking",
-      "ogSubtitle": "DR. JUSTINAS MIŠEIKIS · SPEAKING",
+    "/technology-scouting": {
+      "label": "Technology scouting",
+      "title": "Technology scouting, Switzerland | Dr. Justinas Mišeikis",
+      "description": "Scouting of Swiss AI, robotics and deep tech startups and research for companies and investors. Get an assessed shortlist with evidence and next steps.",
+      "ogTitle": "AI & robotics technology scouting",
+      "ogSubtitle": "DR. JUSTINAS MIŠEIKIS · TECHNOLOGY SCOUTING",
       "type": "WebPage"
     },
     "/due-diligence": {
-      "title": "AI & robotics due diligence | Dr. Justinas Mišeikis",
-      "description": "Technical and commercial assessment of AI, robotics and deep tech opportunities for investors, acquirers and corporate strategy teams.",
+      "label": "Due diligence",
+      "title": "AI & robotics due diligence | Dr. Justinas Mišeikis, Zurich",
+      "description": "Technical due diligence on AI and robotics companies for investors and acquirers: technology, evidence, deployment readiness and team, stage by stage.",
       "ogTitle": "AI & robotics due diligence",
       "ogSubtitle": "DR. JUSTINAS MIŠEIKIS · DUE DILIGENCE",
       "type": "WebPage"
     },
+    "/speaking": {
+      "label": "Speaking",
+      "title": "Physical AI & robotics keynote speaker | Justinas Mišeikis",
+      "description": "Book Dr. Justinas Mišeikis for keynotes, panels and workshops on physical AI, robotics and corporate-startup collaboration. Zurich-based, in English.",
+      "ogTitle": "Keynote speaker on physical AI & robotics",
+      "ogSubtitle": "DR. JUSTINAS MIŠEIKIS · SPEAKING",
+      "type": "WebPage"
+    },
     "/ai-agents-strategy": {
-      "title": "AI for internal data & workflows | Dr. Justinas Mišeikis",
-      "description": "Assess AI for internal knowledge, support, proposals and operations. Map company data, processes and permissions, then define a measurable pilot.",
-      "ogTitle": "AI for internal data & workflows",
+      "label": "AI for internal data & workflows",
+      "title": "AI workflows or AI agents? A guide | Dr. Justinas Mišeikis",
+      "description": "When to use rules, AI-assisted workflows or AI agents on internal data. Four example workflows, a data map and a pilot brief for operations leaders.",
+      "ogTitle": "AI agents, AI workflows or simple rules?",
       "ogSubtitle": "DR. JUSTINAS MIŠEIKIS · PRACTICAL GUIDE",
       "type": "WebPage",
-      "article": true,
-      "updated": "2026-10-06"
+      "article": {
+        "published": "2026-06-23",
+        "updated": "2026-12-24",
+        "about": [
+          "Enterprise AI workflows",
+          "AI agents",
+          "Rules-based automation",
+          "AI pilots"
+        ]
+      }
     },
     "/about": {
-      "title": "About | Dr. Justinas Mišeikis",
-      "description": "Background in Sony technology scouting, Sony AI strategy and partnerships, robotics leadership, research and business education.",
-      "ogTitle": "About",
+      "label": "About",
+      "title": "About Dr. Justinas Mišeikis | AI & robotics advisor, Zurich",
+      "description": "Dr. Justinas Mišeikis works at Sony AI, hosts TechDrive Zürich and advises on AI and robotics. PhD in robotics, Executive MBA, 40+ patents, Zurich.",
+      "ogTitle": "About Dr. Justinas Mišeikis",
       "ogSubtitle": "DR. JUSTINAS MIŠEIKIS · ABOUT",
-      "type": "AboutPage"
+      "type": "ProfilePage"
     },
     "/publications": {
-      "title": "Publications & patents | Dr. Justinas Mišeikis",
-      "description": "Selected papers in robotics, computer vision and human-robot interaction, with links to the full publication and patent records.",
+      "label": "Publications & patents",
+      "title": "Robotics publications & patents | Dr. Justinas Mišeikis",
+      "description": "Robotics, computer vision and human-robot interaction research by Dr. Justinas Mišeikis: selected papers, 700+ citations and the full patent record.",
       "ogTitle": "Publications & patents",
       "ogSubtitle": "DR. JUSTINAS MIŠEIKIS · RESEARCH",
       "type": "CollectionPage"
     },
     "/resources": {
-      "title": "Resources for Swiss technology & AI decisions | Dr. Justinas Mišeikis",
-      "description": "Guides, directories and templates for Swiss technology scouting, market entry, AI adoption and investor due diligence.",
-      "ogTitle": "Resources",
+      "label": "Resources",
+      "title": "Swiss AI & robotics resources | Dr. Justinas Mišeikis",
+      "description": "Free guides, directories and templates for Swiss technology scouting, market entry, AI pilots and startup due diligence, by Dr. Justinas Mišeikis.",
+      "ogTitle": "Swiss AI & robotics resources",
       "ogSubtitle": "DR. JUSTINAS MIŠEIKIS · RESOURCES",
       "type": "CollectionPage"
     },
     "/swiss-ai-robotics-ecosystem": {
-      "title": "Swiss AI & robotics ecosystem guide | Dr. Justinas Mišeikis",
-      "description": "Navigate Swiss AI and robotics research, startups and scale-ups. Public sources, investor questions and a downloadable technology scouting brief.",
+      "label": "Swiss AI & robotics ecosystem guide",
+      "title": "Swiss AI & robotics ecosystem guide | Justinas Mišeikis",
+      "description": "Where to look for Swiss AI and robotics research, startups, applied R&D and innovation support, with the questions to ask and a free scouting brief.",
       "ogTitle": "Swiss AI & robotics ecosystem guide",
       "ogSubtitle": "DR. JUSTINAS MIŠEIKIS · FIELD GUIDE",
       "type": "WebPage",
-      "article": true,
-      "updated": "2026-10-06"
+      "article": {
+        "published": "2026-10-24",
+        "updated": "2026-12-24",
+        "about": [
+          "Swiss AI and robotics ecosystem",
+          "Technology scouting",
+          "Swiss deep tech startups"
+        ]
+      }
     },
     "/swiss-baltic-market-entry": {
-      "title": "Swiss & Baltic technology market-entry guide | Dr. Justinas Mišeikis",
-      "description": "Plan technology market entry into Switzerland and international growth for Swiss startups, with Baltic ecosystem sources and a reusable brief.",
-      "ogTitle": "Swiss & Baltic market-entry guide",
+      "label": "Swiss & Baltic market-entry guide",
+      "title": "Swiss & Baltic tech market entry | Dr. Justinas Mišeikis",
+      "description": "A 90-day plan for technology companies entering Switzerland and Swiss startups going abroad, with starting points in Lithuania, Latvia and Estonia.",
+      "ogTitle": "Technology market entry: Switzerland and the Baltics",
       "ogSubtitle": "DR. JUSTINAS MIŠEIKIS · FIELD GUIDE",
       "type": "WebPage",
-      "article": true,
-      "updated": "2026-10-06"
+      "article": {
+        "published": "2026-10-24",
+        "updated": "2026-12-24",
+        "about": [
+          "Market entry into Switzerland",
+          "International growth for startups",
+          "Baltic startup ecosystem"
+        ]
+      }
     },
     "/worksheets/technology-scouting-brief": {
-      "title": "Technology scouting brief | Dr. Justinas Mišeikis",
-      "description": "Fill in a technology scouting brief online or download it as a PDF: thesis, scope, evidence threshold, shortlist and outreach.",
+      "label": "Technology scouting brief",
+      "title": "Technology scouting brief template | Dr. Justinas Mišeikis",
+      "description": "Free technology scouting brief: thesis, scope, evidence threshold, shortlist and outreach. Fill it in online, private to your browser, or print a PDF.",
       "ogTitle": "Technology scouting brief",
       "ogSubtitle": "DR. JUSTINAS MIŠEIKIS · WORKSHEET",
       "type": "WebPage"
     },
     "/worksheets/market-entry-brief": {
-      "title": "Technology market-entry brief | Dr. Justinas Mišeikis",
-      "description": "Fill in a technology market-entry brief online or as a PDF: market hypothesis, entry route, shortlist, validation, pilot and decision.",
+      "label": "Technology market-entry brief",
+      "title": "Market-entry brief template for tech | Dr. J. Mišeikis",
+      "description": "Free market-entry brief for technology companies: market hypothesis, entry route, partner shortlist, pilot and decision. Fill it in online or as a PDF.",
       "ogTitle": "Technology market-entry brief",
       "ogSubtitle": "DR. JUSTINAS MIŠEIKIS · WORKSHEET",
       "type": "WebPage"
     },
     "/worksheets/ai-workflow-pilot-brief": {
-      "title": "AI workflow pilot brief | Dr. Justinas Mišeikis",
-      "description": "Plan an internal AI pilot online or on a PDF: process, baseline, data, access, human control, test set, acceptance and economics.",
+      "label": "AI workflow pilot brief",
+      "title": "AI workflow pilot brief template | Dr. Justinas Mišeikis",
+      "description": "Free pilot brief for an internal AI workflow: process, baseline, data, access, human control, test cases and acceptance. Fill it in online or as a PDF.",
       "ogTitle": "AI workflow pilot brief",
       "ogSubtitle": "DR. JUSTINAS MIŠEIKIS · WORKSHEET",
       "type": "WebPage"
     },
     "/worksheets/technical-diligence-checklist": {
-      "title": "AI & robotics technical diligence checklist | Dr. Justinas Mišeikis",
-      "description": "Work through AI and robotics technical diligence online or on a PDF: claims and evidence, early-stage and scale-up checks, risks.",
+      "label": "AI & robotics technical diligence checklist",
+      "title": "AI & robotics due diligence checklist | Justinas Mišeikis",
+      "description": "Free technical due diligence checklist for AI and robotics startups: claims, evidence, early-stage and scale-up checks. Fill it in online or as a PDF.",
       "ogTitle": "AI & robotics technical diligence checklist",
       "ogSubtitle": "DR. JUSTINAS MIŠEIKIS · WORKSHEET",
       "type": "WebPage"
     },
     "/privacy": {
+      "label": "Privacy Policy",
       "title": "Privacy Policy | Dr. Justinas Mišeikis",
       "description": "How jmiseikis.com handles personal data: the contact form, content loaded from third parties, service providers and your rights under Swiss and EU law.",
       "ogTitle": "Privacy Policy",
@@ -131,6 +179,7 @@
       "type": "WebPage"
     },
     "/terms": {
+      "label": "Terms of Use",
       "title": "Terms of Use | Dr. Justinas Mišeikis",
       "description": "Terms for using jmiseikis.com: general information only, illustrative examples, third-party information, links, intellectual property, liability and Swiss law.",
       "ogTitle": "Terms of Use",

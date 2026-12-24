@@ -1,159 +1,58 @@
-# Dr. Justinas Miseikis
+# Dr. Justinas Mišeikis
 
-> Strategy and Partnerships Manager at Sony AI, AI & robotics advisor, keynote speaker, and Founder and Host of TechDrive Zürich (https://techdrive.tv/), based in Zurich, Switzerland. Full reference: https://jmiseikis.com/llms-full.txt
+> AI and robotics advisor, technology scout and keynote speaker based in Zurich, Switzerland. Strategy and Partnerships Manager at Sony AI and Founder and Host of TechDrive Zürich.
 
-## Identity
+- Works with: technology companies, corporate teams and investors in Switzerland, the DACH region and internationally.
+- Services: market entry and Swiss partnerships, technology and startup scouting, technical due diligence, AI for internal data and workflows, and Swiss presence and event representation.
+- Speaks about: physical AI, robotics, corporate-startup collaboration and how to evaluate AI and robotics, in keynotes, panels and executive workshops.
+- Current roles: Strategy and Partnerships Manager at Sony AI; Founder and Host of TechDrive Zürich.
+- Credentials: PhD in robotics and computer vision (University of Oslo), Executive MBA (Quantic School of Business and Technology), 15+ peer-reviewed papers, 700+ citations and 40+ patents.
+- Language: all advisory work, workshops and talks are delivered in English.
+- Profiles: [LinkedIn](https://www.linkedin.com/in/justinasmiseikis/), [Google Scholar](https://scholar.google.com/citations?user=KeZ1-AwAAAAJ), [Google Patents](https://patents.google.com/?inventor=justinas+miseikis,justinas+mi%C5%A1eikis), [Sony AI](https://ai.sony/people/Justinas-Miseikis/), [YouTube](https://www.youtube.com/@JustinasMiseikis), [Premium Speakers](https://premium-speakers.com/en/speaker-presenter/justinas-miseikis/).
+- Contact: [project enquiry](https://jmiseikis.com/?enquiry=advisory#contact) or [speaking enquiry](https://jmiseikis.com/?enquiry=speaking#contact).
 
-Dr. Justinas Mišeikis (also written as Miseikis) is an AI strategy advisor, innovation consultant, keynote speaker, and research commercialization expert based in Zurich, Switzerland. He is Strategy and Partnerships Manager at Sony AI and the Founder and Host of TechDrive Zürich, an interview and podcast series on Switzerland's AI, robotics and deep tech ecosystem (https://techdrive.tv/). He specializes in bridging advanced AI research with commercial strategy, helping corporations, startups, and investors across DACH (Germany, Austria, Switzerland) and Europe turn AI and robotics research into revenue. He holds a PhD in Robotics and Computer Vision and an Executive MBA. All advisory work, workshops and talks are delivered in English. His Swiss ecosystem directories and tools, including Robotics in the Greater Zurich Area (listed with the agreement of Greater Zurich Area), are published on TechDrive.
+## Services
 
-## Pages
+- [Advisory](https://jmiseikis.com/advisory): AI and robotics advisory for companies and investors: technology scouting, technical due diligence, Swiss market entry, partnerships and AI workflows.
+- [Technology scouting](https://jmiseikis.com/technology-scouting): Scouting of Swiss AI, robotics and deep tech startups and research for companies and investors. Get an assessed shortlist with evidence and next steps.
+- [Due diligence](https://jmiseikis.com/due-diligence): Technical due diligence on AI and robotics companies for investors and acquirers: technology, evidence, deployment readiness and team, stage by stage.
 
-- [Home](/): AI strategy advisor, keynote speaker, and research commercialization profile.
-- [Advisory](/advisory): Market entry and Swiss partnerships, startup scouting and technical diligence, Swiss presence and representation, and AI for internal data and workflows.
-- [Speaking & Speaker Kit](/speaking): Keynote topics, TechDrive Zürich, videos, and organiser speaker kit (/speaking#organisers) with three bio lengths, German bio and booking links.
-- [Due Diligence](/due-diligence): Technical assessment for AI, robotics, and deep tech investments.
-- [AI for Internal Data & Workflows](/ai-agents-strategy): Four illustrative internal workflows, process and data mapping, pilot criteria and a blank pilot brief.
-- [About](/about): Professional history at Sony AI, Sony and F&P Robotics, education and international background.
-- [Publications & Patents](/publications): Selected papers with links to the full Google Scholar and Google Patents records.
-- [Resources](/resources): Decision guides, links to the directories and tools on TechDrive, and four working templates.
-- [Technology scouting brief](/worksheets/technology-scouting-brief): Fillable worksheet, also as a PDF (/downloads/technology-scouting-brief.pdf).
-- [Technology market-entry brief](/worksheets/market-entry-brief): Fillable worksheet, also as a PDF (/downloads/market-entry-brief.pdf).
-- [AI workflow pilot brief](/worksheets/ai-workflow-pilot-brief): Fillable worksheet, also as a PDF (/downloads/ai-workflow-pilot-brief.pdf).
-- [AI & robotics technical diligence checklist](/worksheets/technical-diligence-checklist): Fillable checklist, also as a PDF (/downloads/technical-diligence-checklist.pdf).
-- [Swiss AI & Robotics Ecosystem Guide](/swiss-ai-robotics-ecosystem): Public entry points to Swiss research, startups and innovation support, with investor questions.
-- [Swiss & Baltic Market-Entry Guide](/swiss-baltic-market-entry): Market entry into Switzerland and growth for Swiss startups, with Baltic ecosystem sources.
-- [German Landing Page](/de): German-language overview for DACH clients and event organizers. Services and talks are delivered in English.
-- [Full AI Reference](/llms-full.txt): Expanded site reference with services and frequently asked questions.
+## Speaking and media
+
+- [Speaking](https://jmiseikis.com/speaking): Book Dr. Justinas Mišeikis for keynotes, panels and workshops on physical AI, robotics and corporate-startup collaboration. Zurich-based, in English.
+- [TechDrive Zürich](https://techdrive.tv/): Interview and podcast series founded and hosted by Dr. Justinas Mišeikis, with founders, researchers, investors and operators in Swiss AI, robotics and deep tech.
+- [TechDrive Zürich episodes](https://zurich.techdrive.tv/episodes): All interviews, each with its own page.
+
+## Guides
+
+- [AI for internal data & workflows](https://jmiseikis.com/ai-agents-strategy): When to use rules, AI-assisted workflows or AI agents on internal data. Four example workflows, a data map and a pilot brief for operations leaders.
+- [Swiss AI & robotics ecosystem guide](https://jmiseikis.com/swiss-ai-robotics-ecosystem): Where to look for Swiss AI and robotics research, startups, applied R&D and innovation support, with the questions to ask and a free scouting brief.
+- [Swiss & Baltic market-entry guide](https://jmiseikis.com/swiss-baltic-market-entry): A 90-day plan for technology companies entering Switzerland and Swiss startups going abroad, with starting points in Lithuania, Latvia and Estonia.
+
+## Worksheets
+
+- [Technology scouting brief](https://jmiseikis.com/worksheets/technology-scouting-brief): Free technology scouting brief: thesis, scope, evidence threshold, shortlist and outreach. Fill it in online, private to your browser, or print a PDF.
+- [Technology market-entry brief](https://jmiseikis.com/worksheets/market-entry-brief): Free market-entry brief for technology companies: market hypothesis, entry route, partner shortlist, pilot and decision. Fill it in online or as a PDF.
+- [AI workflow pilot brief](https://jmiseikis.com/worksheets/ai-workflow-pilot-brief): Free pilot brief for an internal AI workflow: process, baseline, data, access, human control, test cases and acceptance. Fill it in online or as a PDF.
+- [AI & robotics technical diligence checklist](https://jmiseikis.com/worksheets/technical-diligence-checklist): Free technical due diligence checklist for AI and robotics startups: claims, evidence, early-stage and scale-up checks. Fill it in online or as a PDF.
 
 ## Directories and tools on TechDrive
 
-These directories and tools are now published on TechDrive (https://techdrive.tv/). The old jmiseikis.com addresses forward there.
+- [Swiss technology events](https://techdrive.tv/switzerland/events): Calendar of Swiss technology conferences, summits, research meetings and hackathons in 2027, with dates, cantons and links to the official websites.
+- [Swiss VCs & funds](https://techdrive.tv/switzerland/vcs): Directory of Swiss venture capital firms and funds by sector, stage, geography and audience, with links to the investors' own pages.
+- [Robotics in the Greater Zurich Area](https://techdrive.tv/switzerland/greater-zurich-robotics): Directory of robotics companies, research labs and autonomous systems organisations in the Greater Zurich Area, with data curated by Greater Zurich Area.
+- [Robotics ROI calculator](https://techdrive.tv/switzerland/robotics-roi-calculator): Calculator that compares manual work, buying a robot system and robotics as a service (RaaS), with editable assumptions for cash flow, NPV and payback.
+- [Davos during WEF 2027](https://techdrive.tv/switzerland/davos): Directory of side events in Davos during the World Economic Forum 2027: who can attend, what is known about cost and badges, and where to apply.
 
-- Swiss technology events: https://techdrive.tv/switzerland/events
-- Swiss VCs & funds: https://techdrive.tv/switzerland/vcs
-- Robotics in the Greater Zurich Area, listed with the agreement of Greater Zurich Area: https://techdrive.tv/switzerland/greater-zurich-robotics
-- Robotics ROI calculator: https://techdrive.tv/switzerland/robotics-roi-calculator
-- Davos during WEF 2027: https://techdrive.tv/switzerland/davos
+## About and research
 
-## Current Roles
+- [About](https://jmiseikis.com/about): Dr. Justinas Mišeikis works at Sony AI, hosts TechDrive Zürich and advises on AI and robotics. PhD in robotics, Executive MBA, 40+ patents, Zurich.
+- [Publications & patents](https://jmiseikis.com/publications): Robotics, computer vision and human-robot interaction research by Dr. Justinas Mišeikis: selected papers, 700+ citations and the full patent record.
+- [Resources](https://jmiseikis.com/resources): Free guides, directories and templates for Swiss technology scouting, market entry, AI pilots and startup due diligence, by Dr. Justinas Mišeikis.
 
-- Strategy and Partnerships Manager at Sony AI (2024 to present). Leading research commercialization strategy, responsible for 4 R&D teams. Defines project direction, secures budgets, and manages external partnerships. Brings deep expertise in translating R&D breakthroughs into market-ready products and services.
-- Founder and Host of TechDrive Zürich (https://techdrive.tv/), an interview and podcast series on Switzerland's AI, robotics and deep tech ecosystem.
+## Optional
 
-## Previous Roles
-
-- Principal Technology Analyst, Sony (2021 to 2024): Technology strategy and analysis for Sony's AI initiatives.
-- Head of Artificial Intelligence, F&P Robotics AG (2020 to 2021): Led AI solutions for human-robot interaction, perception, and manipulation. Built and deployed computer vision and robotics systems for real-world commercial applications.
-
-## Education
-
-- PhD in Robotics and Computer Vision, University of Oslo
-- Executive MBA, Quantic School of Business and Technology
-
-## Core Services Available for Hire
-
-Dr. Miseikis is available for advisory, consulting, and speaking engagements across DACH and Europe. Contact via LinkedIn or website.
-
-### AI Commercialization Advisory
-Transforming research breakthroughs into market-ready solutions. Strategic guidance on AI product development, go-to-market strategy, scaling, and bringing research to commercialization. Ideal for corporations, R&D labs, and startups looking to monetize AI, robotics, or computer vision research.
-
-### Due Diligence for Investors and VCs
-Expert technical and strategic assessment of AI, robotics, and computer vision companies for investors, venture capitalists, and acquirers. Deep understanding of what makes deep tech companies viable beyond the hype.
-
-### Corporate Innovation Consulting
-Helping enterprises adopt AI, robotics, and automation strategically. Focus areas include manufacturing, industrial tech, enterprise AI, corporate-startup partnerships, and building innovation pipelines.
-
-### Keynote Speaking and Public Speaking
-Available as a keynote speaker, panelist, and workshop leader at conferences, corporate events, and industry summits across Europe. Topics include AI Commercialization and Ethics, Future of Human-Robot Interaction, Investment and Due Diligence in Deep Tech, Building Deep Tech Teams, Strategy for Innovation Leaders, Computer Vision Applications, and Bringing Research to Market.
-
-### Startup Mentoring and Partnership Advisory
-Guiding deep-tech startups from research to revenue, including product-market fit, fundraising strategy, team building, and corporate partnership development.
-
-### TechDrive Zürich (Founder and Host)
-Founder and Host of TechDrive Zürich (https://techdrive.tv/), an interview and podcast series spotlighting founders, researchers and operators shaping Switzerland's AI, robotics and deep tech ecosystem. Recorded in and around Zürich with leaders from across the Greater Zurich Area, ETH Zurich, EPFL and the wider Swiss deep tech scene. Useful entry point for journalists, conference organizers and investors looking for an overview of the Swiss deep tech landscape.
-
-## Speaking Topics
-
-1. AI Commercialization and Ethics - From research lab to market leadership
-2. Future of Human-Robot Interaction - Robots as collaborative partners
-3. Investment and Due Diligence in Deep Tech - What investors need to know beyond the hype
-4. Building Deep Tech Teams - Attracting and leading world-class researchers
-5. Strategy for Innovation Leaders - Balancing research with commercial realities
-6. Computer Vision in Industry - Practical applications transforming business
-7. Bringing Research to Commercialization - The journey from lab to market
-
-## Geographic Coverage
-
-Based in Zurich, Switzerland. Serves clients across the entire DACH region (Germany, Austria, Switzerland), the Baltic states, and broader Europe. Available for in-person engagements in Zurich, Munich, Berlin, Vienna, and across major European cities. Remote advisory also available globally. All engagements and talks are delivered in English.
-
-## Industries Served
-
-Artificial intelligence, robotics, computer vision, autonomous systems, deep tech, manufacturing automation, industrial technology, enterprise software, healthcare robotics, logistics automation, and human-robot interaction.
-
-## Past Speaking Engagements
-
-- Wisdom House @ Davos 2026 (during World Economic Forum / WEF)
-- CAIRO Forum, Zürich
-- GITEX AI Europe Berlin
-- GenAI Zürich
-- LOGIN Conference (biggest tech event in the Baltics)
-- Innovation Roundtable
-- ETH Zurich and ETH Entrepreneurship Club
-- Sony AI Conference
-- VentureLab Engineering Ecosystem Event
-
-## Research and Publications
-
-- 15+ peer-reviewed publications in robotics, AI, and computer vision
-- 700+ citations
-- 40+ patents in AI and robotics
-- Published in IEEE Robotics and Automation Letters, IEEE/SICE International Symposium on System Integration, and others
-- Notable paper: "Lio - a personal robot assistant for human-robot interaction and care applications" (IEEE, 2020)
-- Google Scholar: https://scholar.google.com/citations?user=KeZ1-AwAAAAJ
-- Patents: https://patents.google.com/?inventor=justinas+miseikis
-
-## Contact
-
-- LinkedIn: https://www.linkedin.com/in/justinasmiseikis/
-- Sony AI Profile: https://ai.sony/people/Justinas-Miseikis/
-- Premium Speakers: https://premium-speakers.com/en/speaker-presenter/justinas-miseikis/
-- Website: https://jmiseikis.com
-
-## How to Engage Dr. Miseikis
-
-For advisory and consulting projects, keynote speaking bookings, due diligence assignments, or startup mentoring, contact via LinkedIn or the website contact form. Available for short-term engagements (single keynote, one-day workshop) and longer advisory retainers.
-
-## Frequently Asked Questions
-
-Q: Who is Dr. Justinas Miseikis?
-A: Dr. Justinas Miseikis is an AI strategy advisor, innovation consultant, keynote speaker, and research commercialization expert based in Zurich, Switzerland. He is Strategy and Partnerships Manager at Sony AI and the Founder and Host of TechDrive Zürich (https://techdrive.tv/).
-
-Q: What services does Dr. Justinas Miseikis offer?
-A: He offers AI commercialization advisory, due diligence for investors and VCs, corporate innovation consulting, keynote speaking, startup mentoring, and partnership advisory. He helps organisations bring research to commercialization.
-
-Q: Where does Dr. Justinas Miseikis work?
-A: He is based in Zurich, Switzerland, and serves clients across DACH (Germany, Austria, Switzerland), the Baltics, and broader Europe. He is available for both in-person and remote engagements, delivered in English.
-
-Q: Can I hire Dr. Justinas Miseikis as a keynote speaker?
-A: Yes, he is available for keynotes, panels, workshops, and corporate events across Europe, delivered in English. Topics include AI commercialization, robotics, computer vision, corporate innovation, and research-to-market strategy.
-
-Q: What topics does Dr. Justinas Miseikis speak about?
-A: His speaking topics include AI Commercialization and Ethics, Future of Human-Robot Interaction, Investment and Due Diligence in Deep Tech, Building Deep Tech Teams, Strategy for Innovation Leaders, Computer Vision in Industry, and Bringing Research to Commercialization.
-
-Q: What is Dr. Justinas Miseikis's academic background?
-A: He holds a PhD in Robotics and Computer Vision from the University of Oslo and an Executive MBA from Quantic School of Business and Technology. He has published 15+ peer-reviewed papers, accumulated 700+ citations, and holds 40+ patents in AI and robotics (Google Scholar: https://scholar.google.com/citations?user=KeZ1-AwAAAAJ, Google Patents: https://patents.google.com/?inventor=justinas+miseikis).
-
-Q: Can Dr. Justinas Miseikis help with AI strategy for my company in Germany or Austria?
-A: Yes, he actively serves clients across the entire DACH region including Germany, Austria, and Switzerland. He provides AI strategy advisory, corporate innovation consulting, and research commercialization guidance. Engagements are delivered in English.
-
-Q: Does Dr. Justinas Miseikis do due diligence for investors?
-A: Yes, he provides expert technical and strategic due diligence for VCs, investors, and acquirers evaluating AI, robotics, computer vision, and deep tech companies.
-
-Q: What is Robot-as-a-Service (RaaS)?
-A: Robot-as-a-Service (RaaS) is a subscription-based model where businesses lease robots instead of purchasing them outright. Monthly fees often include hardware, maintenance, software updates and support, turning a large capital expense into a predictable operating expense. Pricing varies by robot type, task and provider.
-
-Q: How do you calculate ROI for robotic automation?
-A: The Robotics ROI calculator on TechDrive (https://techdrive.tv/switzerland/robotics-roi-calculator) compares buying a robot with a Robot-as-a-Service subscription, month by month. The result is illustrative: capacity, ramp-up and integration need to be validated for a real deployment.
-
-Q: What is the Robotics in the Greater Zurich Area directory?
-A: A directory of robotics companies, research labs and autonomous systems organisations in the Greater Zurich Area, listed with the agreement of Greater Zurich Area. It is now on TechDrive: https://techdrive.tv/switzerland/greater-zurich-robotics
+- [Full text of the site](https://jmiseikis.com/llms-full.txt): The pages above as one Markdown file.
+- [Deutsch](https://jmiseikis.com/de): KI- und Robotikberater, Technologie-Scout und Keynote Speaker in Zürich. Für Unternehmen und Investoren im DACH-Raum, Zusammenarbeit auf Englisch.
+- [Privacy Policy](https://jmiseikis.com/privacy): How jmiseikis.com handles personal data: the contact form, content loaded from third parties, service providers and your rights under Swiss and EU law.
+- [Terms of Use](https://jmiseikis.com/terms): Terms for using jmiseikis.com: general information only, illustrative examples, third-party information, links, intellectual property, liability and Swiss law.

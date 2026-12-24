@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type FocusEvent } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { cn } from "@/lib/utils";
-import { CONTACT_PATH, NAV_LINKS, type NavLinkConfig } from "@/lib/site";
+import { NAV_LINKS, headerCta, type NavLinkConfig } from "@/lib/site";
 import Logo from "@/components/site/Logo";
 import ThemeToggle from "@/components/site/ThemeToggle";
 
@@ -62,6 +62,7 @@ const Navigation = () => {
     if (open && next && !event.currentTarget.contains(next)) setOpen(false);
   };
 
+  const cta = headerCta(pathname);
   const isCurrent = (link: NavLinkConfig) => pathname === link.to;
   const inSection = (link: NavLinkConfig) => isCurrent(link) || link.section.includes(pathname);
   const currentState = (link: NavLinkConfig) => (isCurrent(link) ? "page" : inSection(link) ? "true" : undefined);
@@ -95,10 +96,10 @@ const Navigation = () => {
           ))}
           <ThemeToggle />
           <Link
-            to={CONTACT_PATH}
+            to={cta.to}
             className="inline-flex min-h-11 items-center gap-3 border border-primary bg-primary px-4 text-[13px] font-semibold text-primary-foreground transition-colors hover:bg-foreground hover:border-foreground hover:text-background"
           >
-            Discuss a project <span aria-hidden="true">↗</span>
+            {cta.label} <span aria-hidden="true">↗</span>
           </Link>
         </nav>
 
@@ -138,10 +139,10 @@ const Navigation = () => {
             </Link>
           ))}
           <Link
-            to={CONTACT_PATH}
+            to={cta.to}
             className="mt-3 inline-flex min-h-12 items-center justify-between gap-4 border border-primary bg-primary px-5 text-sm font-semibold text-primary-foreground"
           >
-            Discuss a project <span aria-hidden="true">↗</span>
+            {cta.label} <span aria-hidden="true">↗</span>
           </Link>
         </nav>
       </div>
