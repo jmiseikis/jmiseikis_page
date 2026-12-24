@@ -1,6 +1,8 @@
 // Shared site configuration: external records, navigation, footer and contact links.
 // Keep external URLs here so every page links to the same records.
 
+import { movedUrl } from "@/lib/moved";
+
 export const LINKEDIN_URL = "https://www.linkedin.com/in/justinasmiseikis/";
 export const SCHOLAR_URL = "https://scholar.google.com/citations?user=KeZ1-AwAAAAJ";
 export const PATENTS_URL = "https://patents.google.com/?inventor=justinas+miseikis,justinas+mi%C5%A1eikis";
@@ -8,8 +10,6 @@ export const TECHDRIVE_URL = "https://techdrive.tv/";
 export const TECHDRIVE_CHANNEL_URL = "https://www.youtube.com/@TechDriveZurich";
 export const YOUTUBE_CHANNEL_URL = "https://www.youtube.com/@JustinasMiseikis";
 export const PREMIUM_SPEAKERS_URL = "https://premium-speakers.com/en/speaker-presenter/justinas-miseikis/";
-export const GZA_URL = "https://www.greaterzuricharea.com/en";
-export const SWISS_ROBOTICS_STARTUPS_URL = "https://www.swissroboticsstartups.com/";
 export const SWISS_HACK_EVENTS_URL = "https://www.hackevents.net/ch";
 
 export const CONTACT_PATH = "/#contact";
@@ -49,10 +49,6 @@ export const NAV_LINKS: NavLinkConfig[] = [
       "/swiss-ai-robotics-ecosystem",
       "/swiss-baltic-market-entry",
       "/ai-agents-strategy",
-      "/gza-robotics",
-      "/swiss-vcs",
-      "/tech-events",
-      "/raas-calculator",
       "/worksheets/technology-scouting-brief",
       "/worksheets/market-entry-brief",
       "/worksheets/ai-workflow-pilot-brief",
@@ -92,10 +88,10 @@ export const FOOTER_COLUMNS: { title: string; links: FooterLink[] }[] = [
   {
     title: "Directories & tools",
     links: [
-      { label: "Swiss tech events", to: "/tech-events" },
-      { label: "Swiss VCs & funds", to: "/swiss-vcs" },
-      { label: "GZA robotics", to: "/gza-robotics" },
-      { label: "RaaS calculator", to: "/raas-calculator" },
+      { label: "Swiss tech events", to: movedUrl("/tech-events"), external: true },
+      { label: "Swiss VCs & funds", to: movedUrl("/swiss-vcs"), external: true },
+      { label: "GZA robotics", to: movedUrl("/gza-robotics"), external: true },
+      { label: "RaaS calculator", to: movedUrl("/raas-calculator"), external: true },
     ],
   },
 ];

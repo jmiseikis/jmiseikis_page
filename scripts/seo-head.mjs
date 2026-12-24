@@ -61,7 +61,7 @@ export function routeTags(seo, path, { projectId } = {}) {
 }
 
 /** The managed block between the seo markers in index.html, for one route. */
-export function routeHead(seo, path, { projectId, jsonLd = true, indent = "    ", directories } = {}) {
+export function routeHead(seo, path, { projectId, jsonLd = true, indent = "    " } = {}) {
   const tags = routeTags(seo, path, { projectId }).map(([name, attrs]) => {
     const attributes = Object.entries(attrs)
       .map(([key, value]) => `${key}="${escapeAttr(value)}"`)
@@ -71,7 +71,7 @@ export function routeHead(seo, path, { projectId, jsonLd = true, indent = "    "
   const lines = [`<title>${escapeHtml(seo.routes[path].title)}</title>`, ...tags];
   // data-rh lets PageMeta adopt this graph on load and swap it on navigation, like the other tags.
   if (jsonLd) {
-    lines.push(`<script type="application/ld+json" data-rh="true">${scriptJson(structuredData(seo, path, directories))}</script>`);
+    lines.push(`<script type="application/ld+json" data-rh="true">${scriptJson(structuredData(seo, path))}</script>`);
   }
   return [SEO_START, ...lines, SEO_END].map((line) => indent + line).join("\n");
 }

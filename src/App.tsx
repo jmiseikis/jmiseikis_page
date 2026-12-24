@@ -9,6 +9,8 @@ import { lazyRoute } from "@/components/LazyRoute";
 import SiteShell from "@/components/site/SiteShell";
 import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
+import MovedPage from "@/components/site/MovedPage";
+import { MOVED_PAGES } from "@/lib/moved";
 
 // Every page except the home page and the 404 loads on demand, so a visitor downloads the code for the page they
 // open rather than the whole site. The legal pages in particular stay out of the main bundle, so the privacy
@@ -24,11 +26,6 @@ const ResourcesPage = lazy(() => import("./pages/ResourcesPage"));
 const SwissEcosystemGuide = lazy(() => import("./pages/SwissEcosystemGuide"));
 const MarketEntryGuide = lazy(() => import("./pages/MarketEntryGuide"));
 const WorksheetPage = lazy(() => import("./pages/WorksheetPage"));
-const RaasCalculator = lazy(() => import("./pages/RaasCalculator"));
-const TechEvents = lazy(() => import("./pages/TechEvents"));
-const Davos2027 = lazy(() => import("./pages/Davos2027"));
-const SwissVCs = lazy(() => import("./pages/SwissVCs"));
-const GZARobotics = lazy(() => import("./pages/GZARobotics"));
 const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
 const TermsOfUse = lazy(() => import("./pages/TermsOfUse"));
 
@@ -43,12 +40,11 @@ export const SiteApplication = () => (
       <Route path="/advisory" element={lazyRoute("/advisory", <AdvisoryPage />)} />
       <Route path="/speaking" element={lazyRoute("/speaking", <SpeakingPage />)} />
       <Route path="/speaking-examples" element={<Navigate to="/speaking" replace />} />
+      {/* Pages that moved to techdrive.tv (src/content/moved.json) forward to their new address. */}
+      {MOVED_PAGES.map((page) => (
+        <Route key={page.from} path={page.from} element={<MovedPage page={page} />} />
+      ))}
       <Route path="/due-diligence" element={lazyRoute("/due-diligence", <DueDiligencePage />)} />
-      <Route path="/tech-events" element={lazyRoute("/tech-events", <TechEvents />)} />
-      <Route path="/davos-2027" element={lazyRoute("/davos-2027", <Davos2027 />)} />
-      <Route path="/swiss-vcs" element={lazyRoute("/swiss-vcs", <SwissVCs />)} />
-      <Route path="/raas-calculator" element={lazyRoute("/raas-calculator", <RaasCalculator />)} />
-      <Route path="/gza-robotics" element={lazyRoute("/gza-robotics", <GZARobotics />)} />
       <Route path="/ai-agents-strategy" element={lazyRoute("/ai-agents-strategy", <AiAgentsStrategy />)} />
       <Route path="/about" element={lazyRoute("/about", <AboutPage />)} />
       <Route path="/publications" element={lazyRoute("/publications", <PublicationsPage />)} />

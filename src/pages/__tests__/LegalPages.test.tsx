@@ -24,8 +24,8 @@ beforeEach(() => {
 });
 
 describe.each([
-  ["Privacy Policy", PrivacyPolicy, "24 October 2026", "2026-10-24"],
-  ["Terms of Use", TermsOfUse, "24 October 2026", "2026-10-24"],
+  ["Privacy Policy", PrivacyPolicy, "24 December 2026", "2026-12-24"],
+  ["Terms of Use", TermsOfUse, "24 December 2026", "2026-12-24"],
 ])("%s page", (heading, Page, label, iso) => {
   it("renders one H1 and the publication date", () => {
     renderWithProviders(<Page />);
@@ -52,7 +52,7 @@ describe.each([
 describe("Privacy Policy", () => {
   it("names every third party the browser contacts", () => {
     renderWithProviders(<PrivacyPolicy />);
-    for (const service of ["Google Fonts", "Google Sheets", "YouTube image servers", "Cloudflare Turnstile"]) {
+    for (const service of ["Google Fonts", "YouTube image servers", "Cloudflare Turnstile"]) {
       expect(screen.getByText(service)).toBeInTheDocument();
     }
   });

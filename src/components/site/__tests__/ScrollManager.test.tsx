@@ -63,7 +63,7 @@ describe("ScrollManager", () => {
   it("scrolls again when content above the target changes height", () => {
     let top = 2000;
     const el = section("company-list", () => top);
-    renderAt("/gza-robotics#company-list", el);
+    renderAt("/advisory#company-list", el);
     expect(el.scrollIntoView).toHaveBeenCalledTimes(1);
 
     top = 1870;
@@ -93,7 +93,7 @@ describe("ScrollManager", () => {
   it("stops following once the visitor scrolls", () => {
     let top = 2000;
     const el = section("company-list", () => top);
-    renderAt("/gza-robotics#company-list", el);
+    renderAt("/advisory#company-list", el);
     window.dispatchEvent(new Event("wheel"));
     top = 1870;
     act(() => vi.advanceTimersByTime(400));

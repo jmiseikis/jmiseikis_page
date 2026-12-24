@@ -1,5 +1,6 @@
 // Checks the built site in dist/ after `npm run build`: every public route has its own static HTML with the page
-// content, one of each head tag, valid JSON-LD and the right language; plus the 404 page and the retired alias.
+// content, one of each head tag, valid JSON-LD and the right language; plus the 404 page, the retired alias and
+// the forwarding pages for the pages that moved to techdrive.tv.
 // Usage: npm run build && npm run verify:static
 import { readFileSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
@@ -8,6 +9,7 @@ import { fileURLToPath } from "node:url";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const dist = join(root, "dist");
 const seo = JSON.parse(readFileSync(join(root, "src", "content", "seo.json"), "utf8"));
+const moved = JSON.parse(readFileSync(join(root, "src", "content", "moved.json"), "utf8"));
 const problems = [];
 const fail = (path, message) => problems.push(`${path}: ${message}`);
 const count = (html, pattern) => (html.match(pattern) ?? []).length;
@@ -50,27 +52,8 @@ for (const path of Object.keys(seo.routes)) {
     const json = head.match(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/)[1];
     const graph = JSON.parse(json)["@graph"];
     if (!graph.some((node) => node["@id"] === `${seo.site}${path}#webpage`)) fail(path, "JSON-LD has no node for this page");
-    if (path === "/swiss-vcs") {
-      const list = graph.find((node) => node["@type"] === "ItemList");
-      if (!list || !(list.numberOfItems > 0)) fail(path, "JSON-LD is missing a populated ItemList");
-      if (!graph.some((node) => node["@type"] === "Dataset")) fail(path, "JSON-LD is missing Dataset");
-    }
-    if (path === "/tech-events") {
-      if (!graph.some((node) => node["@type"] === "Event")) fail(path, "JSON-LD has no upcoming Event nodes");
-    }
   } catch (error) {
     fail(path, `JSON-LD does not parse (${error.message})`);
-  }
-  if (path === "/tech-events" || path === "/swiss-vcs") {
-    if (/Showing\s*<[^>]*>0<\/[^>]*>\s*of\s*<[^>]*>0<\/[^>]*>/i.test(html) || /Showing 0 of 0/i.test(html)) {
-      fail(path, "directory rendered with 0 of 0 listings");
-    }
-    if (/Failed to load|Loading events\.\.\.|Loading VCs\.\.\./i.test(html)) {
-      fail(path, "directory rendered loading or error state instead of listings");
-    }
-    if (!html.includes('id="__INITIAL_DATA__"')) {
-      fail(path, "missing __INITIAL_DATA__ hydration payload");
-    }
   }
   if (/gmail\.com/.test(html) && !["/privacy", "/terms"].includes(path)) fail(path, "contains the privacy email address");
   if (/lovable\.app|—/.test(head)) fail(path, "stale lovable.app URL or em dash in the head");
@@ -88,6 +71,20 @@ const alias = join(dist, "speaking-examples", "index.html");
 if (!existsSync(alias) || !readFileSync(alias, "utf8").includes(`rel="canonical" href="${seo.site}/speaking"`)) {
   fail("/speaking-examples", "fallback page missing or not pointing at /speaking");
 }
+// Pages that moved to techdrive.tv: a static forwarding page each, indexable, pointing straight at the new address.
+for (const page of moved) {
+  const file = join(dist, page.from.slice(1), "index.html");
+  if (seo.routes[page.from]) fail(page.from, "moved page is still a route in seo.json");
+  if (!existsSync(file)) {
+    fail(page.from, "forwarding page missing");
+    continue;
+  }
+  const html = readFileSync(file, "utf8");
+  if (!html.includes(`<link rel="canonical" href="${page.to}">`)) fail(page.from, "canonical is not the new address");
+  if (!html.includes(`<meta http-equiv="refresh" content="0;url=${page.to}">`)) fail(page.from, "no instant refresh to the new address");
+  if (!html.includes(`<a href="${page.to}">`)) fail(page.from, "no visible link to the new address");
+  if (/noindex/i.test(html)) fail(page.from, "forwarding page must not be noindex");
+}
 const sitemap = readFileSync(join(dist, "sitemap.xml"), "utf8");
 const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
 // Routes kept out of search (robots "noindex") must not be in the sitemap either.
@@ -101,4 +98,4 @@ if (problems.length) {
   console.error(`[verify:static] ${problems.length} problem(s):\n  ${problems.join("\n  ")}`);
   process.exit(1);
 }
-console.log(`[verify:static] ${Object.keys(seo.routes).length} routes, 404 page, alias fallback and sitemap OK`);
+console.log(`[verify:static] ${Object.keys(seo.routes).length} routes, 404 page, alias fallback, ${moved.length} forwarding pages and sitemap OK`);

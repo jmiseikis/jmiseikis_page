@@ -137,7 +137,7 @@ describe("Theme", () => {
   });
 
   // Every page, including the 404 that retired Swiss Tech Pulse URLs now reach, follows the stored choice.
-  it.each(["/advisory", "/raas-calculator", "/resources/swiss-tech-pulse"])(
+  it.each(["/advisory", "/resources", "/resources/swiss-tech-pulse"])(
     "applies a stored dark preference on %s, with the switch shown",
     (path) => {
       localStorage.setItem("jm-theme", "dark");
@@ -154,10 +154,10 @@ describe("Site footer", () => {
     const footer = screen.getByRole("contentinfo");
     const href = (name: string) => within(footer).getByRole("link", { name }).getAttribute("href");
     expect(href("Due diligence")).toBe("/due-diligence");
-    expect(href("Swiss tech events")).toBe("/tech-events");
-    expect(href("Swiss VCs & funds")).toBe("/swiss-vcs");
-    expect(href("GZA robotics")).toBe("/gza-robotics");
-    expect(href("RaaS calculator")).toBe("/raas-calculator");
+    expect(href("Swiss tech events")).toBe("https://techdrive.tv/switzerland/events");
+    expect(href("Swiss VCs & funds")).toBe("https://techdrive.tv/switzerland/vcs");
+    expect(href("GZA robotics")).toBe("https://techdrive.tv/switzerland/greater-zurich-robotics");
+    expect(href("RaaS calculator")).toBe("https://techdrive.tv/switzerland/robotics-roi-calculator");
     expect(href("Internal AI & workflows")).toBe("/ai-agents-strategy");
     expect(href("Resource hub")).toBe("/resources");
     expect(href("Publications & patents")).toBe("/publications");

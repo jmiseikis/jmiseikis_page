@@ -4,6 +4,7 @@ import PageMeta from "@/components/site/PageMeta";
 import Portrait from "@/components/site/Portrait";
 import { Actions, ButtonLink, Eyebrow, SectionHead, ServiceRow, TextLink } from "@/components/site/primitives";
 import { SERVICES, SIGNATURE_TOPICS } from "@/content/services";
+import { movedUrl } from "@/lib/moved";
 import { contactPath } from "@/lib/site";
 
 // Professional experience labels, not client logos or endorsements.
@@ -43,17 +44,17 @@ const RESOURCE_TEASERS = [
   {
     title: "Robotics in the Greater Zurich Area",
     text: "Explore robotics companies, research groups and autonomous systems activity.",
-    href: "/gza-robotics",
+    href: movedUrl("/gza-robotics"),
   },
   {
     title: "Swiss technology events",
     text: "Find conferences and ecosystem events relevant to your interests.",
-    href: "/tech-events",
+    href: movedUrl("/tech-events"),
   },
   {
     title: "Swiss VCs and funds",
     text: "Explore investors and the areas they focus on.",
-    href: "/swiss-vcs",
+    href: movedUrl("/swiss-vcs"),
   },
 ];
 

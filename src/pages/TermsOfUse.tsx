@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import LegalPageLayout, { LegalSection } from "@/components/LegalPageLayout";
 
 // Publication date of this version. Update it whenever the terms change.
-const LAST_UPDATED = { iso: "2026-10-24", label: "24 October 2026" };
+const LAST_UPDATED = { iso: "2026-12-24", label: "24 December 2026" };
 
 const TermsOfUse = () => (
   <LegalPageLayout
@@ -17,9 +17,9 @@ const TermsOfUse = () => (
 
     <LegalSection title="Information only">
       <p>
-        The content on this website, including guides, articles, directories, worksheets and the RaaS ROI calculator,
-        is general information. It is not professional, financial, investment, legal or tax advice, and it is no
-        substitute for advice on your specific situation.
+        The content on this website, including guides, articles and worksheets, is general information. It is not
+        professional, financial, investment, legal or tax advice, and it is no substitute for advice on your specific
+        situation.
       </p>
       <p>
         Advisory, due diligence, speaking and other services are provided only under a separate written agreement.
@@ -27,28 +27,26 @@ const TermsOfUse = () => (
       </p>
     </LegalSection>
 
-    <LegalSection title="Calculator and illustrative examples">
+    <LegalSection title="Illustrative examples">
       <p>
-        The RaaS ROI calculator and any worked examples are illustrative models built on the inputs you enter and on the
-        model's assumptions. Results are not forecasts, guarantees or recommendations, and currency symbols are labels
-        only: amounts are not converted between currencies. Check any result against your own data before making a
-        decision.
+        Worked examples on this website are illustrative. They are not forecasts, guarantees or recommendations. Check
+        any result against your own data before making a decision.
       </p>
     </LegalSection>
 
-    <LegalSection title="Directories and third-party information">
+    <LegalSection title="Third-party information">
       <p>
-        The robotics, investor and events directories bring together information from public sources and from other
-        organisations, credited where shown. Listings change and may be incomplete or out of date. A listing is not an
-        endorsement, recommendation or partnership, and fund figures are estimates that have not been independently
-        verified. Confirm details with the organisation concerned.
+        Guides and worksheets refer to organisations and public sources, credited where shown. That information changes
+        and may be incomplete or out of date. A mention is not an endorsement, recommendation or partnership. Confirm
+        details with the organisation concerned. The directories and the robotics ROI calculator are now published on
+        TechDrive (techdrive.tv); this website only links to them.
       </p>
     </LegalSection>
 
     <LegalSection title="Links to other websites">
       <p>
-        The website links to external sites such as YouTube, LinkedIn, Google Scholar and organisations in the
-        directories. I am not responsible for their content, availability or privacy practices.
+        The website links to external sites such as YouTube, LinkedIn, Google Scholar, TechDrive and organisations
+        named in the guides. I am not responsible for their content, availability or privacy practices.
       </p>
     </LegalSection>
 

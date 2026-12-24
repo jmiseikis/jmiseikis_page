@@ -98,30 +98,6 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://jmiseikis.com/gza-robotics</loc>
-    <lastmod>2026-10-24</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://jmiseikis.com/swiss-vcs</loc>
-    <lastmod>2026-11-26</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://jmiseikis.com/tech-events</loc>
-    <lastmod>2026-11-26</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://jmiseikis.com/raas-calculator</loc>
-    <lastmod>2026-10-24</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
     <loc>https://jmiseikis.com/privacy</loc>
     <lastmod>2026-10-24</lastmod>
     <changefreq>yearly</changefreq>

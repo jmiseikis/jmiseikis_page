@@ -1,18 +1,6 @@
 import { createRoot, hydrateRoot } from "react-dom/client";
-import App, { queryClient } from "./App.tsx";
+import App from "./App.tsx";
 import "./index.css";
-
-// Seed React Query with prerendered directory data (updatedAt: 0 so the browser still refreshes live).
-const initialDataEl = document.getElementById("__INITIAL_DATA__");
-if (initialDataEl?.textContent) {
-  try {
-    const initialData = JSON.parse(initialDataEl.textContent) as { events?: unknown; vcs?: unknown };
-    if (initialData.events) queryClient.setQueryData(["sheet", "events"], initialData.events, { updatedAt: 0 });
-    if (initialData.vcs) queryClient.setQueryData(["sheet", "vcs"], initialData.vcs, { updatedAt: 0 });
-  } catch {
-    // Ignore malformed payload; React Query will fetch live.
-  }
-}
 
 // Built pages arrive with their content already rendered (scripts/prerender-meta.mjs); hydrate it in place rather
 // than replacing it. The host serves the home page's file for unknown URLs, so only hydrate when the rendered route

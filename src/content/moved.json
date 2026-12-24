@@ -1,0 +1,27 @@
+[
+  {
+    "from": "/tech-events",
+    "to": "https://techdrive.tv/switzerland/events",
+    "title": "Swiss technology events"
+  },
+  {
+    "from": "/swiss-vcs",
+    "to": "https://techdrive.tv/switzerland/vcs",
+    "title": "Swiss VCs & funds"
+  },
+  {
+    "from": "/gza-robotics",
+    "to": "https://techdrive.tv/switzerland/greater-zurich-robotics",
+    "title": "Robotics in the Greater Zurich Area"
+  },
+  {
+    "from": "/raas-calculator",
+    "to": "https://techdrive.tv/switzerland/robotics-roi-calculator",
+    "title": "Robotics ROI calculator"
+  },
+  {
+    "from": "/davos-2027",
+    "to": "https://techdrive.tv/switzerland/davos",
+    "title": "Davos during WEF 2027"
+  }
+]

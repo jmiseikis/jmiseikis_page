@@ -12,17 +12,6 @@ const TECHDRIVE_URL = identity.podcastUrl;
 const YOUTUBE_CHANNEL_URL = "https://www.youtube.com/@JustinasMiseikis";
 const PREMIUM_SPEAKERS_URL = "https://premium-speakers.com/en/speaker-presenter/justinas-miseikis/";
 const SONY_AI_PROFILE_URL = identity.sonyAiProfileUrl;
-const GZA_URL = "https://www.greaterzuricharea.com/en";
-
-const isHttpUrl = (value) => typeof value === "string" && /^https?:\/\//i.test(value.trim());
-
-const zurichToday = (now = new Date()) =>
-  new Intl.DateTimeFormat("en-CA", {
-    timeZone: "Europe/Zurich",
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-  }).format(now);
 
 /** The four offers on /advisory, by anchor. */
 export const ADVISORY_SERVICES = [
@@ -138,88 +127,6 @@ const EXTRAS = {
   "/due-diligence": ({ ids, url, route }) => [
     service(ids, url, { id: "service", name: "AI & robotics due diligence", description: route.description }),
   ],
-  "/raas-calculator": ({ ids, url, route }) => [
-    {
-      "@type": "SoftwareApplication",
-      "@id": `${url}#calculator`,
-      name: "RaaS ROI calculator",
-      applicationCategory: "BusinessApplication",
-      operatingSystem: "Web",
-      url,
-      description: route.description,
-      isAccessibleForFree: true,
-      author: { "@id": ids.person },
-    },
-  ],
-  "/gza-robotics": ({ ids, url }) => [
-    {
-      "@type": "Dataset",
-      "@id": `${url}#dataset`,
-      name: "Robotics in the Greater Zurich Area",
-      description:
-        "Directory of robotics companies, autonomous systems startups, university research labs and technology organisations in the Greater Zurich Area of Switzerland, listed with the agreement of Greater Zurich Area (GZA).",
-      url,
-      creator: { "@type": "Organization", name: "Greater Zurich Area", url: GZA_URL },
-      publisher: { "@id": ids.person },
-      spatialCoverage: { "@type": "Place", name: "Greater Zurich Area, Switzerland" },
-      isAccessibleForFree: true,
-    },
-  ],
-  "/swiss-vcs": ({ ids, url, directories }) => {
-    const nodes = [
-      {
-        "@type": "Dataset",
-        "@id": `${url}#dataset`,
-        name: "Swiss VCs and funds",
-        description:
-          "Directory of Swiss venture capital firms and funds by sector, investment round, target geography and audience, with links to each firm's own information.",
-        url,
-        creator: { "@id": ids.person },
-        spatialCoverage: { "@type": "Country", name: "Switzerland" },
-        isAccessibleForFree: true,
-      },
-    ];
-    const vcs = Array.isArray(directories?.vcs) ? directories.vcs : [];
-    if (vcs.length > 0) {
-      nodes.push({
-        "@type": "ItemList",
-        "@id": `${url}#list`,
-        name: "Swiss VCs and funds",
-        numberOfItems: vcs.length,
-        itemListElement: vcs.map((vc, index) => ({
-          "@type": "ListItem",
-          position: index + 1,
-          item: {
-            "@type": "Organization",
-            name: vc.name,
-            ...(vc.description && { description: vc.description }),
-            ...(isHttpUrl(vc.officialUrl) && { url: vc.officialUrl.trim() }),
-          },
-        })),
-      });
-    }
-    return nodes;
-  },
-  "/tech-events": ({ url, directories }) => {
-    const allEvents = Array.isArray(directories?.events?.events) ? directories.events.events : [];
-    if (!allEvents.length) return [];
-    const today = zurichToday();
-    const upcoming = allEvents.filter((event) => {
-      const end = event.finishDate || event.startDate;
-      return !end || end >= today;
-    });
-    if (!upcoming.length) return [];
-    return upcoming.map((event, index) => ({
-      "@type": "Event",
-      "@id": `${url}#event-${index + 1}`,
-      name: event.name,
-      ...(event.startDate && { startDate: event.startDate }),
-      ...(event.finishDate && { endDate: event.finishDate }),
-      ...(event.location && { location: { "@type": "Place", name: event.location } }),
-      ...(event.description && { description: event.description }),
-      ...(isHttpUrl(event.officialUrl) && { url: event.officialUrl.trim() }),
-    }));
-  },
 };
 
 /** Where each page sits in the site, for its breadcrumb trail. Pages not listed sit directly under the home page. */
@@ -228,10 +135,6 @@ const PARENTS = {
   "/ai-agents-strategy": "/resources",
   "/swiss-ai-robotics-ecosystem": "/resources",
   "/swiss-baltic-market-entry": "/resources",
-  "/gza-robotics": "/resources",
-  "/swiss-vcs": "/resources",
-  "/tech-events": "/resources",
-  "/raas-calculator": "/resources",
   "/worksheets/technology-scouting-brief": "/resources",
   "/worksheets/market-entry-brief": "/resources",
   "/worksheets/ai-workflow-pilot-brief": "/resources",
@@ -255,7 +158,7 @@ const breadcrumbs = (seo, path) => {
 };
 
 /** The JSON-LD object for one route of src/content/seo.json. */
-export function structuredData(seo, path, directories = {}) {
+export function structuredData(seo, path) {
   const route = seo.routes[path];
   if (!route) throw new Error(`No SEO entry for ${path}`);
   const site = seo.site;
@@ -314,6 +217,6 @@ export function structuredData(seo, path, directories = {}) {
       })),
     });
   }
-  graph.push(...(EXTRAS[path]?.({ ids, url, route, directories }) ?? []));
+  graph.push(...(EXTRAS[path]?.({ ids, url, route }) ?? []));
   return { "@context": "https://schema.org", "@graph": graph };
 }

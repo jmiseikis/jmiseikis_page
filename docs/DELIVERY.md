@@ -1,6 +1,6 @@
 # How the site is delivered
 
-Last updated 26 October 2026. Describes what the build produces, what has been verified and what still needs a
+Last updated 24 December 2026. Describes what the build produces, what has been verified and what still needs a
 check in the Lovable or search accounts. Update it when the build or hosting changes.
 
 ## What the build produces
@@ -14,12 +14,11 @@ check in the Lovable or search accounts. Update it when the build or hosting cha
    `/de`), JSON-LD, the route's stylesheet and **the rendered page itself** (heading, text, links, worksheet
    questions, calculator method). The browser hydrates that HTML instead of replacing it (`src/main.tsx`).
 
-It also writes `dist/404.html` (noindex) and `dist/speaking-examples/index.html` (a canonical and meta refresh to
-`/speaking`). `npm run verify:static` checks all of this after a build.
+It also writes `dist/404.html` (noindex), `dist/speaking-examples/index.html` (a canonical and meta refresh to
+`/speaking`) and a forwarding page for each page that moved to techdrive.tv (see below). `npm run verify:static`
+checks all of this after a build.
 
-Not rendered at build time: directory records (`/tech-events`, `/swiss-vcs`, `/gza-robotics` load them from
-Google Sheets in the browser; the static HTML has their heading and description) and the live YouTube feed on
-`/speaking` (the static HTML shows the curated catalogue).
+Not rendered at build time: the live YouTube feed on `/speaking` (the static HTML shows the curated catalogue).
 
 ## Three ways the site is read
 
@@ -61,8 +60,8 @@ After merging to `main` (Lovable's sync branch) and publishing in Lovable:
 2. View source on `/de`: `<html lang="de">`, German page text, one canonical.
 3. Navigate in the browser from the home page to Advisory and inspect `script[type="application/ld+json"]`: one
    script, describing Advisory (Service nodes, no PodcastSeries).
-4. Search Console: URL Inspection on `/`, `/advisory`, `/de`, a worksheet and `/raas-calculator`; compare the
-   rendered HTML with the page.
+4. Search Console: URL Inspection on `/`, `/advisory`, `/de` and a worksheet; compare the rendered HTML with the
+   page.
 5. `curl -sI https://jmiseikis.com/no-such-page`: note the status (see host tasks above).
 
 ## Page weight (measured 26 October 2026)
@@ -81,11 +80,19 @@ Local production build, served by `vite preview`, Chromium at 390px, bytes downl
 robotics map (2.3 MB PDF) used to be embedded on page load; it now loads only when a visitor asks for the preview,
 with a download link beside it.
 
-## TechDrive move (prepared, disabled)
+## Pages moved to TechDrive
 
-`docs/techdrive-migration.json` holds the planned exact-page moves of `/swiss-vcs` and `/tech-events` to
-`zurich.techdrive.tv`, with `enabled: false`. Both destinations returned 404 on 25 October and could not be
-rechecked on 26 October from the build environment. Keep the current pages until the destinations have the full
-tools, their own canonicals, attribution and maintained data; then release the redirects, internal links,
-sitemaps, structured data and `llms.txt` entries together. `/resources`, the two guides and `/raas-calculator`
-stay on jmiseikis.com. No whole-domain change of address.
+The events and VC directories, the Greater Zurich robotics directory, the robotics ROI calculator and the Davos
+directory now live on techdrive.tv. `src/content/moved.json` lists each old path with its new address; the links,
+the forwarding and the checks all read that file.
+
+- Lovable hosting has no per-page redirect rules, so the build writes `dist/<old path>/index.html` for each entry:
+  a canonical to the new address, an instant meta refresh and a visible link. It is deliberately not noindex:
+  Google treats an instant meta refresh as a permanent redirect, and noindex would only block the page.
+- The app forwards the same paths with `window.location.replace` (`src/components/site/MovedPage.tsx`), which
+  covers old `/#/tech-events` style links that `index.html` turns into clean paths without loading a new page.
+- `/gza-robotics-map.pdf` and the other files in `public/` stay, so old links to them keep working.
+- `src/lib/sheets.ts` stays: the site's MCP tools for events and VCs still read the Google Sheets with it.
+
+After publishing, check each old address on the live site, with and without a trailing slash:
+`curl -s https://jmiseikis.com/tech-events | grep -o 'http-equiv="refresh"[^>]*'` should show the new address.

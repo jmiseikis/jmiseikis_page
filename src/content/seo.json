@@ -123,44 +123,6 @@
       "ogSubtitle": "DR. JUSTINAS MIŠEIKIS · WORKSHEET",
       "type": "WebPage"
     },
-    "/gza-robotics": {
-      "title": "Robotics in the Greater Zurich Area | Dr. Justinas Mišeikis",
-      "description": "Explore robotics companies, research labs and autonomous systems organisations in the Greater Zurich Area, with data curated by GZA.",
-      "ogTitle": "Robotics in the Greater Zurich Area",
-      "ogSubtitle": "DIRECTORY · 150+ COMPANIES",
-      "type": "CollectionPage"
-    },
-    "/swiss-vcs": {
-      "title": "Swiss VCs & funds | Dr. Justinas Mišeikis",
-      "description": "Explore Swiss investors by sector, stage, geography and audience, with links to original investment-firm information.",
-      "ogTitle": "Swiss VCs & Funds Directory",
-      "ogSubtitle": "66+ FIRMS · SORTED BY SECTOR & STAGE",
-      "ogImage": "/og-swiss-vcs.png",
-      "type": "CollectionPage"
-    },
-    "/tech-events": {
-      "title": "Swiss technology events | Dr. Justinas Mišeikis",
-      "description": "Explore technology conferences, summits and ecosystem events in Switzerland, with date, topic, location and scope filters.",
-      "ogTitle": "Tech Events Switzerland 2026",
-      "ogSubtitle": "AI · ROBOTICS · DEEP TECH · STARTUPS",
-      "type": "CollectionPage"
-    },
-    "/davos-2027": {
-      "title": "Davos Events During WEF 2027 | Audience, Cost & Access | Justinas Mišeikis",
-      "description": "Attendee applications in Davos during WEF 2027: audience requirements, cost and badge status, and official registration links, from a live public sheet.",
-      "ogTitle": "Davos Events During WEF 2027",
-      "ogSubtitle": "AUDIENCE · COST · ACCESS",
-      "type": "CollectionPage",
-      "robots": "noindex, nofollow"
-    },
-    "/raas-calculator": {
-      "title": "Robotics ROI Calculator: Buy vs RaaS | Justinas Mišeikis",
-      "description": "Compare manual work, buying a robot system and RaaS. Model paid hours avoided, deployment ramp, cash flow, NPV and payback with editable assumptions.",
-      "ogTitle": "Robotics cost & ROI calculator",
-      "ogSubtitle": "MANUAL · BUY · RAAS",
-      "ogImage": "/og-raas-calculator.png",
-      "type": "WebPage"
-    },
     "/privacy": {
       "title": "Privacy Policy | Dr. Justinas Mišeikis",
       "description": "How jmiseikis.com handles personal data: the contact form, content loaded from third parties, service providers and your rights under Swiss and EU law.",
@@ -170,7 +132,7 @@
     },
     "/terms": {
       "title": "Terms of Use | Dr. Justinas Mišeikis",
-      "description": "Terms for using jmiseikis.com: general information only, the RaaS ROI calculator, directories, external links, intellectual property, liability and Swiss law.",
+      "description": "Terms for using jmiseikis.com: general information only, illustrative examples, third-party information, links, intellectual property, liability and Swiss law.",
       "ogTitle": "Terms of Use",
       "ogSubtitle": "DR. JUSTINAS MIŠEIKIS · LEGAL",
       "type": "WebPage"

@@ -25,42 +25,15 @@
 - Formats: Keynotes, panels and moderation, executive workshops (delivered in English; fees on request).
 - Selected stages: Wisdom House @ Davos 2026 (independently organised during WEF week), CAIRO Forum (Zurich), GITEX AI Europe Berlin, GenAI Zürich, LOGIN Conference (Lithuania), Innovation Roundtable, ETH Zürich & ETH Entrepreneurship Club, Sony AI Conference, VentureLab Engineering Ecosystem Event.
 
-## Swiss Tech Events Directory Summary
+## Directories and tools on TechDrive
 
-- URL: https://jmiseikis.com/tech-events
-- Total curated events: 51 (3 upcoming as of 2026-11-26)
-- Upcoming highlights:
-  - Open-i / Swiss Tech Award (2026-11-26, Zurich, ZH) - https://open-i.swiss/
-  - Product Management Festival 2026 (2026-11-27, Zurich, ZH) - https://productmanagementfestival.com/
-  - Databricks Data + AI World Tour Zurich 2026 (2026-12-01, Zurich, ZH) - https://dataaisummit.databricks.com/flow/db/wt26zrh/reg/page/landing
+These directories and tools are now published on TechDrive (https://techdrive.tv/). The old jmiseikis.com addresses forward there.
 
-## Swiss VCs & Funds Directory Summary
-
-- URL: https://jmiseikis.com/swiss-vcs
-- Total firms listed: 114
-- Most common sectors: AI & Software (62), Health & Life Sciences (56), DeepTech (38), FinTech (36), Robotics & Industry (29), Climate & Energy (25), Consumer & Marketplaces (16), Cybersecurity (16)
-- Sample firms:
-  - Index Ventures (AI & Software, DeepTech, FinTech, Consumer & Marketplaces | Seed, Series A, Series B, Series C+, Growth) - https://www.indexventures.com
-  - Lakestar (DeepTech, Health & Life Sciences, FinTech, Consumer & Marketplaces | Pre-seed, Seed, Series A, Series B, Series C+) - https://www.lakestar.com/
-  - Sequoia Capital (AI & Software, Health & Life Sciences, FinTech, Consumer & Marketplaces, Cybersecurity | Pre-seed, Seed, Series A, Series B, Growth) - https://sequoiacap.com/
-  - General Catalyst (AI & Software, Robotics & Industry, Climate & Energy, Health & Life Sciences, FinTech | Seed, Series A, Series B, Growth) - https://www.generalcatalyst.com/
-  - Swisscom Ventures (AI & Software, DeepTech, FinTech, Cybersecurity | Seed, Series A, Series B, Series C+) - https://ventures.swisscom.com
-  - Redalpine (AI & Software, DeepTech, Health & Life Sciences | Seed, Series A, Series B, Series C+, Growth) - https://www.redalpine.com/
-  - b2venture (AI & Software, Climate & Energy, Health & Life Sciences, FinTech, Consumer & Marketplaces | Pre-seed, Seed, Series A) - https://b2venture.vc
-  - GV (Google Ventures) (AI & Software, DeepTech, Health & Life Sciences, Consumer & Marketplaces, Cybersecurity | Seed, Series A, Series B, Growth) - https://www.gv.com/
-  - Bessemer Venture Partners (AI & Software, DeepTech, Robotics & Industry, Health & Life Sciences, FinTech, Consumer & Marketplaces, Cybersecurity | Seed, Series A, Series B, Growth) - https://www.bvp.com/
-  - Balderton Capital (AI & Software, Health & Life Sciences, FinTech, Consumer & Marketplaces, Mobility & Logistics | Seed, Series A, Series B, Growth) - https://www.balderton.com/
-  - Atomico (AI & Software, DeepTech, Health & Life Sciences, FinTech, Consumer & Marketplaces, Cybersecurity | Seed, Series A, Series B, Growth) - https://atomico.com/
-  - Roche Venture Fund (Health & Life Sciences | Series A) - https://www.roche.com/venturefund
-  - Novartis Venture Fund (Health & Life Sciences | Early Stage, Growth) - https://www.nvfund.com/
-  - HBM Partners Ltd. (Health & Life Sciences | Early Stage, Growth, Buyout) - https://www.hbmpartners.com/
-  - Versant Ventures (Health & Life Sciences | Seed, Series A, Growth) - https://www.versantventures.com/
-
-## Ecosystem Resources
-
-- Robotics in the Greater Zurich Area (https://jmiseikis.com/gza-robotics): 150+ robotics companies and research labs, listed with the agreement of Greater Zurich Area.
-- Swiss Robotics Startups (https://www.swissroboticsstartups.com/): 100+ Swiss robotics startups, curated by Swisscom Ventures.
-- RaaS ROI Calculator (https://jmiseikis.com/raas-calculator): Interactive Robot-as-a-Service cost and ROI model.
+- Swiss technology events: https://techdrive.tv/switzerland/events
+- Swiss VCs & funds: https://techdrive.tv/switzerland/vcs
+- Robotics in the Greater Zurich Area: https://techdrive.tv/switzerland/greater-zurich-robotics
+- Robotics ROI calculator: https://techdrive.tv/switzerland/robotics-roi-calculator
+- Davos during WEF 2027: https://techdrive.tv/switzerland/davos
 
 ## Frequently Asked Questions
 
@@ -83,24 +56,4 @@ A: Signature keynote topics cover physical AI from demonstration to deployment, 
 
 Q: How do event organisers book Dr. Justinas Mišeikis?
 A: Event organisers can enquire directly via the contact form on jmiseikis.com with the event date, audience and format, or book through Premium Speakers. Speaking fees are provided on request depending on format, location and preparation.
-
-### /tech-events
-Q: Where can I find AI events in Zurich this month?
-A: Use the Canton filter set to ZH and the Date Range picker on this page to view upcoming AI, robotics and startup conferences, summits and meetups in Zurich this month. Each listing includes dates, location, official registration links and one-click calendar export.
-
-Q: How often is the Swiss tech events calendar updated?
-A: The directory loads live from a curated public spreadsheet and is also baked into the page at build time, so newly added Swiss AI, robotics, startup and VC events appear automatically.
-
-Q: How do I filter Swiss tech events by canton, topic or date?
-A: You can search by keyword or filter by category (Industry, Startup, Research), event size, Swiss canton, local or international scope, and custom start and end dates, as well as toggle past events on or off.
-
-### /swiss-vcs
-Q: How can founders find Swiss seed VCs?
-A: Filter the Swiss VCs and Funds directory by Stage (Pre-seed or Seed) and Sector (such as AI, DeepTech, Robotics, SaaS or Health/Bio) to build a targeted shortlist. Each firm includes its investment focus, target geography and direct links to its website, Crunchbase, PitchBook and LinkedIn.
-
-Q: Are the Swiss VCs in this directory sector-focused?
-A: Yes. Each firm is tagged with its active sectors (including DeepTech, AI, Robotics, FinTech, Health/Bio, Climate and SaaS), investment stages and B2B/B2C focus so founders and co-investors can filter directly by thesis.
-
-Q: How often is the Swiss VCs directory updated?
-A: The directory is maintained in a live public spreadsheet and refreshed in the browser on every visit, with the latest snapshot pre-rendered into the page for fast loading and search visibility.
 

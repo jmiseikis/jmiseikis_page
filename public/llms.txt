@@ -1,10 +1,10 @@
 # Dr. Justinas Miseikis
 
-> Strategy and Partnerships Manager at Sony AI, AI & robotics advisor, keynote speaker, and Founder and Host of TechDrive Zürich (https://techdrive.tv/), based in Zurich, Switzerland. Full reference with live directory summaries: https://jmiseikis.com/llms-full.txt
+> Strategy and Partnerships Manager at Sony AI, AI & robotics advisor, keynote speaker, and Founder and Host of TechDrive Zürich (https://techdrive.tv/), based in Zurich, Switzerland. Full reference: https://jmiseikis.com/llms-full.txt
 
 ## Identity
 
-Dr. Justinas Mišeikis (also written as Miseikis) is an AI strategy advisor, innovation consultant, keynote speaker, and research commercialization expert based in Zurich, Switzerland. He is Strategy and Partnerships Manager at Sony AI and the Founder and Host of TechDrive Zürich, an interview and podcast series on Switzerland's AI, robotics and deep tech ecosystem (https://techdrive.tv/). He specializes in bridging advanced AI research with commercial strategy, helping corporations, startups, and investors across DACH (Germany, Austria, Switzerland) and Europe turn AI and robotics research into revenue. He holds a PhD in Robotics and Computer Vision and an Executive MBA. All advisory work, workshops and talks are delivered in English. He shares Robotics in the Greater Zurich Area (150+ companies), listed with the agreement of Greater Zurich Area, and Swiss Robotics Startups (100+ startups), curated by Swisscom Ventures.
+Dr. Justinas Mišeikis (also written as Miseikis) is an AI strategy advisor, innovation consultant, keynote speaker, and research commercialization expert based in Zurich, Switzerland. He is Strategy and Partnerships Manager at Sony AI and the Founder and Host of TechDrive Zürich, an interview and podcast series on Switzerland's AI, robotics and deep tech ecosystem (https://techdrive.tv/). He specializes in bridging advanced AI research with commercial strategy, helping corporations, startups, and investors across DACH (Germany, Austria, Switzerland) and Europe turn AI and robotics research into revenue. He holds a PhD in Robotics and Computer Vision and an Executive MBA. All advisory work, workshops and talks are delivered in English. His Swiss ecosystem directories and tools, including Robotics in the Greater Zurich Area (listed with the agreement of Greater Zurich Area), are published on TechDrive.
 
 ## Pages
 
@@ -12,14 +12,10 @@ Dr. Justinas Mišeikis (also written as Miseikis) is an AI strategy advisor, inn
 - [Advisory](/advisory): Market entry and Swiss partnerships, startup scouting and technical diligence, Swiss presence and representation, and AI for internal data and workflows.
 - [Speaking & Speaker Kit](/speaking): Keynote topics, TechDrive Zürich, videos, and organiser speaker kit (/speaking#organisers) with three bio lengths, German bio and booking links.
 - [Due Diligence](/due-diligence): Technical assessment for AI, robotics, and deep tech investments.
-- [Tech Events Switzerland](/tech-events): Filterable Swiss calendar for AI, robotics, startup, and VC events.
-- [Swiss VCs Directory](/swiss-vcs): Directory of Swiss venture capital firms and startup investors.
-- [RaaS ROI Calculator](/raas-calculator): Interactive Robot-as-a-Service cost and ROI model.
-- [GZA Robotics Directory](/gza-robotics): Robotics companies, startups, and labs in Greater Zurich.
 - [AI for Internal Data & Workflows](/ai-agents-strategy): Four illustrative internal workflows, process and data mapping, pilot criteria and a blank pilot brief.
 - [About](/about): Professional history at Sony AI, Sony and F&P Robotics, education and international background.
 - [Publications & Patents](/publications): Selected papers with links to the full Google Scholar and Google Patents records.
-- [Resources](/resources): Decision guides, directories, tools and four working templates.
+- [Resources](/resources): Decision guides, links to the directories and tools on TechDrive, and four working templates.
 - [Technology scouting brief](/worksheets/technology-scouting-brief): Fillable worksheet, also as a PDF (/downloads/technology-scouting-brief.pdf).
 - [Technology market-entry brief](/worksheets/market-entry-brief): Fillable worksheet, also as a PDF (/downloads/market-entry-brief.pdf).
 - [AI workflow pilot brief](/worksheets/ai-workflow-pilot-brief): Fillable worksheet, also as a PDF (/downloads/ai-workflow-pilot-brief.pdf).
@@ -27,7 +23,17 @@ Dr. Justinas Mišeikis (also written as Miseikis) is an AI strategy advisor, inn
 - [Swiss AI & Robotics Ecosystem Guide](/swiss-ai-robotics-ecosystem): Public entry points to Swiss research, startups and innovation support, with investor questions.
 - [Swiss & Baltic Market-Entry Guide](/swiss-baltic-market-entry): Market entry into Switzerland and growth for Swiss startups, with Baltic ecosystem sources.
 - [German Landing Page](/de): German-language overview for DACH clients and event organizers. Services and talks are delivered in English.
-- [Full AI Reference](/llms-full.txt): Expanded site reference including live summaries of the Swiss Tech Events and Swiss VCs directories.
+- [Full AI Reference](/llms-full.txt): Expanded site reference with services and frequently asked questions.
+
+## Directories and tools on TechDrive
+
+These directories and tools are now published on TechDrive (https://techdrive.tv/). The old jmiseikis.com addresses forward there.
+
+- Swiss technology events: https://techdrive.tv/switzerland/events
+- Swiss VCs & funds: https://techdrive.tv/switzerland/vcs
+- Robotics in the Greater Zurich Area, listed with the agreement of Greater Zurich Area: https://techdrive.tv/switzerland/greater-zurich-robotics
+- Robotics ROI calculator: https://techdrive.tv/switzerland/robotics-roi-calculator
+- Davos during WEF 2027: https://techdrive.tv/switzerland/davos
 
 ## Current Roles
 
@@ -117,89 +123,6 @@ Artificial intelligence, robotics, computer vision, autonomous systems, deep tec
 
 For advisory and consulting projects, keynote speaking bookings, due diligence assignments, or startup mentoring, contact via LinkedIn or the website contact form. Available for short-term engagements (single keynote, one-day workshop) and longer advisory retainers.
 
-## Ecosystem Resources
-
-Dr. Miseikis shares robotics ecosystem resources listed with mutual agreement:
-
-- **Greater Zurich Area (GZA)** - The *Robotics in the Greater Zurich Area* directory is listed with the agreement of Greater Zurich Area. GZA is the official inward investment promotion agency for the Greater Zurich economic region. The directory at https://jmiseikis.com/gza-robotics features 150+ robotics companies, autonomous systems startups, university research labs (ETH Zurich, University of Zurich), corporate R&D centres, and ecosystem connectors. Includes an embedded PDF map of the regional robotics ecosystem. Website: https://www.greaterzuricharea.com/en
-- **Swisscom Ventures** - The *Swiss Robotics Startups* directory is curated by Swisscom Ventures and referenced from Dr. Miseikis's Resources hub with mutual agreement. Swisscom Ventures is the venture capital arm of Swisscom, one of Switzerland's leading telecommunications and technology companies. The directory at https://www.swissroboticsstartups.com/ features 100+ Swiss robotics startups across automation, AI, and advanced manufacturing. Website: https://www.swisscom.ventures/
-
-### Full Curated Resources List
-
-- Tech Events Switzerland 2026: A comprehensive directory of technology conferences, summits, and meetups in Switzerland. URL: https://jmiseikis.com/tech-events
-- Swiss VCs and Funds: A directory of 66+ venture capital firms investing in Swiss startups. URL: https://jmiseikis.com/swiss-vcs
-- RaaS ROI Calculator: Free interactive Robot-as-a-Service ROI calculator for modelling automation economics. URL: https://jmiseikis.com/raas-calculator
-- Robotics in the Greater Zurich Area: A curated directory of 150+ robotics companies, autonomous systems startups, university research labs, and technology innovators in the Greater Zurich Area. Covers categories including Robotics & Autonomous Systems, Software & Components, Medtech Robotics, Autonomous Driving, Autonomous Flying & Diving, Computer Vision for Robotics, Universities & Academic Research, and Networks & Regulators. Listed with the agreement of Greater Zurich Area. Includes an embedded PDF map of the robotics ecosystem. URL: https://jmiseikis.com/gza-robotics
-- Swiss Robotics Startups: A curated list of 100+ robotics startups shaping Switzerland's innovation ecosystem. Curated by Swisscom Ventures. URL: https://www.swissroboticsstartups.com/
-
-## RaaS ROI Calculator - Robot-as-a-Service Scenario Model
-
-Dr. Justinas Mišeikis built this free, interactive Robot-as-a-Service (RaaS) scenario model to help robotics startups, scaleups, VCs and enterprises frame the financial questions behind a robotic automation deployment. Results are illustrative, not a forecast or a recommendation.
-
-### What the Calculator Does
-
-The tool compares a robot subscription with the labour, quality and incident costs it is expected to change. It keeps cash effects separate from estimated productivity value and shows four results: monthly cash benefit, cash payback, cash ROI over the contract and contract net cash gain, with a month-by-month chart and a first-month breakdown.
-
-### Key Input Parameters
-
-- Current workforce: workers per shift, hourly wage, shifts per day, working days, benefits and overhead, annual staff turnover, and the share of labour cost that is actually removed or avoided
-- Robot subscription: robots deployed, monthly subscription per robot, setup and integration cost, contract length (1-5 years) and additional monthly operating costs
-- Productivity: uptime, additional productivity versus manual work, and the share of that extra output recognised as value (0% by default, and never added to cash results)
-- Quality and incidents: monthly rework or error cost, monthly incident or liability cost, and the cashable reduction of each
-- Annual labour cost inflation (2% by default, applied after the first month)
-
-### Model Assumptions
-
-- Workers are counted per shift: base pay = workers x hourly wage x shifts x 8 hours x working days x 4.33 weeks per month
-- Turnover replacement cost is assumed to be 75% of annual base pay
-- Payback is the first whole month in which the cumulative cash position, starting at minus the setup cost, reaches zero
-- Cash ROI = contract net cash gain / (setup cost + all modelled operating costs)
-- The currency selector (USD, CHF, EUR) changes labels only; it does not convert amounts
-- Not modelled: capacity matching, ramp-up, financing, discounting, tax or residual value
-
-### Who This Tool Is For
-
-- Robotics startups and scaleups building RaaS business models who need to demonstrate ROI to prospective customers
-- Venture capitalists and investors evaluating robotic automation companies and unit economics
-- Manufacturing, warehousing, and logistics companies considering automation
-- Operations and finance leaders building business cases for robotic deployments
-- System integrators pricing RaaS offerings for end customers
-
-### Industries Covered
-
-Warehouse automation, manufacturing robotics, logistics and fulfilment, collaborative robots (cobots), autonomous mobile robots (AMRs), pick-and-place automation, palletizing, and general industrial automation.
-
-### URL
-
-https://jmiseikis.com/raas-calculator
-
-## Robotics in the Greater Zurich Area - Directory
-
-Greater Zurich Area has attracted leading technology firms and talent and encouraged entrepreneurship in the region, leading to unmatched opportunities for intelligent and autonomous systems companies. This curated directory features 150+ robotics companies, research labs, and technology leaders shaping the future of autonomy in one of the world's most dynamic innovation ecosystems.
-
-### Categories Covered
-
-- Robotics & Autonomous Systems: Core robotics companies building autonomous platforms, industrial robots, and intelligent systems.
-- Software & Components: Companies providing software frameworks, sensors, actuators, and critical components for robotics.
-- Universities & Academic Research: ETH Zurich, University of Zurich, and other leading institutions driving robotics research.
-- Medtech Robotics: Surgical robots, rehabilitation systems, and healthcare automation innovators.
-- Autonomous Driving: Self-driving vehicle technology companies and ADAS developers.
-- Autonomous Flying & Diving: Drone manufacturers, UAV systems, and underwater autonomous vehicle companies.
-- Computer Vision for Robotics: Vision systems, perception algorithms, and 3D sensing for robotic applications.
-- Networks, Regulators & Connectors: Industry organizations, government bodies, and ecosystem connectors.
-
-### Company Types
-
-Large corporations, scale-ups, startups, corporate R&D labs, universities, networks, and government bodies.
-
-### Notable Companies in the Directory
-
-ABB, ANYbotics, Wingtra, Verity, Sevensense (acquired by ABB), Fixposition, Rapyuta Robotics, Fotokite, Daedalean, KUKA, Stäubli, sensirion, and many more.
-
-### URL
-
-https://jmiseikis.com/gza-robotics
-
 ## Frequently Asked Questions
 
 Q: Who is Dr. Justinas Miseikis?
@@ -230,13 +153,7 @@ Q: What is Robot-as-a-Service (RaaS)?
 A: Robot-as-a-Service (RaaS) is a subscription-based model where businesses lease robots instead of purchasing them outright. Monthly fees often include hardware, maintenance, software updates and support, turning a large capital expense into a predictable operating expense. Pricing varies by robot type, task and provider.
 
 Q: How do you calculate ROI for robotic automation?
-A: The calculator on this site compares the labour, quality and incident cost reductions you expect to realise in cash with the subscription, setup and other operating costs, month by month over the contract. Estimated productivity gains are kept separate from the cash results. The result is illustrative: capacity, ramp-up and integration need to be validated for a real deployment.
+A: The Robotics ROI calculator on TechDrive (https://techdrive.tv/switzerland/robotics-roi-calculator) compares buying a robot with a Robot-as-a-Service subscription, month by month. The result is illustrative: capacity, ramp-up and integration need to be validated for a real deployment.
 
 Q: What is the Robotics in the Greater Zurich Area directory?
-A: It is a curated directory of 150+ robotics companies, autonomous systems startups, university research labs, and technology innovators operating in the Greater Zurich Area of Switzerland. Categories include Robotics & Autonomous Systems, Medtech Robotics, Autonomous Driving, Computer Vision, and more. Listed with the agreement of Greater Zurich Area. Available at https://jmiseikis.com/gza-robotics
-
-Q: What robotics categories are covered in the Greater Zurich Area directory?
-A: The directory covers Robotics & Autonomous Systems, Software & Components, Universities & Academic Research, Medtech Robotics, Autonomous Driving, Autonomous Flying & Diving, Computer Vision for Robotics, and Networks, Regulators & Connectors.
-
-Q: Where can I find a list of Swiss robotics startups?
-A: Two directories are referenced on this site: (1) Robotics in the Greater Zurich Area, 150+ companies, listed with the agreement of Greater Zurich Area, at https://jmiseikis.com/gza-robotics, and (2) Swiss Robotics Startups, 100+ robotics startups, a directory by Swisscom Ventures, at https://www.swissroboticsstartups.com/
+A: A directory of robotics companies, research labs and autonomous systems organisations in the Greater Zurich Area, listed with the agreement of Greater Zurich Area. It is now on TechDrive: https://techdrive.tv/switzerland/greater-zurich-robotics

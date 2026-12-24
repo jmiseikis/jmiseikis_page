@@ -5,7 +5,7 @@ import seo from "@/content/seo.json";
 import { SERVICES } from "@/content/services";
 import faqs from "@/content/faqs.json";
 import identity from "@/content/identity.json";
-import { GZA_URL, LINKEDIN_URL, PATENTS_URL, SCHOLAR_URL, TECHDRIVE_URL } from "@/lib/site";
+import { LINKEDIN_URL, PATENTS_URL, SCHOLAR_URL, TECHDRIVE_URL } from "@/lib/site";
 // @ts-expect-error plain ES module shared with the build scripts
 import { renderRoute, routeHead } from "../../../scripts/seo-head.mjs";
 // @ts-expect-error plain ES module shared with the build scripts
@@ -23,8 +23,7 @@ const ALTERNATES = ["/", "/de"];
 const FAQ_ROUTES = Object.keys(faqs);
 
 type Node = Record<string, unknown> & { "@type"?: string; "@id"?: string };
-const graphOf = (path: string, directories?: { events?: unknown; vcs?: unknown }) =>
-  structuredData(seo, path, directories)["@graph"] as Node[];
+const graphOf = (path: string) => structuredData(seo, path)["@graph"] as Node[];
 const byType = (graph: Node[], type: string) => graph.filter((n) => n["@type"] === type);
 
 const parse = (html: string) => new DOMParser().parseFromString(html, "text/html");
@@ -170,9 +169,6 @@ describe("Structured data", () => {
   });
 
   it("adds page-specific nodes only where they belong", () => {
-    expect(byType(graphOf("/raas-calculator"), "SoftwareApplication")).toHaveLength(1);
-    expect(byType(graphOf("/gza-robotics"), "Dataset")[0]).toMatchObject({ creator: { url: GZA_URL } });
-    expect(byType(graphOf("/swiss-vcs"), "Dataset")).toHaveLength(1);
     expect(byType(graphOf("/swiss-ai-robotics-ecosystem"), "Article")).toHaveLength(1);
     expect(byType(graphOf("/advisory"), "Article")).toHaveLength(0);
     const speakingPerson = byType(graphOf("/speaking"), "Person")[0] as Node & { performerIn: Node[] };
@@ -182,32 +178,6 @@ describe("Structured data", () => {
     expect(speakingPerson.performerIn[0].description).toBe("Independently organised during WEF week");
     expect(person).not.toHaveProperty("performerIn");
 
-    const eventsGraph = graphOf("/tech-events", {
-      events: {
-        events: [
-          {
-            name: "Future AI Summit Zurich",
-            startDate: "2099-05-01",
-            finishDate: "2099-05-02",
-            location: "Zurich, ZH",
-            officialUrl: "https://example.com/ai-summit",
-            description: "Annual AI summit.",
-          },
-        ],
-      },
-    });
-    expect(byType(eventsGraph, "Event")[0]).toMatchObject({
-      name: "Future AI Summit Zurich",
-      startDate: "2099-05-01",
-      endDate: "2099-05-02",
-      url: "https://example.com/ai-summit",
-    });
-
-    const vcsGraph = graphOf("/swiss-vcs", {
-      vcs: [{ name: "Example Ventures", officialUrl: "https://example.vc", description: "Seed fund." }],
-    });
-    expect(byType(vcsGraph, "Dataset")).toHaveLength(1);
-    expect(byType(vcsGraph, "ItemList")[0]).toMatchObject({ numberOfItems: 1 });
   });
 });
 
@@ -217,7 +187,6 @@ describe("Sitemap and robots.txt", () => {
   it("lists exactly the public pages, with language alternates only for / and /de", () => {
     const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
     expect(locs).toEqual(INDEXED.map((p) => `${seo.site}${p}`));
-    expect(INDEXED).not.toContain("/davos-2027");
     for (const block of sitemap.split("<url>").slice(1)) {
       const loc = block.match(/<loc>([^<]+)<\/loc>/)![1];
       const alternates = (block.match(/xhtml:link/g) ?? []).length;

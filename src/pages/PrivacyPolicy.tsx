@@ -2,7 +2,7 @@ import LegalPageLayout, { LegalList, LegalSection, LegalSubsection } from "@/com
 
 // Publication date of this version. Update it whenever the policy text changes, and update the
 // policy in the same pull request whenever the site adds analytics, embeds, forms or third-party services.
-const LAST_UPDATED = { iso: "2026-10-24", label: "24 October 2026" };
+const LAST_UPDATED = { iso: "2026-12-24", label: "24 December 2026" };
 
 const providers = [
   {
@@ -12,7 +12,7 @@ const providers = [
   },
   { name: "Cloudflare", purpose: "Spam protection (Turnstile)", location: "Global network, including the USA" },
   { name: "Resend", purpose: "Delivery of contact-form emails", location: "USA" },
-  { name: "Google", purpose: "Fonts, directory data, video thumbnails, email inbox", location: "Global, including the USA" },
+  { name: "Google", purpose: "Fonts, video thumbnails, email inbox", location: "Global, including the USA" },
 ];
 
 const strong = (text: string) => <strong className="font-semibold text-foreground">{text}</strong>;
@@ -43,7 +43,7 @@ const PrivacyPolicy = () => (
         items={[
           "No advertising or tracking cookies are set by this website, and no third-party analytics service is added to it. The hosting provider compiles aggregate visitor statistics, described below.",
           "If you use the contact form, your details are used to answer your enquiry and, if we work together, for that engagement.",
-          "Every page loads a typeface from Google, and some pages load further content from third parties (directory data, video thumbnails and the contact form's spam check), which means those providers receive your IP address when your browser requests the content.",
+          "Every page loads a typeface from Google, and some pages load further content from third parties (video thumbnails and the contact form's spam check), which means those providers receive your IP address when your browser requests the content.",
         ]}
       />
     </LegalSection>
@@ -93,14 +93,13 @@ const PrivacyPolicy = () => (
         <LegalList
           items={[
             <>{strong("Google Fonts")} (Google): the Inter typeface, on every page.</>,
-            <>{strong("Google Sheets")} (Google): the data behind the robotics, investor and events directories.</>,
             <>{strong("YouTube image servers")} (Google): video thumbnails on the Speaking page.</>,
             <>{strong("Cloudflare Turnstile")} (Cloudflare): the spam check for the contact form, which loads with the home page.</>,
           ]}
         />
         <p>
           The list of recent videos is fetched by the website's server from YouTube's public video feeds, without any
-          visitor data. Links to YouTube, LinkedIn, Google Scholar, Google Patents and other external sites only send
+          visitor data. Links to TechDrive, YouTube, LinkedIn, Google Scholar, Google Patents and other external sites only send
           data to those sites when you click them, and their own privacy policies then apply.
         </p>
         <p>Legal basis (GDPR): my legitimate interest in presenting the website's content reliably.</p>
@@ -115,10 +114,8 @@ const PrivacyPolicy = () => (
           browser signals to tell people and bots apart when the contact form is shown.
         </p>
         <p>
-          The robotics calculator processes your financial assumptions in your browser. It does not submit them to a
-          server. Selecting "Save in this browser" stores your scenario on that device until you remove the saved copy
-          or clear browser storage. JSON and CSV exports contain the assumptions and results you choose to download;
-          consider their contents before sharing them.
+          The directories and the robotics ROI calculator are now on TechDrive (techdrive.tv). Their old addresses on
+          this website forward there.
         </p>
       </LegalSubsection>
 

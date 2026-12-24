@@ -26,33 +26,5 @@
       "question": "How do event organisers book Dr. Justinas Mišeikis?",
       "answer": "Event organisers can enquire directly via the contact form on jmiseikis.com with the event date, audience and format, or book through Premium Speakers. Speaking fees are provided on request depending on format, location and preparation."
     }
-  ],
-  "/tech-events": [
-    {
-      "question": "Where can I find AI events in Zurich this month?",
-      "answer": "Use the Canton filter set to ZH and the Date Range picker on this page to view upcoming AI, robotics and startup conferences, summits and meetups in Zurich this month. Each listing includes dates, location, official registration links and one-click calendar export."
-    },
-    {
-      "question": "How often is the Swiss tech events calendar updated?",
-      "answer": "The directory loads live from a curated public spreadsheet and is also baked into the page at build time, so newly added Swiss AI, robotics, startup and VC events appear automatically."
-    },
-    {
-      "question": "How do I filter Swiss tech events by canton, topic or date?",
-      "answer": "You can search by keyword or filter by category (Industry, Startup, Research), event size, Swiss canton, local or international scope, and custom start and end dates, as well as toggle past events on or off."
-    }
-  ],
-  "/swiss-vcs": [
-    {
-      "question": "How can founders find Swiss seed VCs?",
-      "answer": "Filter the Swiss VCs and Funds directory by Stage (Pre-seed or Seed) and Sector (such as AI, DeepTech, Robotics, SaaS or Health/Bio) to build a targeted shortlist. Each firm includes its investment focus, target geography and direct links to its website, Crunchbase, PitchBook and LinkedIn."
-    },
-    {
-      "question": "Are the Swiss VCs in this directory sector-focused?",
-      "answer": "Yes. Each firm is tagged with its active sectors (including DeepTech, AI, Robotics, FinTech, Health/Bio, Climate and SaaS), investment stages and B2B/B2C focus so founders and co-investors can filter directly by thesis."
-    },
-    {
-      "question": "How often is the Swiss VCs directory updated?",
-      "answer": "The directory is maintained in a live public spreadsheet and refreshed in the browser on every visit, with the latest snapshot pre-rendered into the page for fast loading and search visibility."
-    }
   ]
 }

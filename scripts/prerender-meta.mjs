@@ -8,8 +8,7 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync, rmSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { renderRoute, scriptJson } from "./seo-head.mjs";
-import { loadDirectories, zurichToday } from "./fetch-directories.mjs";
+import { renderRoute } from "./seo-head.mjs";
 import { ADVISORY_SERVICES } from "./structured-data.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -22,6 +21,7 @@ if (!existsSync(indexPath)) {
 const seo = JSON.parse(readFileSync(join(root, "src", "content", "seo.json"), "utf8"));
 const identity = JSON.parse(readFileSync(join(root, "src", "content", "identity.json"), "utf8"));
 const faqs = JSON.parse(readFileSync(join(root, "src", "content", "faqs.json"), "utf8"));
+const moved = JSON.parse(readFileSync(join(root, "src", "content", "moved.json"), "utf8"));
 // Dynamic OG image edge function. Without a project id the pages fall back to the static /og-image.png.
 const projectId = process.env.VITE_SUPABASE_PROJECT_ID || "uwdastthzqjbiyrxucci";
 const baseHtml = readFileSync(indexPath, "utf8");
@@ -38,11 +38,6 @@ const PAGE_MODULES = {
   "/resources": "ResourcesPage",
   "/swiss-ai-robotics-ecosystem": "SwissEcosystemGuide",
   "/swiss-baltic-market-entry": "MarketEntryGuide",
-  "/raas-calculator": "RaasCalculator",
-  "/tech-events": "TechEvents",
-  "/davos-2027": "Davos2027",
-  "/swiss-vcs": "SwissVCs",
-  "/gza-robotics": "GZARobotics",
   "/privacy": "PrivacyPolicy",
   "/terms": "TermsOfUse",
 };
@@ -62,30 +57,14 @@ const ssrEntry = join(root, ".ssr", "entry-server.js");
 if (existsSync(ssrEntry)) ({ render } = await import(ssrEntry));
 else console.warn("[prerender] .ssr/entry-server.js missing: writing head-only HTML");
 
-const directories = await loadDirectories();
-console.log(
-  `[prerender] directories loaded: events=${directories.events?.events?.length ?? 0} (${directories.sources.events}), vcs=${directories.vcs?.length ?? 0} (${directories.sources.vcs})`,
-);
-
 /** Put the rendered page into #root and record which route it belongs to. */
 async function withBody(html, path) {
   if (!render) return html;
   if (!html.includes('<div id="root"></div>')) throw new Error("index.html is missing <div id=\"root\"></div>");
   try {
-    const routeData =
-      path === "/tech-events"
-        ? { events: directories.events }
-        : path === "/swiss-vcs"
-          ? { vcs: directories.vcs }
-          : undefined;
-    const body = await render(path, routeData);
+    const body = await render(path);
     if (!body.includes("<h1")) throw new Error("no <h1> in the rendered page");
-    let out = html.replace('<div id="root"></div>', `<div id="root" data-route="${path}">${body}</div>`);
-    if (routeData && (routeData.events || routeData.vcs)) {
-      const payload = `<script id="__INITIAL_DATA__" type="application/json">${scriptJson(routeData)}</script>`;
-      out = out.replace("</body>", `    ${payload}\n  </body>`);
-    }
-    return out;
+    return html.replace('<div id="root"></div>', `<div id="root" data-route="${path}">${body}</div>`);
   } catch (error) {
     console.warn(`[prerender] ${path}: page body not rendered (${error.message}); head only`);
     failures.push(path);
@@ -96,7 +75,7 @@ async function withBody(html, path) {
 const failures = [];
 let count = 0;
 for (const path of Object.keys(seo.routes)) {
-  let html = renderRoute(baseHtml, seo, path, { projectId, directories });
+  let html = renderRoute(baseHtml, seo, path, { projectId });
   const module = pageModule(path);
   const css = module ? cssFor(`src/pages/${module}.tsx`) : [];
   if (css.length) html = html.replace("</head>", `${css.map((file) => `    <link rel="stylesheet" href="/${file}">`).join("\n")}\n  </head>`);
@@ -129,23 +108,24 @@ writeFileSync(
   `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Speaking | Dr. Justinas Mišeikis</title><meta name="robots" content="noindex, follow"><link rel="canonical" href="${seo.site}/speaking"><meta http-equiv="refresh" content="0;url=/speaking"></head><body><p>This page has moved to <a href="/speaking">Speaking</a>.</p></body></html>`,
 );
 
-// Generate llms-full.txt with current bio, services, FAQs and directory summaries.
-function buildLlmsFull() {
-  const today = zurichToday();
-  const allEvents = directories.events?.events ?? [];
-  const upcomingEvents = allEvents.filter((e) => !(e.finishDate || e.startDate) || (e.finishDate || e.startDate) >= today);
-  const vcs = directories.vcs ?? [];
-  const topSectors = Object.entries(
-    vcs.reduce((acc, vc) => {
-      for (const s of (vc.sector ?? "").split(",").map((v) => v.trim()).filter(Boolean)) acc[s] = (acc[s] ?? 0) + 1;
-      return acc;
-    }, {}),
-  )
-    .sort((a, b) => b[1] - a[1])
-    .slice(0, 8)
-    .map(([sector, n]) => `${sector} (${n})`)
-    .join(", ");
+// Pages that moved to techdrive.tv (src/content/moved.json). The host has no per-page redirect rules, so each old
+// address gets a static page with a canonical to the new address, an instant meta refresh and a visible link.
+// No noindex: search engines treat an instant meta refresh as a permanent move, and noindex would only block it.
+// The app forwards the same addresses in the browser (src/App.tsx).
+const escapeHtml = (value) =>
+  String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+for (const page of moved) {
+  const to = escapeHtml(page.to);
+  const title = escapeHtml(page.title);
+  mkdirSync(join(distDir, page.from.slice(1)), { recursive: true });
+  writeFileSync(
+    join(distDir, page.from.slice(1), "index.html"),
+    `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${title} | Now on TechDrive</title><link rel="canonical" href="${to}"><meta http-equiv="refresh" content="0;url=${to}"></head><body><p>This page has moved to TechDrive: <a href="${to}">${title}</a></p></body></html>`,
+  );
+}
 
+// Generate llms-full.txt with current bio, services, FAQs and links to the directories on TechDrive.
+function buildLlmsFull() {
   const lines = [
     `# ${identity.name} - Full Site Reference`,
     "",
@@ -171,34 +151,11 @@ function buildLlmsFull() {
     "- Formats: Keynotes, panels and moderation, executive workshops (delivered in English; fees on request).",
     "- Selected stages: Wisdom House @ Davos 2026 (independently organised during WEF week), CAIRO Forum (Zurich), GITEX AI Europe Berlin, GenAI Zürich, LOGIN Conference (Lithuania), Innovation Roundtable, ETH Zürich & ETH Entrepreneurship Club, Sony AI Conference, VentureLab Engineering Ecosystem Event.",
     "",
-    "## Swiss Tech Events Directory Summary",
+    "## Directories and tools on TechDrive",
     "",
-    `- URL: ${seo.site}/tech-events`,
-    `- Total curated events: ${allEvents.length} (${upcomingEvents.length} upcoming as of ${today})`,
-    ...(upcomingEvents.length
-      ? [
-          "- Upcoming highlights:",
-          ...upcomingEvents.slice(0, 12).map((e) => `  - ${e.name} (${e.startDate}${e.finishDate && e.finishDate !== e.startDate ? ` to ${e.finishDate}` : ""}, ${e.location || "Switzerland"})${e.officialUrl ? ` - ${e.officialUrl}` : ""}`),
-        ]
-      : []),
+    "These directories and tools are now published on TechDrive (https://techdrive.tv/). The old jmiseikis.com addresses forward there.",
     "",
-    "## Swiss VCs & Funds Directory Summary",
-    "",
-    `- URL: ${seo.site}/swiss-vcs`,
-    `- Total firms listed: ${vcs.length}`,
-    ...(topSectors ? [`- Most common sectors: ${topSectors}`] : []),
-    ...(vcs.length
-      ? [
-          "- Sample firms:",
-          ...vcs.slice(0, 15).map((v) => `  - ${v.name} (${v.sector || "Multi-sector"} | ${v.investmentRounds || "Multi-stage"})${v.officialUrl && /^https?:\/\//i.test(v.officialUrl) ? ` - ${v.officialUrl}` : ""}`),
-        ]
-      : []),
-    "",
-    "## Ecosystem Resources",
-    "",
-    `- Robotics in the Greater Zurich Area (${seo.site}/gza-robotics): 150+ robotics companies and research labs, listed with the agreement of Greater Zurich Area.`,
-    "- Swiss Robotics Startups (https://www.swissroboticsstartups.com/): 100+ Swiss robotics startups, curated by Swisscom Ventures.",
-    `- RaaS ROI Calculator (${seo.site}/raas-calculator): Interactive Robot-as-a-Service cost and ROI model.`,
+    ...moved.map((page) => `- ${page.title}: ${page.to}`),
     "",
     "## Frequently Asked Questions",
     "",

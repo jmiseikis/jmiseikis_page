@@ -1,4 +1,5 @@
 import PageMeta from "@/components/site/PageMeta";
+import { movedUrl } from "@/lib/moved";
 import { EditorialMeta, GuideContents, Worksheet } from "@/components/site/guide";
 import { Actions, ButtonLink, ContactCta, Eyebrow, PageHero, SectionHead, TextLink } from "@/components/site/primitives";
 
@@ -39,17 +40,17 @@ const SHORTLIST = [
   {
     title: "Companies & labs",
     text: "Filter the existing GZA directory by technology, organisation type and size. Recheck operating status, product and fit before outreach.",
-    link: { label: "Explore robotics organisations", href: "/gza-robotics" },
+    link: { label: "Explore robotics organisations", href: movedUrl("/gza-robotics") },
   },
   {
     title: "Investor landscape",
     text: "Use sector and stage filters to identify potentially relevant investors. Confirm the current mandate and investment activity directly.",
-    link: { label: "Explore Swiss VCs", href: "/swiss-vcs" },
+    link: { label: "Explore Swiss VCs", href: movedUrl("/swiss-vcs") },
   },
   {
     title: "Ecosystem meetings",
     text: "Use the event calendar to plan a visit around a clear meeting objective, relevant attendees and an achievable follow-up.",
-    link: { label: "Explore Swiss events", href: "/tech-events" },
+    link: { label: "Explore Swiss events", href: movedUrl("/tech-events") },
   },
 ];
 

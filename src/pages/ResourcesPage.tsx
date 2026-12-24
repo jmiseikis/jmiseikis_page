@@ -1,8 +1,8 @@
-import { Link } from "react-router-dom";
 import PageMeta from "@/components/site/PageMeta";
 import { WORKSHEET_LIST, worksheetPath, worksheetPdf } from "@/content/worksheets";
-import { ContactCta, Eyebrow, PageHero, SectionHead, TextLink } from "@/components/site/primitives";
-import { SWISS_HACK_EVENTS_URL, SWISS_ROBOTICS_STARTUPS_URL, TECHDRIVE_URL } from "@/lib/site";
+import { ContactCta, Eyebrow, PageHero, SectionHead, SmartLink, TextLink } from "@/components/site/primitives";
+import { movedUrl } from "@/lib/moved";
+import { SWISS_HACK_EVENTS_URL, TECHDRIVE_URL } from "@/lib/site";
 
 const GUIDES = [
   {
@@ -25,31 +25,37 @@ const GUIDES = [
   },
 ];
 
-// The directories load live data, so no record counts are quoted here.
+// The directories load live data, so no record counts are quoted here. The first four now live on TechDrive.
 const TOOLS = [
   {
     title: "Robotics in the Greater Zurich Area",
     text: "Find robotics companies, research labs and autonomous systems organisations.",
-    meta: "Live directory | Data curated by Greater Zurich Area",
-    href: "/gza-robotics",
+    meta: "Live directory on TechDrive | Data curated by Greater Zurich Area",
+    href: movedUrl("/gza-robotics"),
   },
   {
     title: "Swiss VCs & funds",
     text: "Research investors by sector, stage, geography and audience.",
-    meta: "Live directory | Links to original investor information",
-    href: "/swiss-vcs",
+    meta: "Live directory on TechDrive | Links to original investor information",
+    href: movedUrl("/swiss-vcs"),
   },
   {
     title: "Swiss technology events",
     text: "Plan conferences, ecosystem visits and potential conversations.",
-    meta: "2026 calendar and archive | Original event links",
-    href: "/tech-events",
+    meta: "2027 calendar on TechDrive | Original event links",
+    href: movedUrl("/tech-events"),
+  },
+  {
+    title: "Davos during WEF 2027",
+    text: "Side events in Davos during the World Economic Forum: who can attend, what is known about cost and badges, and where to apply.",
+    meta: "Live directory on TechDrive | Official event links",
+    href: movedUrl("/davos-2027"),
   },
   {
     title: "RaaS ROI calculator",
     text: "Explore the economics of robots offered as a subscription service.",
-    meta: "Interactive tool | Illustrative scenarios",
-    href: "/raas-calculator",
+    meta: "Interactive tool on TechDrive | Illustrative scenarios",
+    href: movedUrl("/raas-calculator"),
   },
   {
     title: "AI & robotics diligence checklist",
@@ -59,9 +65,7 @@ const TOOLS = [
   },
 ];
 
-
 const ELSEWHERE = [
-  { title: "Swiss Robotics Startups", text: "A directory curated by Swisscom Ventures.", href: SWISS_ROBOTICS_STARTUPS_URL },
   { title: "Swiss Hack Events", text: "Swiss technology events curated by Rockstar Recruiting.", href: SWISS_HACK_EVENTS_URL },
   { title: "TechDrive Zürich", text: "Conversations with founders, researchers and operators.", href: TECHDRIVE_URL },
 ];
@@ -98,8 +102,8 @@ const ResourcesPage = () => (
       <ul className="list-none border-t border-border p-0">
         {TOOLS.map((tool, index) => (
           <li key={tool.href}>
-            <Link
-              to={tool.href}
+            <SmartLink
+              href={tool.href}
               className="group grid grid-cols-[20px_minmax(0,1fr)_18px] gap-2.5 border-b border-border py-6 no-underline xs:grid-cols-[24px_minmax(0,1fr)_22px] xs:gap-3 md:grid-cols-[48px_minmax(0,1fr)_40px] md:gap-6 md:py-8"
             >
               <span className="pt-1.5 text-xs font-semibold text-primary" aria-hidden="true">
@@ -115,7 +119,7 @@ const ResourcesPage = () => (
               <span className="text-[23px] leading-none text-primary md:text-[30px]" aria-hidden="true">
                 ↗
               </span>
-            </Link>
+            </SmartLink>
           </li>
         ))}
       </ul>
@@ -150,7 +154,7 @@ const ResourcesPage = () => (
 
     <section className="site-wrap section-y" aria-labelledby="elsewhere-title">
       <SectionHead id="elsewhere-title" eyebrow="Elsewhere in the ecosystem" title="More useful starting points." />
-      <div className="grid grid-cols-1 gap-7 md:grid-cols-3 md:gap-10">
+      <div className="grid grid-cols-1 gap-7 md:grid-cols-2 md:gap-10">
         {ELSEWHERE.map((item) => (
           <article key={item.href} className="min-w-0">
             <h3 className="text-[21px] leading-tight">{item.title}</h3>
