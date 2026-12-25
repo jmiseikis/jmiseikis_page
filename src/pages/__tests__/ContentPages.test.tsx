@@ -14,12 +14,13 @@ import DueDiligencePage from "../DueDiligencePage";
 import TechnologyScoutingPage from "../TechnologyScoutingPage";
 import AiAgentsStrategy from "../AiAgentsStrategy";
 import De from "../De";
+import { PAGES as LAZY_PAGES } from "@/lib/pages";
 import { ENQUIRY_INTENTS } from "@/lib/site";
 import seo from "@/content/seo.json";
 
 const ROOT = process.cwd();
 const appSource = readFileSync(join(ROOT, "src/App.tsx"), "utf8");
-const ROUTES = new Set([...appSource.matchAll(/path="([^"*:]+)"/g)].map((m) => m[1]));
+const ROUTES = new Set([...[...appSource.matchAll(/path="([^"*:]+)"/g)].map((m) => m[1]), ...Object.keys(LAZY_PAGES)]);
 const sitemap = readFileSync(join(ROOT, "public/sitemap.xml"), "utf8");
 // The owner works and speaks in English only (the German page says so).
 const GERMAN_DELIVERY = /auf Deutsch|in German\b|German-speaking (?:advisor|speaker)|deutschsprachige[rn]? (?:Beratung|Vortr)|bilingual/i;

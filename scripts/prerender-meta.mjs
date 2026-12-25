@@ -17,7 +17,8 @@ const site = await import(join(root, ".ssr", "entry-server.js"));
 const projectId = process.env.VITE_SUPABASE_PROJECT_ID || "uwdastthzqjbiyrxucci";
 const baseHtml = readFileSync(join(distDir, "index.html"), "utf8");
 
-// Page modules, so each route's own stylesheet can be linked before its code loads.
+// Page modules, so each route's HTML can link its own stylesheet and code. The browser then fetches the code together
+// with the main script instead of after it.
 const PAGE_MODULES = {
   "/de": "De",
   "/advisory": "AdvisoryPage",
@@ -35,12 +36,14 @@ const PAGE_MODULES = {
 };
 const manifestPath = join(distDir, ".vite", "manifest.json");
 const manifest = existsSync(manifestPath) ? JSON.parse(readFileSync(manifestPath, "utf8")) : {};
-const cssFor = (key, seen = new Set()) => {
+const filesFor = (key, seen = new Set()) => {
   const entry = manifest[key];
   if (!entry || seen.has(key)) return [];
   seen.add(key);
-  return [...(entry.css ?? []), ...(entry.imports ?? []).flatMap((child) => cssFor(child, seen))];
+  return [...(entry.css ?? []), entry.file, ...(entry.imports ?? []).flatMap((child) => filesFor(child, seen))];
 };
+const linkTo = (file) =>
+  file.endsWith(".css") ? `<link rel="stylesheet" href="/${file}">` : `<link rel="modulepreload" crossorigin href="/${file}">`;
 const pageModule = (path) =>
   path.startsWith("/worksheets/") ? "WorksheetPage" : PAGE_MODULES[path];
 
@@ -66,8 +69,8 @@ const bodies = new Map();
 for (const path of site.ROUTE_PATHS) {
   let html = site.renderRoute(baseHtml, path, { projectId });
   const module = pageModule(path);
-  const css = (module ? cssFor(`src/pages/${module}.tsx`) : []).filter((file) => !html.includes(`href="/${file}"`));
-  if (css.length) html = html.replace("</head>", `${css.map((file) => `    <link rel="stylesheet" href="/${file}">`).join("\n")}\n  </head>`);
+  const files = (module ? filesFor(`src/pages/${module}.tsx`) : []).filter((file) => !html.includes(`="/${file}"`));
+  if (files.length) html = html.replace("</head>", `${files.map((file) => `    ${linkTo(file)}`).join("\n")}\n  </head>`);
   const body = await renderBody(path);
   if (body) bodies.set(path, body);
   // "/" rewrites dist/index.html itself, which the host also serves for unknown URLs; main.tsx only hydrates

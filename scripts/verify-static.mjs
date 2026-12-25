@@ -56,6 +56,10 @@ for (const path of Object.keys(seo.routes)) {
   } catch (error) {
     fail(path, `JSON-LD does not parse (${error.message})`);
   }
+  // Every page but the home page has code of its own, linked so that it arrives together with the main script.
+  const code = [...head.matchAll(/<link rel="modulepreload" crossorigin href="\/([^"]+)">/g)].map((m) => m[1]);
+  if (path !== "/" && !code.length) fail(path, "does not link the page's own code");
+  for (const name of code) if (!existsSync(join(dist, name))) fail(path, `links ${name}, which does not exist`);
   if (/gmail\.com/.test(html) && !["/privacy", "/terms"].includes(path)) fail(path, "contains the privacy email address");
   if (/lovable\.app|—/.test(head)) fail(path, "stale lovable.app URL or em dash in the head");
 }

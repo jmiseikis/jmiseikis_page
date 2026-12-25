@@ -31,7 +31,7 @@ describe("Retired Swiss Tech Pulse", () => {
   });
 
   it("is gone from the routes, the prerendered pages, the sitemap and the source", () => {
-    for (const file of ["src/App.tsx", "scripts/prerender-meta.mjs", "public/sitemap.xml", "public/llms.txt", "index.html"]) {
+    for (const file of ["src/App.tsx", "src/lib/pages.ts", "scripts/prerender-meta.mjs", "public/sitemap.xml", "public/llms.txt", "index.html"]) {
       expect(readFileSync(join(ROOT, file), "utf8"), file).not.toMatch(/swiss-tech-pulse|Swiss Tech Pulse/i);
     }
     expect(readdirSync(join(ROOT, "src/components"))).not.toContain("swiss-tech-pulse");
