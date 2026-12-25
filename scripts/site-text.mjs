@@ -149,7 +149,7 @@ const facts = ({ identity, links, SITE }) => [
   `- Credentials: PhD in robotics and computer vision (University of Oslo), Executive MBA (Quantic School of Business and Technology), ${identity.papers} peer-reviewed papers, ${identity.citations} citations and ${identity.patents} patents.`,
   "- Language: all advisory work, workshops and talks are delivered in English.",
   `- Profiles: [LinkedIn](${links.LINKEDIN_URL}), [Google Scholar](${links.SCHOLAR_URL}), [Google Patents](${links.PATENTS_URL}), [Sony AI](${links.SONY_AI_PROFILE_URL}), [YouTube](${links.YOUTUBE_CHANNEL_URL}), [Premium Speakers](${links.PREMIUM_SPEAKERS_URL}).`,
-  `- Contact: [project enquiry](${SITE}${links.contactPath("advisory")}) or [speaking enquiry](${SITE}${links.contactPath("speaking")}).`,
+  `- Contact: [project enquiry](${SITE}${links.contactPath("advisory")}) or [speaking enquiry](${SITE}${links.SPEAKING_CONTACT_PATH}).`,
 ];
 
 const intro = (site) => [

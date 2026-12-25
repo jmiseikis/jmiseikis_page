@@ -3,7 +3,7 @@ import { Actions, ButtonLink, SectionHead, SmartLink, TextLink } from "@/compone
 import { FEATURED_TALK } from "@/content/media";
 import identity from "@/content/identity.json";
 import { PORTRAIT } from "@/lib/seo/graph";
-import { PREMIUM_SPEAKERS_URL, contactPath } from "@/lib/site";
+import { PREMIUM_SPEAKERS_URL } from "@/lib/site";
 
 // Biographies for event organisers, built only from facts already published on /about and /publications.
 export const ONE_LINE_BIO = `${identity.name} is ${identity.fullRole} and ${identity.podcastRole}, speaking on physical AI, robotics and corporate-startup collaboration.`;
@@ -131,7 +131,7 @@ const OrganiserKit = () => (
           </div>
         </div>
         <Actions>
-          <ButtonLink href={contactPath("speaking")}>Enquire with date, audience and format</ButtonLink>
+          <ButtonLink href="#contact">Enquire with date, audience and format</ButtonLink>
           <ButtonLink href={PREMIUM_SPEAKERS_URL} variant="secondary">
             Book via Premium Speakers
           </ButtonLink>

@@ -9,9 +9,10 @@ const reducedMotion = () => window.matchMedia?.("(prefers-reduced-motion: reduce
  * /#about and cross-page links such as /#contact). location.key changes on every click,
  * so following the same link twice still scrolls.
  *
- * Within a page the scroll is smooth. Arriving from another page it jumps, then follows the
- * target while images and sheet data above it settle: Chromium mishandles a jump issued
- * during a smooth scroll, so the two are never mixed.
+ * Within a page the scroll is smooth, arriving from another page it jumps. Either way it then
+ * follows the target while content above it settles, such as the live video list above the
+ * contact form on /speaking. Chromium mishandles a jump issued during a smooth scroll, so a
+ * correction waits until the page stands still.
  */
 const ScrollManager = () => {
   const { pathname, hash, key } = useLocation();
@@ -62,27 +63,28 @@ const ScrollManager = () => {
         if (attempts++ < 30) timer = window.setTimeout(tryScroll, 100);
         return;
       }
-      if (samePage) {
-        target.scrollIntoView({ block: "start", behavior: reducedMotion() ? "auto" : "smooth" });
-        focusTarget(target);
-        return;
-      }
-      target.scrollIntoView({ block: "start", behavior: "instant" as ScrollBehavior });
+      const smooth = samePage && !reducedMotion();
+      const scrollToTarget = (behavior: "smooth" | "instant") =>
+        target.scrollIntoView({ block: "start", behavior: behavior as ScrollBehavior });
+      scrollToTarget(smooth ? "smooth" : "instant");
       focusTarget(target);
 
-      // Follow the target for two seconds, unless the visitor scrolls first.
-      let last = pageTop(target);
+      // Follow the target for five seconds, unless the visitor scrolls first.
+      let top = pageTop(target);
+      // A smooth scroll gets one check to start moving before the page can count as standing still.
+      let position = smooth ? NaN : window.scrollY;
       let checks = 0;
       follow = window.setInterval(() => {
-        if (visitorScrolled || !target.isConnected || checks++ >= 10) {
+        if (visitorScrolled || !target.isConnected || checks++ >= 25) {
           window.clearInterval(follow);
           return;
         }
-        const now = pageTop(target);
-        if (Math.abs(now - last) > 2) {
-          last = now;
-          target.scrollIntoView({ block: "start", behavior: "instant" as ScrollBehavior });
-        }
+        const still = window.scrollY === position;
+        position = window.scrollY;
+        if (!still || Math.abs(pageTop(target) - top) <= 2) return;
+        top = pageTop(target);
+        scrollToTarget("instant");
+        position = window.scrollY;
       }, 200);
     };
     tryScroll();

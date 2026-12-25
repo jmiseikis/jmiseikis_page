@@ -34,19 +34,22 @@ export const isEnquiryIntent = (value: string | null | undefined): value is Enqu
 /** Link to the protected contact form on the home page with a suggested purpose. */
 export const contactPath = (intent: EnquiryIntent = "advisory") => `/?enquiry=${intent}#contact`;
 
+/** The Speaking page has the form itself, with the speaking purpose selected. */
+export const SPEAKING_CONTACT_PATH = "/speaking#contact";
+
 // The header button opens the form with the purpose of the page it was used on.
-const HEADER_CTA: Record<string, { label?: string; intent: EnquiryIntent }> = {
-  "/advisory": { intent: "advisory" },
-  "/technology-scouting": { intent: "scouting" },
-  "/due-diligence": { intent: "diligence" },
-  "/ai-agents-strategy": { intent: "advisory" },
-  "/swiss-ai-robotics-ecosystem": { intent: "scouting" },
-  "/swiss-baltic-market-entry": { intent: "scouting" },
-  "/speaking": { label: "Invite me to speak", intent: "speaking" },
+const HEADER_CTA: Record<string, { label?: string; to: string }> = {
+  "/advisory": { to: contactPath("advisory") },
+  "/technology-scouting": { to: contactPath("scouting") },
+  "/due-diligence": { to: contactPath("diligence") },
+  "/ai-agents-strategy": { to: contactPath("advisory") },
+  "/swiss-ai-robotics-ecosystem": { to: contactPath("scouting") },
+  "/swiss-baltic-market-entry": { to: contactPath("scouting") },
+  "/speaking": { label: "Invite me to speak", to: SPEAKING_CONTACT_PATH },
 };
 export const headerCta = (pathname: string): { label: string; to: string } => {
   const page = HEADER_CTA[pathname.replace(/\/+$/, "")];
-  return { label: page?.label ?? "Discuss a project", to: page ? contactPath(page.intent) : CONTACT_PATH };
+  return { label: page?.label ?? "Discuss a project", to: page?.to ?? CONTACT_PATH };
 };
 
 export interface NavLinkConfig {

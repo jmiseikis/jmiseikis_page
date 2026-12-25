@@ -54,10 +54,7 @@ describe("Visitor journeys", () => {
     expect(kit).toHaveTextContent("Strategy and Partnerships Manager at Sony AI and Founder and Host of TechDrive Zürich");
     expect(kit).toHaveTextContent("15+ peer-reviewed papers, 700+ citations and 40+ patents");
     expect(within(kit).getByRole("link", { name: "Download headshot" })).toHaveAttribute("download");
-    expect(within(kit).getByRole("link", { name: /Enquire with date, audience and format/ })).toHaveAttribute(
-      "href",
-      "/?enquiry=speaking#contact",
-    );
+    expect(within(kit).getByRole("link", { name: /Enquire with date, audience and format/ })).toHaveAttribute("href", "#contact");
     expect(kit.textContent).not.toMatch(/—|@[\w-]+\./);
   });
 

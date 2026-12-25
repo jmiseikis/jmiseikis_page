@@ -27,11 +27,11 @@ vi.mock("@/integrations/supabase/client", () => ({
 
 const invoke = supabase.functions.invoke as unknown as ReturnType<typeof vi.fn>;
 
-const renderAt = (path = "/") =>
+const renderAt = (path = "/", form = <Contact />) =>
   render(
     <MemoryRouter initialEntries={[path]}>
       <Link to="/?enquiry=diligence#contact">Assessment link</Link>
-      <Contact />
+      {form}
     </MemoryRouter>,
   );
 
@@ -76,6 +76,20 @@ describe("Contact form", () => {
   it("falls back to advisory for an unknown purpose", () => {
     renderAt("/?enquiry=free-money#contact");
     expect((screen.getByLabelText("Enquiry type") as HTMLSelectElement).value).toBe("advisory");
+  });
+
+  it("starts with the purpose of the page it is on and keeps it after sending", async () => {
+    invoke.mockResolvedValue({ error: null });
+    renderAt("/speaking", <Contact intent="speaking" />);
+    expect(screen.getByRole("heading", { level: 2 })).toHaveTextContent("Tell me about your event.");
+    expect(screen.getByLabelText("Enquiry type")).toHaveValue("speaking");
+    fill(/^Name/, "Ada Lovelace");
+    fill(/^Email/, "ada@example.org");
+    fill(/^Message/, "We are planning a robotics summit in March.");
+    fireEvent.click(screen.getByRole("button", { name: /Send enquiry/ }));
+    expect(await screen.findByText("Thank you. Your message has been sent.")).toBeInTheDocument();
+    expect(invoke.mock.calls[0][1].body.message).toMatch(/^Enquiry type: Speaking or workshop\n\n/);
+    expect(screen.getByLabelText("Enquiry type")).toHaveValue("speaking");
   });
 
   it("shows field errors next to the fields and sends nothing", () => {

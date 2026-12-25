@@ -24,7 +24,7 @@ beforeEach(() => {
 });
 
 describe.each([
-  ["Privacy Policy", PrivacyPolicy, "24 December 2026", "2026-12-24"],
+  ["Privacy Policy", PrivacyPolicy, "25 December 2026", "2026-12-25"],
   ["Terms of Use", TermsOfUse, "24 December 2026", "2026-12-24"],
 ])("%s page", (heading, Page, label, iso) => {
   it("renders one H1 and the publication date", () => {
@@ -56,6 +56,13 @@ describe("Privacy Policy", () => {
       expect(screen.getByText(service)).toBeInTheDocument();
     }
   });
+
+  it("says that the spam check loads wherever the contact form is shown", () => {
+    renderWithProviders(<PrivacyPolicy />);
+    expect(screen.getByText("Cloudflare Turnstile").closest("li")).toHaveTextContent(
+      "the spam check for the contact form, which loads with the pages that show the form.",
+    );
+  });
 });
 
 describe("Terms of Use", () => {
@@ -63,7 +70,10 @@ describe("Terms of Use", () => {
     renderWithProviders(<TermsOfUse />);
     // Scope to the section: the footer on the same page has its own Privacy Policy link.
     const section = screen.getByRole("heading", { level: 2, name: "Privacy" }).closest("section")!;
-    expect(within(section).getByRole("link", { name: "Privacy Policy" })).toHaveAttribute("href", "/privacy");
+    const link = within(section).getByRole("link", { name: "Privacy Policy" });
+    expect(link).toHaveAttribute("href", "/privacy");
+    // Colour alone does not set the link apart from the text around it.
+    expect(link).toHaveClass("underline");
   });
 });
 

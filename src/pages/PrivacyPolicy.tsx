@@ -2,7 +2,7 @@ import LegalPageLayout, { LegalList, LegalSection, LegalSubsection } from "@/com
 
 // Publication date of this version. Update it whenever the policy text changes, and update the
 // policy in the same pull request whenever the site adds analytics, embeds, forms or third-party services.
-const LAST_UPDATED = { iso: "2026-12-24", label: "24 December 2026" };
+const LAST_UPDATED = { iso: "2026-12-25", label: "25 December 2026" };
 
 const providers = [
   {
@@ -94,7 +94,7 @@ const PrivacyPolicy = () => (
           items={[
             <>{strong("Google Fonts")} (Google): the Inter typeface, on every page.</>,
             <>{strong("YouTube image servers")} (Google): video thumbnails on the Speaking page.</>,
-            <>{strong("Cloudflare Turnstile")} (Cloudflare): the spam check for the contact form, which loads with the home page.</>,
+            <>{strong("Cloudflare Turnstile")} (Cloudflare): the spam check for the contact form, which loads with the pages that show the form.</>,
           ]}
         />
         <p>
