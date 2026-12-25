@@ -10,6 +10,7 @@ import { StaticRouter } from "react-router-dom/server";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { SiteApplication } from "./App";
+import { preloadPage } from "@/lib/pages";
 
 export { renderRoute, routeHead } from "@/lib/seo/head";
 export { ALTERNATES, ROUTE_PATHS, SITE, hasAlternates, isIndexed, pageUrl, routeMeta } from "@/lib/seo/routes";
@@ -18,8 +19,9 @@ export { MOVED_PAGES } from "@/lib/moved";
 export { default as identity } from "@/content/identity.json";
 export * as links from "@/lib/site";
 
-/** Render one route to HTML, waiting until its lazily loaded page is ready. */
-export function render(path: string): Promise<string> {
+/** Render one route to HTML. Its code is loaded first, as in the browser. */
+export async function render(path: string): Promise<string> {
+  await preloadPage(path);
   return new Promise((resolve, reject) => {
     const queryClient = new QueryClient();
 

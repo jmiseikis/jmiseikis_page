@@ -80,12 +80,19 @@ const emptyForm: Omit<FormValues, "intent"> = { name: "", email: "", organizatio
 const fieldClass =
   "mt-2 block w-full max-w-full border border-input bg-background px-3 py-3 text-base text-foreground placeholder:text-muted-foreground md:text-[15px]";
 
+const linkedInLink = (
+  <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className="underline hover:text-primary">
+    message me on LinkedIn
+  </a>
+);
+
 /** The protected contact form. It starts with the given purpose; ?enquiry=... in the address changes it. */
 const Contact = ({ intent = "advisory" }: { intent?: EnquiryIntent }) => {
   const { toast } = useToast();
   const { search } = useLocation();
   const { resolvedTheme } = useTheme();
   const formId = useId();
+  const form = useRef<HTMLFormElement>(null);
   const turnstileRef = useRef<TurnstileInstance>(null);
   const [values, setValues] = useState<FormValues>({ ...emptyForm, intent });
   const [errors, setErrors] = useState<FieldErrors>({});
@@ -93,6 +100,15 @@ const Contact = ({ intent = "advisory" }: { intent?: EnquiryIntent }) => {
   // The spam check could not run at all (script blocked, or this hostname not allowed for the site key).
   const [captchaFailed, setCaptchaFailed] = useState(false);
   const [status, setStatus] = useState<Status>({ type: "idle" });
+  const [ready, setReady] = useState(false);
+
+  // The built page shows the form before this code runs. Until then the button is off: the browser would send the form
+  // on its own and put the entries into the page address. Anything typed in the meantime is taken over.
+  useEffect(() => {
+    const typed = Object.fromEntries(new FormData(form.current!)) as Partial<FormValues>;
+    setValues((prev) => ({ ...prev, ...typed }));
+    setReady(true);
+  }, []);
 
   // The widget follows the site theme, not the device setting. It renders again when the theme changes,
   // which needs a fresh check.
@@ -209,6 +225,7 @@ const Contact = ({ intent = "advisory" }: { intent?: EnquiryIntent }) => {
         </div>
 
         <form
+          ref={form}
           onSubmit={handleSubmit}
           noValidate
           aria-label="Contact form"
@@ -335,17 +352,19 @@ const Contact = ({ intent = "advisory" }: { intent?: EnquiryIntent }) => {
             {captchaFailed && (
               <p role="alert" className="mt-2 max-w-md text-sm text-destructive">
                 The spam check could not load, so the form cannot be sent right now. Please try again later or{" "}
-                <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className="underline hover:text-primary">
-                  message me on LinkedIn
-                </a>
-                .
+                {linkedInLink}.
               </p>
             )}
           </div>
 
+          <noscript>
+            <p className="max-w-md text-sm text-destructive">
+              This form needs JavaScript. Please switch it on or {linkedInLink}.
+            </p>
+          </noscript>
           <button
             type="submit"
-            disabled={status.type === "sending"}
+            disabled={!ready || status.type === "sending"}
             className="inline-flex min-h-12 items-center justify-between gap-5 self-start border border-primary bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:border-foreground hover:bg-foreground hover:text-background disabled:cursor-wait disabled:opacity-60 max-[374px]:w-full"
           >
             {status.type === "sending" ? "Sending…" : "Send enquiry"}

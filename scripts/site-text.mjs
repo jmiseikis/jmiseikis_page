@@ -3,8 +3,12 @@
 import { createHash } from "node:crypto";
 import { JSDOM } from "jsdom";
 
-/** The <main> element of a rendered page. */
-export const parseMain = (html) => new JSDOM(html).window.document.querySelector("main");
+/** The <main> element of a rendered page, without the notes that only visitors without JavaScript see. */
+export const parseMain = (html) => {
+  const main = new JSDOM(html).window.document.querySelector("main");
+  main?.querySelectorAll("noscript").forEach((note) => note.remove());
+  return main;
+};
 
 // Navigation, controls, pictures, invented examples and closing calls to action say nothing about a page's subject.
 const SKIP =

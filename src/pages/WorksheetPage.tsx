@@ -48,12 +48,19 @@ const FieldHead = ({ id, label, prompt }: { id?: string; label: string; prompt?:
 const WorksheetPage = ({ slug }: { slug: WorksheetSlug }) => {
   const sheet = WORKSHEETS[slug];
   const formId = useId();
-  const [answers, setAnswers] = useState<Answers>(() => load(slug));
+  const [answers, setAnswers] = useState<Answers>({});
+  const [restored, setRestored] = useState(false);
   const [saved, setSaved] = useState<boolean | null>(null);
 
+  // The built page has empty fields. Earlier answers are filled in once it runs, and saving starts only after that, so
+  // the empty fields never replace them.
   useEffect(() => {
-    setSaved(save(slug, answers));
-  }, [slug, answers]);
+    setAnswers(load(slug));
+    setRestored(true);
+  }, [slug]);
+  useEffect(() => {
+    if (restored) setSaved(save(slug, answers));
+  }, [slug, answers, restored]);
 
   const text = (key: string) => (typeof answers[key] === "string" ? (answers[key] as string) : "");
   const rows = (key: string) => (Array.isArray(answers[key]) ? (answers[key] as Row[]) : []);

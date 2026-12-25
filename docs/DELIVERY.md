@@ -11,8 +11,7 @@ check in the Lovable or search accounts. Update it when the build or hosting cha
 2. `vite build --config vite.ssr.config.ts`: a server bundle of the same app, used only during the build.
 3. `node scripts/prerender-meta.mjs`: for every route in `src/content/seo.json`, writes `dist/<route>/index.html`
    with that route's own title, description, robots, canonical, Open Graph/Twitter tags, hreflang (only `/` and
-   `/de`), JSON-LD and **the rendered page itself** (heading, text, links, recordings, worksheet questions). The
-   browser hydrates that HTML instead of replacing it (`src/main.tsx`).
+   `/de`), JSON-LD and **the rendered page itself** (heading, text, links, recordings, worksheet questions).
 
 It also writes `dist/404.html` (noindex), `dist/speaking-examples/index.html` (a canonical and meta refresh to
 `/speaking`), a forwarding page for each page that moved to techdrive.tv, and the files in the next section.
@@ -20,6 +19,21 @@ It also writes `dist/404.html` (noindex), `dist/speaking-examples/index.html` (a
 The recordings and TechDrive episodes in the static HTML of `/speaking` come from `src/content/media.ts`. The live
 YouTube feed updates the list in the browser; add new recordings to that file now and then so search engines and AI
 tools see them too.
+
+## How a page starts in the browser
+
+1. The HTML shows the whole page at once. It also links the page's own code, which loads together with the main script.
+2. `src/main.tsx` waits for that code. Then React takes over the page as it stands; nothing is emptied or redrawn. If
+   the code cannot be loaded, the visitor sees a message with a reload button.
+3. The button of the contact form stays off until then. Otherwise the browser would send the form on its own and put the
+   entries into the page address.
+
+This only works if the first render in the browser matches the built HTML. Read whatever depends on the visitor or the
+day in an effect, for example saved answers (`src/pages/WorksheetPage.tsx`), or React rebuilds the whole page on every
+visit. `src/__tests__/startup.test.tsx` starts every page this way and fails if React has to correct something.
+
+A new page needs an entry in `src/content/seo.json`, in `src/lib/pages.ts` and in `PAGE_MODULES` in
+`scripts/prerender-meta.mjs`. The type check and `npm run verify:static` report a missing one.
 
 ## Search and AI files
 
@@ -47,15 +61,15 @@ changing a worksheet.
 
 | Reader | What it receives | Status |
 | --- | --- | --- |
-| Browsers and ordinary fetchers (no JavaScript) | The route's static HTML: full page content and metadata | Checked on the live site on 24 December 2026 for every page of that release. |
-| Clients asking for Markdown | The host converts the page to Markdown | Checked on 24 December 2026: `Accept: text/markdown` returns the full page text. |
+| Browsers and ordinary fetchers (no JavaScript) | The route's static HTML: full page content and metadata | Checked on the live site on 25 December 2026 for every page. |
+| Clients asking for Markdown | The host converts the page to Markdown | Checked on 25 December 2026: `Accept: text/markdown` returns the full page text. |
 | Verified search, AI and social crawlers | Lovable documents on-request prerendering for verified crawlers on React/Vite projects | **Not verified.** Needs Google Search Console URL Inspection (rendered HTML) or a social link debugger on the live site. |
 
 A spoofed crawler user agent is not evidence of what verified crawlers receive.
 
 ## HTTP status and redirects (host tasks)
 
-Checked on the live site on 24 December 2026:
+Checked on the live site on 25 December 2026:
 
 - `www.jmiseikis.com` and `http://` redirect permanently (301) to `https://jmiseikis.com`, path included.
 - Unknown URLs, `/speaking-examples` and the retired Swiss Tech Pulse URLs return **200**. The app then shows a 404 page
@@ -97,7 +111,7 @@ Local production build, served by `vite preview`, Chromium at 390px, bytes downl
 | Page | HTML | CSS | JavaScript |
 | --- | --- | --- | --- |
 | `/` | 52 kB | 79 kB | 634 kB |
-| `/advisory` | 52 kB | 79 kB | 644 kB |
+| `/advisory` | 52 kB | 79 kB | 643 kB |
 | `/speaking` | 97 kB | 79 kB | 674 kB |
 | `/worksheets/technical-diligence-checklist` | 54 kB | 79 kB | 654 kB |
 

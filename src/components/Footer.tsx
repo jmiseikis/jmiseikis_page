@@ -60,7 +60,10 @@ const Footer = () => {
         </div>
 
         <div className="mt-7 flex flex-wrap items-center gap-x-7 gap-y-3 border-t border-border pt-5 text-xs text-muted-foreground">
-          <span className="w-full md:mr-auto md:w-auto">© {currentYear} Dr. Justinas Mišeikis</span>
+          {/* The built page carries the year of the build. After New Year only this text changes, not the whole page. */}
+          <span className="w-full md:mr-auto md:w-auto" suppressHydrationWarning>
+            © {currentYear} Dr. Justinas Mišeikis
+          </span>
           {onGermanPage ? (
             <Link to="/" lang="en" className={linkClass}>
               English

@@ -7,6 +7,7 @@ import { PAPERS } from "@/content/papers";
 import { SERVICES, SIGNATURE_TOPICS } from "@/content/services";
 import faqs from "@/content/faqs.json";
 import identity from "@/content/identity.json";
+import { PAGES } from "@/lib/pages";
 import { LINKEDIN_URL, PATENTS_URL, SCHOLAR_URL, TECHDRIVE_URL } from "@/lib/site";
 import { structuredData } from "@/lib/seo/graph";
 import { renderRoute, routeHead } from "@/lib/seo/head";
@@ -34,7 +35,7 @@ const content = (doc: Document, selector: string) => doc.head.querySelector(sele
 
 describe("Route list", () => {
   it("covers every routed public page, and only those", () => {
-    const routed = [...read("src/App.tsx").matchAll(/path="([^"*:]+)"/g)].map((m) => m[1]);
+    const routed = [...[...read("src/App.tsx").matchAll(/path="([^"*:]+)"/g)].map((m) => m[1]), ...Object.keys(PAGES)];
     // The redirect alias is not canonicalised on its own.
     expect(routed.filter((p) => p !== "/speaking-examples").sort()).toEqual([...PATHS].sort());
   });

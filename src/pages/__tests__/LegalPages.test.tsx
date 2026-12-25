@@ -5,7 +5,7 @@ import { Link, MemoryRouter, Route, Routes, useLocation } from "react-router-dom
 import { HelmetProvider } from "react-helmet-async";
 import Footer from "@/components/Footer";
 import RouteErrorBoundary from "@/components/RouteErrorBoundary";
-import { lazyRoute } from "@/components/LazyRoute";
+import { lazyPage, lazyRoute } from "@/components/LazyRoute";
 import PrivacyPolicy from "../PrivacyPolicy";
 import TermsOfUse from "../TermsOfUse";
 
@@ -120,8 +120,8 @@ describe("Lazy legal routes", () => {
 
   it("do not carry one page's load failure over to the next lazy page", async () => {
     vi.spyOn(console, "error").mockImplementation(() => {});
-    const Broken = lazy(() => Promise.reject(new Error("Failed to fetch dynamically imported module")));
-    const Working = lazy(() => Promise.resolve({ default: () => <p>Working page</p> }));
+    const { Page: Broken } = lazyPage(() => Promise.reject(new Error("Failed to fetch dynamically imported module")));
+    const { Page: Working } = lazyPage(() => Promise.resolve({ default: () => <p>Working page</p> }));
     render(
       <MemoryRouter initialEntries={["/broken"]}>
         <Link to="/working">Go on</Link>
