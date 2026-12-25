@@ -80,7 +80,7 @@ const TermsOfUse = () => (
     <LegalSection title="Privacy">
       <p>
         How personal data is handled is described in the{" "}
-        <Link to="/privacy" className="text-primary hover:underline">
+        <Link to="/privacy" className="text-primary underline underline-offset-4">
           Privacy Policy
         </Link>
         .

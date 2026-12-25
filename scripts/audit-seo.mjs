@@ -194,7 +194,9 @@ for (const { path, doc, main } of pages.values()) {
     const url = new URL(href, `${SITE}${path}`);
     if (url.origin === SITE && main.contains(link) && url.pathname !== path) pages.get(url.pathname)?.inbound.add(path);
   }
-  const contact = [...main.querySelectorAll("a[href]")].filter((link) => /^\/(\?enquiry=\w+)?#contact$/.test(link.getAttribute("href")));
+  // The home page and the Speaking page show the form themselves, the others link to the one on the home page.
+  const target = main.querySelector("#contact form") ? /#contact$/ : /^\/(\?enquiry=\w+)?#contact$/;
+  const contact = [...main.querySelectorAll("a[href]")].filter((link) => target.test(link.getAttribute("href")));
   if (!LEGAL.includes(path) && !contact.length) fail(path, "no link to the contact form in the page itself");
 }
 for (const path of indexed.filter((path) => path !== "/" && !LEGAL.includes(path))) {

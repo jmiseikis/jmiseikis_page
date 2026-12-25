@@ -75,18 +75,19 @@ const INTRO: Record<EnquiryIntent, { title: string; lead: string; help: string }
   },
 };
 
-const emptyForm: FormValues = { name: "", email: "", organization: "", intent: "advisory", message: "" };
+const emptyForm: Omit<FormValues, "intent"> = { name: "", email: "", organization: "", message: "" };
 
 const fieldClass =
   "mt-2 block w-full max-w-full border border-input bg-background px-3 py-3 text-base text-foreground placeholder:text-muted-foreground md:text-[15px]";
 
-const Contact = () => {
+/** The protected contact form. It starts with the given purpose; ?enquiry=... in the address changes it. */
+const Contact = ({ intent = "advisory" }: { intent?: EnquiryIntent }) => {
   const { toast } = useToast();
   const { search } = useLocation();
   const { resolvedTheme } = useTheme();
   const formId = useId();
   const turnstileRef = useRef<TurnstileInstance>(null);
-  const [values, setValues] = useState<FormValues>(emptyForm);
+  const [values, setValues] = useState<FormValues>({ ...emptyForm, intent });
   const [errors, setErrors] = useState<FieldErrors>({});
   const [captchaToken, setCaptchaToken] = useState<string | null>(null);
   // The spam check could not run at all (script blocked, or this hostname not allowed for the site key).

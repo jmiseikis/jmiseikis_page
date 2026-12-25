@@ -1,6 +1,6 @@
 # How the site is delivered
 
-Last updated 24 December 2026. Describes what the build produces, what has been verified and what still needs a
+Last updated 25 December 2026. Describes what the build produces, what has been verified and what still needs a
 check in the Lovable or search accounts. Update it when the build or hosting changes.
 
 ## What the build produces
@@ -89,7 +89,7 @@ After merging to `main` (Lovable's sync branch) and publishing in Lovable:
 5. Bing Webmaster Tools: submit the same sitemap. Bing's index also feeds other assistants.
 6. `curl -sI https://jmiseikis.com/no-such-page`: note the status (see host tasks above).
 
-## Page weight (measured 24 December 2026)
+## Page weight (measured 25 December 2026)
 
 Local production build, served by `vite preview`, Chromium at 390px, bytes downloaded per first page view
 (uncompressed). Not network timings or Core Web Vitals.
@@ -97,8 +97,8 @@ Local production build, served by `vite preview`, Chromium at 390px, bytes downl
 | Page | HTML | CSS | JavaScript |
 | --- | --- | --- | --- |
 | `/` | 52 kB | 79 kB | 634 kB |
-| `/advisory` | 51 kB | 79 kB | 643 kB |
-| `/speaking` | 92 kB | 79 kB | 673 kB |
+| `/advisory` | 52 kB | 79 kB | 644 kB |
+| `/speaking` | 97 kB | 79 kB | 674 kB |
 | `/worksheets/technical-diligence-checklist` | 54 kB | 79 kB | 654 kB |
 
 ## Pages moved to TechDrive

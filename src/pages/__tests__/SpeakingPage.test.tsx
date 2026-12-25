@@ -8,6 +8,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { PERSONAL_SNAPSHOT, TECHDRIVE_EPISODES } from "@/content/media";
 import { SIGNATURE_TOPICS } from "@/content/services";
 
+vi.mock("@marsidev/react-turnstile", () => ({ Turnstile: () => <div data-testid="turnstile" /> }));
 vi.mock("@/integrations/supabase/client", () => ({ supabase: { functions: { invoke: vi.fn() } } }));
 const invoke = supabase.functions.invoke as unknown as ReturnType<typeof vi.fn>;
 
@@ -64,12 +65,18 @@ describe("Speaking page", () => {
     }
   });
 
-  it("asks for an invitation at the top, after the formats and at the end", () => {
+  it("ends with the contact form, set to speaking, and leads there from the top, the formats and the speaker kit", () => {
     invoke.mockReturnValue(new Promise(() => {}));
     renderPage();
-    const invitations = screen.getAllByRole("link", { name: /Invite me to speak/ });
-    expect(invitations.length).toBeGreaterThanOrEqual(3);
-    for (const link of invitations) expect(link).toHaveAttribute("href", "/?enquiry=speaking#contact");
+    const contact = document.getElementById("contact")!;
+    expect(within(contact).getByRole("heading", { name: "Tell me about your event." })).toBeInTheDocument();
+    const form = within(contact).getByRole("form", { name: "Contact form" });
+    expect(within(form).getByLabelText("Enquiry type")).toHaveValue("speaking");
+    expect(within(form).getByTestId("turnstile")).toBeInTheDocument();
+
+    const invitations = screen.getAllByRole("link", { name: /Invite me to speak|Enquire with date/ });
+    expect(invitations).toHaveLength(3);
+    for (const link of invitations) expect(link).toHaveAttribute("href", "#contact");
   });
 
   it("shows the live feed, fixes the truncated title and keeps the TechDrive back catalogue", async () => {

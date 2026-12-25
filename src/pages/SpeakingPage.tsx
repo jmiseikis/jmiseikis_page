@@ -1,4 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
+import Contact from "@/components/Contact";
 import PageMeta from "@/components/site/PageMeta";
 import OrganiserKit from "@/components/site/OrganiserKit";
 import FaqSection from "@/components/site/FaqSection";
@@ -7,7 +8,6 @@ import {
   Actions,
   ButtonLink,
   CompareTable,
-  ContactCta,
   Eyebrow,
   Note,
   PageHero,
@@ -33,7 +33,6 @@ import {
   TECHDRIVE_CHANNEL_URL,
   TECHDRIVE_URL,
   YOUTUBE_CHANNEL_URL,
-  contactPath,
 } from "@/lib/site";
 
 interface YoutubeFeed {
@@ -160,7 +159,7 @@ const SpeakingPage = () => {
         lead="Dr. Justinas Mišeikis is a keynote speaker, panellist and moderator on physical AI, corporate-startup collaboration and how to evaluate AI and robotics. Based in Zurich, he speaks in English at conferences, corporate events and executive workshops in Switzerland and internationally. He is Strategy and Partnerships Manager at Sony AI and Founder and Host of TechDrive Zürich."
       >
         <Actions>
-          <ButtonLink href={contactPath("speaking")}>Invite me to speak</ButtonLink>
+          <ButtonLink href="#contact">Invite me to speak</ButtonLink>
           <ButtonLink href="#recordings" variant="secondary">
             Watch a talk
           </ButtonLink>
@@ -254,7 +253,7 @@ const SpeakingPage = () => {
         <h3 className="mt-10 text-[23px] leading-tight md:text-2xl">How do you book a talk?</h3>
         <StepList steps={BOOKING_STEPS} className="mt-5 max-w-[840px]" headingLevel="h4" />
         <Actions>
-          <ButtonLink href={contactPath("speaking")}>Invite me to speak</ButtonLink>
+          <ButtonLink href="#contact">Invite me to speak</ButtonLink>
           <TextLink href={PREMIUM_SPEAKERS_URL}>Book via Premium Speakers</TextLink>
         </Actions>
         <Note title="Company representation at Swiss events">
@@ -349,15 +348,9 @@ const SpeakingPage = () => {
 
       <OrganiserKit />
 
-      <FaqSection path="/speaking" title="Physical AI, topics and booking." muted />
+      <FaqSection path="/speaking" title="Physical AI, topics and booking." />
 
-      <ContactCta
-        eyebrow="Speaking"
-        title="What should your audience take away?"
-        lead="Tell me about your event, the date, the audience and the ideas you want to explore."
-        intent="speaking"
-        label="Invite me to speak"
-      />
+      <Contact intent="speaking" />
     </>
   );
 };

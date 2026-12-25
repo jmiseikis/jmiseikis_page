@@ -35,7 +35,7 @@ describe("Site header", () => {
   });
 
   it.each([
-    ["/speaking", "Invite me to speak", "/?enquiry=speaking#contact"],
+    ["/speaking", "Invite me to speak", "/speaking#contact"],
     ["/technology-scouting", "Discuss a project", "/?enquiry=scouting#contact"],
     ["/due-diligence/", "Discuss a project", "/?enquiry=diligence#contact"],
     ["/about", "Discuss a project", "/#contact"],

@@ -15,6 +15,7 @@ import {
   PREMIUM_SPEAKERS_URL,
   SCHOLAR_URL,
   SONY_AI_PROFILE_URL,
+  SPEAKING_CONTACT_PATH,
   TECHDRIVE_CHANNEL_URL,
   TECHDRIVE_URL,
   YOUTUBE_CHANNEL_URL,
@@ -178,7 +179,7 @@ const service = (path: RoutePath, offer: Offer, extra: Partial<GraphNode> = {}):
   ...(offer.audience && { audience: { "@type": "BusinessAudience", audienceType: offer.audience } }),
   availableChannel: {
     "@type": "ServiceChannel",
-    serviceUrl: `${SITE}${contactPath(offer.intent)}`,
+    serviceUrl: `${SITE}${path === "/speaking" ? SPEAKING_CONTACT_PATH : contactPath(offer.intent)}`,
     availableLanguage: english(),
   },
   ...extra,
