@@ -28,6 +28,9 @@ tools see them too.
    the code cannot be loaded, the visitor sees a message with a reload button.
 3. The button of the contact form stays off until then. Otherwise the browser would send the form on its own and put the
    entries into the page address.
+4. The browser decides where the page opens: at the top, at the `#target` of the address or, after a reload, where the
+   visitor was. `ScrollManager` only corrects the position of the `#target`, and not if the visitor is somewhere else by
+   then, as after a reload. Smooth scrolling is off until then; it would still be running when the correction comes.
 
 This only works if the first render in the browser matches the built HTML. Read whatever depends on the visitor or the
 day in an effect, for example saved answers (`src/pages/WorksheetPage.tsx`), or React rebuilds the whole page on every

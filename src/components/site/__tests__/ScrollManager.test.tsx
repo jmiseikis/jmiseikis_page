@@ -1,8 +1,10 @@
+import { readFileSync } from "node:fs";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { Link, MemoryRouter } from "react-router-dom";
 import ScrollManager from "@/components/site/ScrollManager";
 
+/** Opens the site at an address: the first page of a visit. */
 const renderAt = (path: string, target?: HTMLElement) => {
   if (target) document.body.appendChild(target);
   return render(
@@ -10,6 +12,17 @@ const renderAt = (path: string, target?: HTMLElement) => {
       <ScrollManager />
     </MemoryRouter>,
   );
+};
+
+/** Opens /advisory and follows a link from there. */
+const followLink = (to: string) => {
+  render(
+    <MemoryRouter initialEntries={["/advisory"]}>
+      <ScrollManager />
+      <Link to={to}>Follow</Link>
+    </MemoryRouter>,
+  );
+  fireEvent.click(screen.getByText("Follow"));
 };
 
 const section = (id: string, top: () => number) => {
@@ -27,12 +40,58 @@ beforeEach(() => {
 
 afterEach(() => {
   vi.useRealTimers();
+  vi.restoreAllMocks();
   document.body.innerHTML = "";
+  delete document.documentElement.dataset.started;
+});
+
+describe("ScrollManager on the first page of a visit", () => {
+  it("leaves the page where the browser has put it, for example after a reload", () => {
+    renderAt("/about");
+    expect(window.scrollTo).not.toHaveBeenCalled();
+  });
+
+  it("goes to the exact place of the hash target", () => {
+    vi.spyOn(window, "scrollY", "get").mockReturnValue(5000);
+    const el = section("contact", () => 60);
+    renderAt("/#contact", el);
+    expect(el.scrollIntoView).toHaveBeenCalledWith(expect.objectContaining({ behavior: "instant" }));
+    expect(el).toHaveFocus();
+    expect(window.scrollTo).not.toHaveBeenCalled();
+  });
+
+  it("does not move a visitor who is already reading elsewhere", () => {
+    vi.spyOn(window, "scrollY", "get").mockReturnValue(1500);
+    const el = section("contact", () => 3500);
+    renderAt("/#contact", el);
+    act(() => vi.advanceTimersByTime(5000));
+    expect(el.scrollIntoView).not.toHaveBeenCalled();
+    expect(el).not.toHaveFocus();
+  });
+
+  it("does not take a visitor out of the field they are typing in", () => {
+    const el = section("contact", () => 60);
+    const field = el.appendChild(document.createElement("input"));
+    document.body.appendChild(el);
+    field.focus();
+    renderAt("/#contact");
+    expect(el.scrollIntoView).not.toHaveBeenCalled();
+    expect(field).toHaveFocus();
+  });
+
+  it("allows smooth scrolling only from now on, so the browser's own jump is over by then", () => {
+    expect(document.documentElement).not.toHaveAttribute("data-started");
+    renderAt("/about");
+    expect(document.documentElement).toHaveAttribute("data-started");
+    const styles = readFileSync("src/index.css", "utf8");
+    const rules = [...styles.matchAll(/([^{};]*)\{[^{}]*scroll-behavior:/g)].map(([, selector]) => selector.trim());
+    expect(rules).toEqual(["html[data-started]"]);
+  });
 });
 
 describe("ScrollManager", () => {
-  it("scrolls to the top when the URL has no hash", () => {
-    renderAt("/advisory");
+  it("starts another page at the top", () => {
+    followLink("/about");
     expect(window.scrollTo).toHaveBeenCalledWith(expect.objectContaining({ top: 0 }));
   });
 
@@ -45,8 +104,8 @@ describe("ScrollManager", () => {
     expect(el.scrollIntoView).toHaveBeenCalledTimes(1);
   });
 
-  it("starts a new page at the top even when its hash target never appears", () => {
-    renderAt("/advisory#does-not-exist");
+  it("starts another page at the top even when its hash target never appears", () => {
+    followLink("/about#does-not-exist");
     expect(window.scrollTo).toHaveBeenCalledWith(expect.objectContaining({ top: 0 }));
     act(() => vi.advanceTimersByTime(4000));
   });
