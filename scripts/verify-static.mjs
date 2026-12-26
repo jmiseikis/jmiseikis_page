@@ -1,6 +1,6 @@
 // Checks the built site in dist/ after `npm run build`: every public route has its own static HTML with the page
-// content, one of each head tag, valid JSON-LD and the right language; plus the 404 page, the retired alias and
-// the forwarding pages for the pages that moved to techdrive.tv. scripts/audit-seo.mjs goes deeper.
+// content, one of each head tag, valid JSON-LD and the right language; plus the 404 page, the retired alias, the
+// contact addresses and the forwarding pages for the pages that moved to techdrive.tv. scripts/audit-seo.mjs goes deeper.
 // Usage: npm run build && npm run verify:static
 import { readFileSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
@@ -76,6 +76,13 @@ const alias = join(dist, "speaking-examples", "index.html");
 if (!existsSync(alias) || !readFileSync(alias, "utf8").includes(`rel="canonical" href="${seo.site}/speaking"`)) {
   fail("/speaking-examples", "fallback page missing or not pointing at /speaking");
 }
+// Addresses people guess for the contact form: they open it on the home page.
+for (const path of ["/contact", "/contact-us"]) {
+  const file = join(dist, path.slice(1), "index.html");
+  const html = existsSync(file) ? readFileSync(file, "utf8") : "";
+  if (!html.includes('<meta http-equiv="refresh" content="0;url=/#contact">')) fail(path, "does not forward to the contact form");
+  if (!html.includes(`<link rel="canonical" href="${seo.site}/">`)) fail(path, "canonical is not the home page");
+}
 // Pages that moved to techdrive.tv: a static forwarding page each, indexable, pointing straight at the new address.
 for (const page of moved) {
   const file = join(dist, page.from.slice(1), "index.html");
@@ -103,4 +110,4 @@ if (problems.length) {
   console.error(`[verify:static] ${problems.length} problem(s):\n  ${problems.join("\n  ")}`);
   process.exit(1);
 }
-console.log(`[verify:static] ${Object.keys(seo.routes).length} routes, 404 page, alias fallback, ${moved.length} forwarding pages and sitemap OK`);
+console.log(`[verify:static] ${Object.keys(seo.routes).length} routes, 404 page, alias fallback, contact addresses, ${moved.length} forwarding pages and sitemap OK`);

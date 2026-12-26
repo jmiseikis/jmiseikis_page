@@ -1,6 +1,6 @@
 # How the site is delivered
 
-Last updated 25 December 2026. Describes what the build produces, what has been verified and what still needs a
+Last updated 26 December 2026. Describes what the build produces, what has been verified and what still needs a
 check in the Lovable or search accounts. Update it when the build or hosting changes.
 
 ## What the build produces
@@ -14,7 +14,8 @@ check in the Lovable or search accounts. Update it when the build or hosting cha
    `/de`), JSON-LD and **the rendered page itself** (heading, text, links, recordings, worksheet questions).
 
 It also writes `dist/404.html` (noindex), `dist/speaking-examples/index.html` (a canonical and meta refresh to
-`/speaking`), a forwarding page for each page that moved to techdrive.tv, and the files in the next section.
+`/speaking`), a forwarding page for each page that moved to techdrive.tv and for `/contact` and `/contact-us`, which
+open the contact form on the home page (`CONTACT_ALIASES` in `src/lib/site.ts`), and the files in the next section.
 
 The recordings and TechDrive episodes in the static HTML of `/speaking` come from `src/content/media.ts`. The live
 YouTube feed updates the list in the browser; add new recordings to that file now and then so search engines and AI
@@ -79,8 +80,8 @@ What this project's hosting cannot do, whatever the repository contains:
 
 - Return **404** for unknown URLs, or **410** for `/resources/swiss-tech-pulse` and its sub-pages. `dist/404.html` is
   written for hosts that use it; this one does not.
-- Send a **301/308** for `/speaking-examples` and the five moved pages. Their static pages carry a canonical and an
-  instant refresh instead.
+- Send a **301/308** for `/speaking-examples`, `/contact`, `/contact-us` and the five moved pages. Their static pages
+  carry a canonical and an instant refresh instead.
 - Send a `Link: <...>; rel="canonical"` header with `/downloads/*.pdf`. Instead the PDFs link to their worksheet pages,
   name them in the footer, and are left out of the sitemap.
 

@@ -11,6 +11,7 @@ import NotFound from "./pages/NotFound";
 import MovedPage from "@/components/site/MovedPage";
 import { MOVED_PAGES } from "@/lib/moved";
 import { PAGES } from "@/lib/pages";
+import { CONTACT_ALIASES, CONTACT_PATH } from "@/lib/site";
 
 /** The shell and routes, shared by the browser app and the build-time renderer (src/entry-server.tsx). */
 export const SiteApplication = () => (
@@ -24,6 +25,9 @@ export const SiteApplication = () => (
         <Route key={path} path={path} element={lazyRoute(path, <Page />)} />
       ))}
       <Route path="/speaking-examples" element={<Navigate to="/speaking" replace />} />
+      {CONTACT_ALIASES.map((path) => (
+        <Route key={path} path={path} element={<Navigate to={CONTACT_PATH} replace />} />
+      ))}
       {/* Pages that moved to techdrive.tv (src/content/moved.json) forward to their new address. */}
       {MOVED_PAGES.map((page) => (
         <Route key={page.from} path={page.from} element={<MovedPage page={page} />} />

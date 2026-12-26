@@ -100,19 +100,38 @@ writeFileSync(
   `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Speaking | Dr. Justinas Mišeikis</title><meta name="robots" content="noindex, follow"><link rel="canonical" href="${site.SITE}/speaking"><meta http-equiv="refresh" content="0;url=/speaking"></head><body><p>This page has moved to <a href="/speaking">Speaking</a>.</p></body></html>`,
 );
 
-// Pages that moved to techdrive.tv (src/content/moved.json). The host has no per-page redirect rules, so each old
-// address gets a static page with a canonical to the new address, an instant meta refresh and a visible link.
-// No noindex: search engines treat an instant meta refresh as a permanent move, and noindex would only block it.
-// The app forwards the same addresses in the browser (src/App.tsx).
+// Addresses that forward: the pages that moved to techdrive.tv (src/content/moved.json) and the ones people guess for
+// the contact form. The host has no per-page redirect rules, so each gets a static page with a canonical to the new
+// address, an instant meta refresh and a visible link. No noindex: search engines treat an instant meta refresh as a
+// permanent move, and noindex would only block it. The app forwards the same addresses in the browser (src/App.tsx).
 const escapeHtml = (value) =>
   String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-for (const page of site.MOVED_PAGES) {
-  const to = escapeHtml(page.to);
-  const title = escapeHtml(page.title);
-  mkdirSync(join(distDir, page.from.slice(1)), { recursive: true });
+const { CONTACT_ALIASES, CONTACT_PATH, SPEAKING_CONTACT_PATH } = site.links;
+const forwards = [
+  ...site.MOVED_PAGES.map((page) => {
+    const to = escapeHtml(page.to);
+    const title = escapeHtml(page.title);
+    return {
+      from: page.from,
+      to,
+      canonical: to,
+      title: `${title} | Now on TechDrive`,
+      text: `This page has moved to TechDrive: <a href="${to}">${title}</a>`,
+    };
+  }),
+  ...CONTACT_ALIASES.map((from) => ({
+    from,
+    to: CONTACT_PATH,
+    canonical: `${site.SITE}/`,
+    title: "Contact | Dr. Justinas Mišeikis",
+    text: `You can contact Dr. Justinas Mišeikis with <a href="${CONTACT_PATH}">the form on the home page</a>. For events, use <a href="${SPEAKING_CONTACT_PATH}">the form on the Speaking page</a>.`,
+  })),
+];
+for (const { from, to, canonical, title, text } of forwards) {
+  mkdirSync(join(distDir, from.slice(1)), { recursive: true });
   writeFileSync(
-    join(distDir, page.from.slice(1), "index.html"),
-    `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${title} | Now on TechDrive</title><link rel="canonical" href="${to}"><meta http-equiv="refresh" content="0;url=${to}"></head><body><p>This page has moved to TechDrive: <a href="${to}">${title}</a></p></body></html>`,
+    join(distDir, from.slice(1), "index.html"),
+    `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${title}</title><link rel="canonical" href="${canonical}"><meta http-equiv="refresh" content="0;url=${to}"></head><body><p>${text}</p></body></html>`,
   );
 }
 
