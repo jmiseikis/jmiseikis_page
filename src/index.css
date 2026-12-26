@@ -109,8 +109,14 @@
      The scroll padding keeps anchor targets and focused controls clear of the header. */
   html {
     --header-h: 69px;
-    scroll-behavior: smooth;
     scroll-padding-top: calc(var(--header-h) + 1rem);
+  }
+
+  /* Set by ScrollManager: the first jump of a visit, to the hash in the address, is not animated. */
+  @media (prefers-reduced-motion: no-preference) {
+    html[data-started] {
+      scroll-behavior: smooth;
+    }
   }
 
   @media (min-width: 768px) {
@@ -145,10 +151,6 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
-
     *,
     *::before,
     *::after {
