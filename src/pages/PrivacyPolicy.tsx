@@ -2,7 +2,7 @@ import LegalPageLayout, { LegalList, LegalSection, LegalSubsection } from "@/com
 
 // Publication date of this version. Update it whenever the policy text changes, and update the
 // policy in the same pull request whenever the site adds analytics, embeds, forms or third-party services.
-const LAST_UPDATED = { iso: "2026-12-25", label: "25 December 2026" };
+const LAST_UPDATED = { iso: "2026-12-26", label: "26 December 2026" };
 
 const providers = [
   {
@@ -10,7 +10,11 @@ const providers = [
     purpose: "Website hosting, visitor statistics, backend functions and database",
     location: "EU and/or USA",
   },
-  { name: "Cloudflare", purpose: "Spam protection (Turnstile)", location: "Global network, including the USA" },
+  {
+    name: "Cloudflare",
+    purpose: "Protection against bots, spam check for the contact form (Turnstile)",
+    location: "Global network, including the USA",
+  },
   { name: "Resend", purpose: "Delivery of contact-form emails", location: "USA" },
   { name: "Google", purpose: "Fonts, video thumbnails, email inbox", location: "Global, including the USA" },
 ];
@@ -112,6 +116,11 @@ const PrivacyPolicy = () => (
           your device, are not sent to the website and can be cleared in your browser settings or with the worksheet's
           "Clear answers" button. Cloudflare Turnstile processes
           browser signals to tell people and bots apart when the contact form is shown.
+        </p>
+        <p>
+          The hosting sets two technical cookies: one helps Cloudflare tell people and bots apart and expires after 30
+          minutes without activity, the other records which version of the website you were shown and expires after a
+          week.
         </p>
         <p>
           The directories and the robotics ROI calculator are now on TechDrive (techdrive.tv). Their old addresses on

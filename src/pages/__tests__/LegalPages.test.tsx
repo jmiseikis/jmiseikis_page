@@ -24,7 +24,7 @@ beforeEach(() => {
 });
 
 describe.each([
-  ["Privacy Policy", PrivacyPolicy, "25 December 2026", "2026-12-25"],
+  ["Privacy Policy", PrivacyPolicy, "26 December 2026", "2026-12-26"],
   ["Terms of Use", TermsOfUse, "24 December 2026", "2026-12-24"],
 ])("%s page", (heading, Page, label, iso) => {
   it("renders one H1 and the publication date", () => {
@@ -62,6 +62,14 @@ describe("Privacy Policy", () => {
     expect(screen.getByText("Cloudflare Turnstile").closest("li")).toHaveTextContent(
       "the spam check for the contact form, which loads with the pages that show the form.",
     );
+  });
+
+  it("names the hosting's cookies in a paragraph of their own, apart from what never leaves the device", () => {
+    renderWithProviders(<PrivacyPolicy />);
+    const cookies = screen.getByText(/^The hosting sets two technical cookies/);
+    expect(cookies).toHaveTextContent("expires after 30 minutes without activity");
+    expect(cookies).toHaveTextContent("expires after a week.");
+    expect(cookies).not.toHaveTextContent("stay on your device");
   });
 });
 

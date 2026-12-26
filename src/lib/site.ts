@@ -16,6 +16,8 @@ export const PREMIUM_SPEAKERS_URL = "https://premium-speakers.com/en/speaker-pre
 export const SWISS_HACK_EVENTS_URL = "https://www.hackevents.net/ch";
 
 export const CONTACT_PATH = "/#contact";
+/** Addresses people and AI assistants guess for the contact form. They forward to it. */
+export const CONTACT_ALIASES = ["/contact", "/contact-us"];
 
 /** Enquiry purposes a link can preselect on the contact form. No personal data goes in the URL. */
 export const ENQUIRY_OPTIONS = [
