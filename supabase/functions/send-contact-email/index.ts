@@ -50,6 +50,24 @@ function sanitizeHtml(text: string): string {
     .replace(/\//g, "&#x2F;");
 }
 
+// Subject of the mail, for example "Speaking enquiry: Name, Organisation". Gmail can group mails with the same subject,
+// and a second enquiry would then be easy to miss. The form starts every message with "Enquiry type: ..."
+// (src/lib/contact.ts). A type that is not listed here is used as it stands.
+const SHORT_TYPES = new Map([
+  ["Advisory or strategy", "Advisory enquiry"],
+  ["Technology scouting, market entry or Swiss partnerships", "Scouting enquiry"],
+  ["Technical-commercial assessment", "Assessment enquiry"],
+  ["Swiss presence or event representation", "Representation enquiry"],
+  ["Speaking or workshop", "Speaking enquiry"],
+]);
+
+function buildSubject(message: string, name: string, organization?: string): string {
+  const type = message.match(/^Enquiry type: (.{1,80})/)?.[1].trim();
+  const sender = [name, organization?.trim()].filter(Boolean).join(", ");
+  // Resend refuses a subject with line breaks.
+  return `${type ? SHORT_TYPES.get(type) ?? type : "Website enquiry"}: ${sender}`.replace(/[\s\p{Cc}]+/gu, " ");
+}
+
 // Verify Cloudflare Turnstile token
 async function verifyCaptcha(token: string): Promise<boolean> {
   const secret = Deno.env.get("TURNSTILE_SECRET_KEY");
@@ -163,7 +181,7 @@ const handler = async (req: Request): Promise<Response> => {
         from: "Contact Form <onboarding@resend.dev>",
         to: ["j.miseikis@gmail.com"],
         reply_to: email,
-        subject: "PERSONAL WEBSITE CONTACT",
+        subject: buildSubject(message, name, organization),
         html: `
           <h2>New Contact Form Submission</h2>
           <p><strong>From:</strong> ${sanitizedName}</p>
