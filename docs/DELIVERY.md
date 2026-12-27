@@ -1,6 +1,6 @@
 # How the site is delivered
 
-Last updated 26 December 2026. Describes what the build produces, what has been verified and what still needs a
+Last updated 27 December 2026. Describes what the build produces, what has been verified and what still needs a
 check in the Lovable or search accounts. Update it when the build or hosting changes.
 
 ## What the build produces
@@ -106,6 +106,20 @@ After merging to `main` (Lovable's sync branch) and publishing in Lovable:
    indexing. Check `/downloads/*.pdf` there too: Google should show the worksheet page, not the PDF.
 5. Bing Webmaster Tools: submit the same sitemap. Bing's index also feeds other assistants.
 6. `curl -sI https://jmiseikis.com/no-such-page`: note the status (see host tasks above).
+
+## Deploying the backend functions
+
+The functions in `supabase/functions/` run separately from the website. Lovable
+[does not deploy a changed function](https://docs.lovable.dev/integrations/git-sync-overview#backend-files-in-your-commits)
+when a commit arrives from GitHub. The old version keeps running until someone asks for it:
+
+1. Write in Lovable's project chat, for example: "Deploy the edge function send-contact-email. Do not change any code."
+   This uses credits.
+2. Check the time of the last update under More, Database, Manage, Edge functions.
+3. Test it: send an enquiry (`send-contact-email`) or open the address in a page's `og:image` tag (`og-image`).
+
+`mcp`, which AI assistants use, changes whenever the build writes a new `supabase/functions/mcp/index.ts`, for example
+after a change to the bio or the services. It then needs a deploy as well.
 
 ## Page weight (measured 25 December 2026)
 
