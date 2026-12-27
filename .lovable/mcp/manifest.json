@@ -15,7 +15,7 @@
       {
         "name": "get_bio",
         "title": "Get bio",
-        "description": "Return a concise bio and contact links for Dr. Justinas Mišeikis.",
+        "description": "Return a concise bio, speaking topics and contact links for Dr. Justinas Mišeikis.",
         "annotations": {
           "readOnlyHint": true,
           "idempotentHint": true,
@@ -31,7 +31,7 @@
       {
         "name": "list_services",
         "title": "List services",
-        "description": "List the professional services Justinas Mišeikis offers (Advisory, Speaking, Technical Due Diligence) with page URLs.",
+        "description": "List what Dr. Justinas Mišeikis offers companies, investors and event organisers (Swiss market entry, technology scouting, technical due diligence, internal AI workflows, keynotes and workshops), with audience, typical output, page and enquiry link.",
         "annotations": {
           "readOnlyHint": true,
           "idempotentHint": true,
