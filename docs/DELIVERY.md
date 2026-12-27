@@ -101,9 +101,9 @@ After merging to `main` (Lovable's sync branch) and publishing in Lovable:
    response.
 2. View source on `/de`: `<html lang="de">`, German page text, one canonical.
 3. `curl -s https://jmiseikis.com/sitemap.xml | grep -c '<loc>'` should print the number of public pages (18).
-4. Google Search Console: submit `https://jmiseikis.com/sitemap.xml` once, then use URL Inspection on `/`,
-   `/advisory`, `/technology-scouting`, `/speaking` and `/de`, compare the rendered HTML with the page and request
-   indexing. Check `/downloads/*.pdf` there too: Google should show the worksheet page, not the PDF.
+4. Google Search Console: the sitemap was submitted on 27 December 2026. Use URL Inspection on `/`, `/advisory`,
+   `/technology-scouting`, `/speaking` and `/de`, compare the rendered HTML with the page and request indexing. Check
+   `/downloads/*.pdf` there too: Google should show the worksheet page, not the PDF.
 5. Bing Webmaster Tools: submit the same sitemap. Bing's index also feeds other assistants.
 6. `curl -sI https://jmiseikis.com/no-such-page`: note the status (see host tasks above).
 
@@ -118,8 +118,8 @@ when a commit arrives from GitHub. The old version keeps running until someone a
 2. Check the time of the last update under More, Database, Manage, Edge functions.
 3. Test it: send an enquiry (`send-contact-email`) or open the address in a page's `og:image` tag (`og-image`).
 
-`mcp`, which AI assistants use, changes whenever the build writes a new `supabase/functions/mcp/index.ts`, for example
-after a change to the bio or the services. It then needs a deploy as well.
+Seen on 27 December 2026: `mcp`, which AI assistants use, matched the code without a request. `og-image` still ran its
+version from September.
 
 ## Page weight (measured 25 December 2026)
 
