@@ -199,8 +199,8 @@ export function toEvents(sheet: ParsedSheet): TechEventsResult {
       targetAudience: r.targetAudience ?? "",
       scope: r.scope ?? "",
       description: r.description ?? "",
+      ...(hasTicketPrice ? { ticketPrice: r.ticketPrice ?? "" } : {}),
     };
-    if (hasTicketPrice) event.ticketPrice = r.ticketPrice ?? "";
     return event;
   });
   return { events: combineExactEvents(rows).sort(compareEvents), sourceCount: rows.length, hasTicketPrice };
@@ -214,7 +214,7 @@ export function combineExactEvents<
   T extends { name: string; startDate: string; finishDate: string; officialUrl: string; sourceVariants?: T[] },
 >(records: T[]): T[] {
   const seen = new Map<string, T>();
-  const out: T[] = [];
+  const out = new Array<T>();
   for (const record of records) {
     if (!record.name || !record.startDate || !record.finishDate || !record.officialUrl) {
       out.push(record);

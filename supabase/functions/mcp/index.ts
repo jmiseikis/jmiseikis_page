@@ -367,16 +367,16 @@ function toEvents(sheet) {
       size: r.size ?? "",
       targetAudience: r.targetAudience ?? "",
       scope: r.scope ?? "",
-      description: r.description ?? ""
+      description: r.description ?? "",
+      ...hasTicketPrice ? { ticketPrice: r.ticketPrice ?? "" } : {}
     };
-    if (hasTicketPrice) event.ticketPrice = r.ticketPrice ?? "";
     return event;
   });
   return { events: combineExactEvents(rows).sort(compareEvents), sourceCount: rows.length, hasTicketPrice };
 }
 function combineExactEvents(records) {
   const seen = /* @__PURE__ */ new Map();
-  const out = [];
+  const out = new Array();
   for (const record of records) {
     if (!record.name || !record.startDate || !record.finishDate || !record.officialUrl) {
       out.push(record);
@@ -477,7 +477,7 @@ var list_swiss_vcs_default = defineTool4({
       return { content: [{ type: "text", text: `Failed to load VCs: ${message}` }], isError: true };
     }
     const q = query?.toLowerCase().trim();
-    const filtered = q ? vcs.filter((vc) => Object.values(vc).some((value) => value.toLowerCase().includes(q))) : vcs;
+    const filtered = q ? vcs.filter((vc) => Object.values(vc).some((value) => String(value).toLowerCase().includes(q))) : vcs;
     const capped = filtered.slice(0, limit ?? 25);
     return {
       content: [{ type: "text", text: JSON.stringify(capped, null, 2) }],

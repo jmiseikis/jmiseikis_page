@@ -8,7 +8,12 @@
 import satori from "npm:satori@0.10.13";
 import { Resvg, initWasm } from "./vendor/resvg-wasm.mjs";
 import { WASM_B64 } from "./vendor/wasm_b64.ts";
-import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
+// Same headers the Supabase client helper exposes, inlined so this function
+// does not need the client library at runtime.
+const corsHeaders = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+};
 
 const WIDTH = 1200;
 const HEIGHT = 630;
@@ -282,7 +287,7 @@ Deno.serve(async (req) => {
       .render()
       .asPng();
 
-    return new Response(png, {
+    return new Response(png as unknown as BodyInit, {
       headers: {
         ...corsHeaders,
         "Content-Type": "image/png",

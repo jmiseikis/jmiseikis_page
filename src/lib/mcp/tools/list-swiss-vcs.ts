@@ -23,7 +23,7 @@ export default defineTool({
     }
 
     const q = query?.toLowerCase().trim();
-    const filtered = q ? vcs.filter((vc) => Object.values(vc).some((value) => value.toLowerCase().includes(q))) : vcs;
+    const filtered = q ? vcs.filter((vc) => Object.values(vc).some((value) => String(value).toLowerCase().includes(q))) : vcs;
     const capped = filtered.slice(0, limit ?? 25);
     return {
       content: [{ type: "text", text: JSON.stringify(capped, null, 2) }],
