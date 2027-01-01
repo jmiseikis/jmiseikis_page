@@ -10,6 +10,8 @@ export const PATENTS_URL = "https://patents.google.com/?inventor=justinas+miseik
 export const SONY_AI_PROFILE_URL = identity.sonyAiProfileUrl;
 export const TECHDRIVE_URL = identity.podcastUrl;
 export const TECHDRIVE_EPISODES_URL = "https://zurich.techdrive.tv/episodes";
+/** Written and edited by the site owner. TechDrive opened them on 1 January 2027. */
+export const PLAYBOOKS_URL = "https://techdrive.tv/switzerland/playbooks";
 export const TECHDRIVE_CHANNEL_URL = "https://www.youtube.com/@TechDrive-Zurich";
 export const YOUTUBE_CHANNEL_URL = "https://www.youtube.com/@JustinasMiseikis";
 export const PREMIUM_SPEAKERS_URL = "https://premium-speakers.com/en/speaker-presenter/justinas-miseikis/";

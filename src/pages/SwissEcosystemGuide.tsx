@@ -1,7 +1,17 @@
 import PageMeta from "@/components/site/PageMeta";
 import { movedUrl } from "@/lib/moved";
 import { EditorialMeta, GuideContents, Worksheet } from "@/components/site/guide";
-import { Actions, ButtonLink, ContactCta, Eyebrow, PageHero, SectionHead, TextLink } from "@/components/site/primitives";
+import {
+  Actions,
+  ButtonLink,
+  ContactCta,
+  Eyebrow,
+  PageHero,
+  SectionHead,
+  SmartLink,
+  TextLink,
+} from "@/components/site/primitives";
+import { PLAYBOOKS_URL } from "@/lib/site";
 
 // Selective, source-linked starting points checked on 6 October 2026. Not a ranking,
 // a complete map or a list of relationships.
@@ -131,6 +141,16 @@ const SwissEcosystemGuide = () => (
       <p className="fine mt-4">
         Public sources checked on 6 October 2026. Inclusion does not imply a relationship, endorsement, access or programme
         eligibility.
+      </p>
+      <p className="mt-6 max-w-[78ch] text-[15px] text-muted-foreground">
+        For a wider map, see my playbook{" "}
+        <SmartLink
+          href={`${PLAYBOOKS_URL}/navigate-it`}
+          className="text-foreground underline underline-offset-4 hover:text-primary"
+        >
+          Navigate it: the Swiss startup ecosystem map
+        </SmartLink>{" "}
+        on TechDrive. It covers organisations, hubs, accelerators, investors, events and office space.
       </p>
     </section>
 

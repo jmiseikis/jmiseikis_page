@@ -1,7 +1,17 @@
 import PageMeta from "@/components/site/PageMeta";
 import { EditorialMeta, GuideContents, StepList, Worksheet } from "@/components/site/guide";
-import { Actions, ButtonLink, ContactCta, Eyebrow, PageHero, RuleBlock, SectionHead, TextLink } from "@/components/site/primitives";
-import { contactPath } from "@/lib/site";
+import {
+  Actions,
+  ButtonLink,
+  ContactCta,
+  Eyebrow,
+  PageHero,
+  RuleBlock,
+  SectionHead,
+  SmartLink,
+  TextLink,
+} from "@/components/site/primitives";
+import { PLAYBOOKS_URL, contactPath } from "@/lib/site";
 
 // Public ecosystem organisations as research starting points. Their presence here does not
 // imply a personal relationship, partnership or agreed introduction.
@@ -55,6 +65,8 @@ const ENGAGEMENT = [
   "Swiss event representation and structured follow-up",
 ];
 
+const inlineLink = "text-foreground underline underline-offset-4 hover:text-primary";
+
 const MarketEntryGuide = () => (
   <>
     <PageMeta path="/swiss-baltic-market-entry" />
@@ -106,6 +118,21 @@ const MarketEntryGuide = () => (
           <TextLink href="/advisory#market-entry">Market entry advisory</TextLink>
         </article>
       </div>
+      <p className="mt-10 max-w-[78ch] text-[15px] text-muted-foreground">
+        My Swiss Founder Playbooks on TechDrive cover the practical side:{" "}
+        <SmartLink href={`${PLAYBOOKS_URL}/incorporate`} className={inlineLink}>
+          setting up a company in Switzerland
+        </SmartLink>
+        ,{" "}
+        <SmartLink href={`${PLAYBOOKS_URL}/sell-it`} className={inlineLink}>
+          winning the first customers here
+        </SmartLink>{" "}
+        and{" "}
+        <SmartLink href={`${PLAYBOOKS_URL}/expand-it`} className={inlineLink}>
+          expanding from Switzerland
+        </SmartLink>
+        .
+      </p>
     </section>
 
     <section className="section-y bg-muted" aria-labelledby="baltic-title">

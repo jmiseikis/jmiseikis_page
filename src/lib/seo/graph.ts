@@ -12,6 +12,7 @@ import { MOVED_PAGES } from "@/lib/moved";
 import {
   LINKEDIN_URL,
   PATENTS_URL,
+  PLAYBOOKS_URL,
   PREMIUM_SPEAKERS_URL,
   SCHOLAR_URL,
   SONY_AI_PROFILE_URL,
@@ -158,6 +159,20 @@ const techdrive = (): GraphNode[] => [
   },
 ];
 
+/** The Swiss Founder Playbooks. TechDrive describes them under the same id and name. */
+const playbooks = (): GraphNode => ({
+  "@type": "BookSeries",
+  "@id": `${PLAYBOOKS_URL}#series`,
+  name: "Founder Playbooks Switzerland",
+  alternateName: "Swiss Founder Playbooks",
+  url: PLAYBOOKS_URL,
+  description: "Eight practical guides to starting, funding, hiring and growing a company in Switzerland.",
+  inLanguage: "en",
+  isAccessibleForFree: true,
+  author: ref(IDS.person),
+  publisher: { "@type": "Organization", name: "TechDrive", url: "https://techdrive.tv/" },
+});
+
 interface Offer {
   id: string;
   name: string;
@@ -259,6 +274,7 @@ const resourceList = (path: RoutePath) =>
     path,
     "Swiss AI and robotics guides, templates and directories",
     [
+      { name: "Swiss Founder Playbooks", url: PLAYBOOKS_URL },
       ...ROUTE_PATHS.filter((p) => routeMeta(p).article || p.startsWith("/worksheets/")).map((p) => ({
         name: routeMeta(p).label,
         url: pageUrl(p),
@@ -418,6 +434,7 @@ export function structuredData(path: RoutePath): { "@context": string; "@graph":
       ...main,
       ...faqPage(path),
       ...(SHOWS_TECHDRIVE.includes(path) ? techdrive() : []),
+      ...(["/about", "/resources"].includes(path) ? [playbooks()] : []),
     ],
   };
 }
