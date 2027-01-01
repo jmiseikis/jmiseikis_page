@@ -2,7 +2,7 @@ import PageMeta from "@/components/site/PageMeta";
 import { WORKSHEET_LIST, worksheetPath, worksheetPdf } from "@/content/worksheets";
 import { ContactCta, Eyebrow, PageHero, SectionHead, SmartLink, TextLink } from "@/components/site/primitives";
 import { movedUrl } from "@/lib/moved";
-import { SWISS_HACK_EVENTS_URL, TECHDRIVE_URL } from "@/lib/site";
+import { PLAYBOOKS_URL, SWISS_HACK_EVENTS_URL, TECHDRIVE_URL } from "@/lib/site";
 
 const GUIDES = [
   {
@@ -25,8 +25,14 @@ const GUIDES = [
   },
 ];
 
-// The directories load live data, so no record counts are quoted here. The first four now live on TechDrive.
+// The directories load live data, so no record counts are quoted here. All but the last entry are on TechDrive.
 const TOOLS = [
+  {
+    title: "Swiss Founder Playbooks",
+    text: "Eight practical guides to starting, funding, hiring and growing a company in Switzerland.",
+    meta: "2027 edition on TechDrive | Written and edited by Dr. Justinas Mišeikis",
+    href: PLAYBOOKS_URL,
+  },
   {
     title: "Robotics in the Greater Zurich Area",
     text: "Find robotics companies, research labs and autonomous systems organisations.",
@@ -102,7 +108,7 @@ const ResourcesPage = () => (
     </section>
 
     <section className="site-wrap pb-12 md:pb-20" aria-labelledby="tools-title">
-      <SectionHead id="tools-title" eyebrow="Go deeper" title="Directories & decision tools." />
+      <SectionHead id="tools-title" eyebrow="Go deeper" title="Playbooks, directories & decision tools." />
       <ul className="list-none border-t border-border p-0">
         {TOOLS.map((tool, index) => (
           <li key={tool.href}>

@@ -832,9 +832,10 @@ I am Strategy and Partnerships Manager at Sony AI. My background combines techno
 
 That combination shapes how I approach a technical claim, a partnership opportunity or a research-to-market decision: understand the evidence, connect it to the business context and define a practical next step.
 
-Based in Switzerland, I work with international teams in English. I am also the Founder and Host of TechDrive Zürich, speaking with founders, researchers, investors and operators across the Swiss technology ecosystem.
+Based in Switzerland, I work with international teams in English. I am also the Founder and Host of TechDrive Zürich, speaking with founders, researchers, investors and operators across the Swiss technology ecosystem. I also wrote and edited the Swiss Founder Playbooks, eight practical guides to starting, funding, hiring and growing a company in Switzerland.
 
-[Explore TechDrive Zürich](https://techdrive.tv/)
+- [Explore TechDrive Zürich](https://techdrive.tv/)
+- [Read the Swiss Founder Playbooks](https://techdrive.tv/switzerland/playbooks)
 
 ### Experience across research and industry.
 
@@ -1033,8 +1034,9 @@ How to choose, four concrete internal use cases and a blank pilot brief for your
 
 [Open the guide: AI agents, workflows or rules?](https://jmiseikis.com/ai-agents-strategy)
 
-### Directories & decision tools.
+### Playbooks, directories & decision tools.
 
+- [Swiss Founder Playbooks](https://techdrive.tv/switzerland/playbooks): Eight practical guides to starting, funding, hiring and growing a company in Switzerland. 2027 edition on TechDrive | Written and edited by Dr. Justinas Mišeikis
 - [Robotics in the Greater Zurich Area](https://techdrive.tv/switzerland/greater-zurich-robotics): Find robotics companies, research labs and autonomous systems organisations. Live directory on TechDrive | Data curated by Greater Zurich Area
 - [Swiss VCs & funds](https://techdrive.tv/switzerland/vcs): Research investors by sector, stage, geography and audience. Live directory on TechDrive | Links to original investor information
 - [Swiss technology events](https://techdrive.tv/switzerland/events): Plan conferences, ecosystem visits and potential conversations. 2027 calendar on TechDrive | Original event links
@@ -1101,7 +1103,7 @@ Source: https://jmiseikis.com/swiss-ai-robotics-ecosystem
 
 A field guide by Dr. Justinas Mišeikis for investors, corporate teams and technology companies looking for Swiss AI and robotics research, startups and partners. It lists public entry points, from ETH Zurich and EPFL to Innosuisse, with the question each one answers and the evidence to ask for next.
 
-By [Dr. Justinas Mišeikis](https://jmiseikis.com/about), Founder and Host of TechDrive Zürich · Updated 24 December 2026 · Sources linked throughout
+By [Dr. Justinas Mišeikis](https://jmiseikis.com/about), Founder and Host of TechDrive Zürich · Updated 1 January 2027 · Sources linked throughout
 
 ### Who helps with which question in Switzerland?
 
@@ -1148,6 +1150,8 @@ The Swiss Innovation Agency supports innovation projects, collaboration and star
 **Your next step:** Check the current programme and eligibility with the agency before building it into a funding or market-entry plan.
 
 Public sources checked on 6 October 2026. Inclusion does not imply a relationship, endorsement, access or programme eligibility.
+
+For a wider map, see my playbook [Navigate it: the Swiss startup ecosystem map](https://techdrive.tv/switzerland/playbooks/navigate-it) on TechDrive. It covers organisations, hubs, accelerators, investors, events and office space.
 
 ### How do you get from the map to a shortlist?
 
@@ -1211,7 +1215,7 @@ Source: https://jmiseikis.com/swiss-baltic-market-entry
 
 A field guide by Dr. Justinas Mišeikis for technology companies planning Swiss market entry and for Swiss startups going international, with Lithuania, Latvia and Estonia as starting points. It turns a broad expansion idea into a first market, a partner shortlist and a 90-day validation plan.
 
-By [Dr. Justinas Mišeikis](https://jmiseikis.com/about), Founder and Host of TechDrive Zürich · Updated 24 December 2026 · Sources linked throughout
+By [Dr. Justinas Mišeikis](https://jmiseikis.com/about), Founder and Host of TechDrive Zürich · Updated 1 January 2027 · Sources linked throughout
 
 ### Which market and use case come first?
 
@@ -1226,6 +1230,8 @@ Define the customer segment, buying problem and partner role. Identify a shortli
 Help founders compare candidate markets, refine positioning and choose a direct-sales or partner-led route. Assess the delivery, support and proof a local customer would need before committing resources.
 
 [Market entry advisory](https://jmiseikis.com/advisory#market-entry)
+
+My Swiss Founder Playbooks on TechDrive cover the practical side: [setting up a company in Switzerland](https://techdrive.tv/switzerland/playbooks/incorporate), [winning the first customers here](https://techdrive.tv/switzerland/playbooks/sell-it) and [expanding from Switzerland](https://techdrive.tv/switzerland/playbooks/expand-it).
 
 ### Where do you start in Lithuania, Latvia and Estonia?
 

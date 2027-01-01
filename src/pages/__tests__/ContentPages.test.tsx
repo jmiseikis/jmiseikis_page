@@ -15,7 +15,7 @@ import TechnologyScoutingPage from "../TechnologyScoutingPage";
 import AiAgentsStrategy from "../AiAgentsStrategy";
 import De from "../De";
 import { PAGES as LAZY_PAGES } from "@/lib/pages";
-import { ENQUIRY_INTENTS } from "@/lib/site";
+import { ENQUIRY_INTENTS, PLAYBOOKS_URL } from "@/lib/site";
 import seo from "@/content/seo.json";
 
 const ROOT = process.cwd();
@@ -210,6 +210,19 @@ describe("About page facts", () => {
     expect(screen.getByText("Strategy and Partnerships Manager")).toBeInTheDocument();
     expect(screen.getAllByText(/Founder and Host of TechDrive\s+Zürich/).length).toBeGreaterThan(0);
     expect(screen.getByRole("link", { name: /Explore TechDrive Zürich/ })).toHaveAttribute("href", "https://techdrive.tv/");
+  });
+});
+
+describe("Links to the Swiss Founder Playbooks", () => {
+  it.each([
+    ["/about", AboutPage, [""]],
+    ["/resources", ResourcesPage, [""]],
+    ["/swiss-baltic-market-entry", MarketEntryGuide, ["/incorporate", "/sell-it", "/expand-it"]],
+    ["/swiss-ai-robotics-ecosystem", SwissEcosystemGuide, ["/navigate-it"]],
+  ])("%s leads to the playbooks that fit the page", (path, Page, playbooks) => {
+    renderPage(Page, path);
+    const links = screen.getAllByRole("link").map((a) => a.getAttribute("href") ?? "");
+    expect(links.filter((href) => href.startsWith(PLAYBOOKS_URL))).toEqual(playbooks.map((p) => PLAYBOOKS_URL + p));
   });
 });
 

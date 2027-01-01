@@ -1,6 +1,6 @@
 # How the site is delivered
 
-Last updated 27 December 2026. Describes what the build produces, what has been verified and what still needs a
+Last updated 1 January 2027. Describes what the build produces, what has been verified and what still needs a
 check in the Lovable or search accounts. Update it when the build or hosting changes.
 
 ## What the build produces
@@ -118,8 +118,9 @@ when a commit arrives from GitHub. The old version keeps running until someone a
 2. Check the time of the last update under More, Database, Manage, Edge functions.
 3. Test it: send an enquiry (`send-contact-email`) or open the address in a page's `og:image` tag (`og-image`).
 
-Seen on 27 December 2026: `mcp`, which AI assistants use, matched the code without a request. `og-image` still ran its
-version from September.
+On 27 December 2026 `send-contact-email` and `og-image` were deployed this way. `mcp`, which AI assistants use, was up to
+date without a request. Look at the new commits on `main` afterwards: Lovable also changed code that day, although the
+message asked it not to.
 
 ## Page weight (measured 25 December 2026)
 

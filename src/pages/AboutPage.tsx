@@ -2,7 +2,7 @@ import PageMeta from "@/components/site/PageMeta";
 import Portrait from "@/components/site/Portrait";
 import { Actions, ButtonLink, ContactCta, Eyebrow, PageHero, RuleBlock, SectionHead, TextLink } from "@/components/site/primitives";
 import identity from "@/content/identity.json";
-import { TECHDRIVE_EPISODES_URL, TECHDRIVE_URL, contactPath } from "@/lib/site";
+import { PLAYBOOKS_URL, TECHDRIVE_EPISODES_URL, TECHDRIVE_URL, contactPath } from "@/lib/site";
 
 // Titles and dates from src/content/identity.json. No end date for the current role.
 const TIMELINE = [
@@ -89,11 +89,14 @@ const AboutPage = () => (
           </p>
           <p>
             Based in Switzerland, I work with international teams in English. I am also the {identity.podcastRole},
-            speaking with founders, researchers, investors and operators across the Swiss technology ecosystem.
+            speaking with founders, researchers, investors and operators across the Swiss technology ecosystem. I also
+            wrote and edited the Swiss Founder Playbooks, eight practical guides to starting, funding, hiring and growing
+            a company in Switzerland.
           </p>
         </div>
-        <div className="mt-6">
+        <div className="mt-6 flex flex-col items-start gap-2.5">
           <TextLink href={TECHDRIVE_URL}>Explore TechDrive Zürich</TextLink>
+          <TextLink href={PLAYBOOKS_URL}>Read the Swiss Founder Playbooks</TextLink>
         </div>
       </div>
     </section>
